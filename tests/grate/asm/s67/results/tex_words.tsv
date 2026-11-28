@@ -1,0 +1,7 @@
+shader	tex0	tex1	note
+cube_uniform	00000000	00000400	cube
+cube_varying	00000000	00000400	cube
+cube_two_samplers	00000000	00000000	cube
+twod_varying	00000430	-	2D only
+mixed_cube_2d	00000000	00000431	2D and cube in one program
+cube_scale	00000000	00000400	cube

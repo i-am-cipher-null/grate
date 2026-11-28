@@ -1,0 +1,24 @@
+PSEQ:001              00000000 |          00000000 |    nop
+TEX :001              00000000 |          00000000 |    nop
+ALU :001     00006800 3f41f200 | 00000000 00000000 |    mad r0.hl, c0, #1, #0
+ALU :001     0000e840 3f41f200 | 00000000 00000000 |    mad r1.hl, c1, #1, #0
+ALU :001     00016880 3f41f200 | 00000000 00000000 |    mad r2.hl, c2, #1, #0
+ALU :001     000fe7e8 3e41f200 | 00000000 00000000 |    nop
+DW  :001              00000000 |          00000000 |    nop
+
+PSEQ:002              00000000 |          00000000 |    nop
+MFU :002     28689402 00000000 | 00000000 00000000 |    sfu: rcp r10
+                                                        mul0: #4 r2 r0
+                                                        mul1: r1 r2 r1
+                                                        ipl: nop, nop, nop, nop
+TEX :002              00000400 |          00000000 |    tex s0
+DW  :002              00020005 |          00020000 |    store rt1, r0, r1
+
+unknown0: 0x00000001
+unknown1: 0x00000002
+  attributes:
+    0: gl_FragColor, location: -1
+  uniforms:
+    0: tex.xyzw @ 127,7, location: 0xffffffff
+    1: dir.xyz @ 127,0, location: 0xffff0700
+  constants:
