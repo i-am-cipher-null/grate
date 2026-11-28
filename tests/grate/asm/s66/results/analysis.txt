@@ -1,0 +1,73 @@
+== 1. six-direction centre samples ==
+dir    input                  rgba               face   reps
++X     ( 1.00, 0.00, 0.00)  255   0   0 255  +X     5/5 identical
+-X     (-1.00, 0.00, 0.00)    0 255   0 255  -X     5/5 identical
++Y     ( 0.00, 1.00, 0.00)    0   0 255 255  +Y     5/5 identical
+-Y     ( 0.00,-1.00, 0.00)  255 255   0 255  -Y     5/5 identical
++Z     ( 0.00, 0.00, 1.00)  255   0 255 255  +Z     5/5 identical
+-Z     ( 0.00, 0.00,-1.00)    0 255 255 255  -Z     5/5 identical
+
+== 2. per-face S/T mapping (fit of sc=2s-1, tc=2t-1) ==
+face sc fit                     tc fit                      max|d|     rms
++X   -0.995*z                                               0.0167  0.0093
+                                -0.995*y                    0.0167  0.0093
+-X   +0.995*z                                               0.0167  0.0093
+                                -0.995*y                    0.0167  0.0093
++Y   +0.995*x                                               0.0167  0.0093
+                                +0.995*z                    0.0167  0.0093
+-Y   +0.995*x                                               0.0167  0.0093
+                                -0.995*z                    0.0167  0.0093
++Z   +0.995*x                                               0.0167  0.0093
+                                -0.995*y                    0.0167  0.0093
+-Z   -0.995*x                                               0.0167  0.0093
+                                -0.995*y                    0.0167  0.0093
+
+== 3. comparison with GL ES and with note 65 ==
+face measured sc/tc         ES sc/tc     sc match   note65 row0/1 sign      
++X   -z/-y                  -z/-y        yes        -z / +y      -tc       
+-X   +z/-y                  +z/-y        yes        +z / +y      -tc       
++Y   +x/+z                  +x/+z        yes        +x / -z      -tc       
+-Y   +x/-z                  +x/-z        yes        +x / +z      -tc       
++Z   +x/-y                  +x/-y        yes        +x / +y      -tc       
+-Z   -x/-y                  -x/-y        yes        -x / +y      -tc       
+measured mapping equals GL ES table 3.11 on 6/6 faces
+note65 row1 is the negation of the measured tc on 6/6 faces
+
+== 4. tie resolution ==
+exact two-axis ties (|a|=|b|=1, small=0.2):
+  tie2 small=0 sgn=+1+1      -> +Z  dominant index 2 (predicted highest non-small 2) ok
+  tie2 small=0 sgn=+1-1      -> -Z  dominant index 2 (predicted highest non-small 2) ok
+  tie2 small=0 sgn=-1+1      -> +Z  dominant index 2 (predicted highest non-small 2) ok
+  tie2 small=0 sgn=-1-1      -> -Z  dominant index 2 (predicted highest non-small 2) ok
+  tie2 small=1 sgn=+1+1      -> +Z  dominant index 2 (predicted highest non-small 2) ok
+  tie2 small=1 sgn=+1-1      -> +Z  dominant index 2 (predicted highest non-small 2) ok
+  tie2 small=1 sgn=-1+1      -> -Z  dominant index 2 (predicted highest non-small 2) ok
+  tie2 small=1 sgn=-1-1      -> -Z  dominant index 2 (predicted highest non-small 2) ok
+  tie2 small=2 sgn=+1+1      -> +Y  dominant index 1 (predicted highest non-small 1) ok
+  tie2 small=2 sgn=+1-1      -> -Y  dominant index 1 (predicted highest non-small 1) ok
+  tie2 small=2 sgn=-1+1      -> +Y  dominant index 1 (predicted highest non-small 1) ok
+  tie2 small=2 sgn=-1-1      -> -Y  dominant index 1 (predicted highest non-small 1) ok
+  12/12 follow 'highest index wins'
+exact three-axis ties (|x|=|y|=|z|=1):
+  tie3 +1+1+1                -> +Z  dominant index 2
+  tie3 +1+1-1                -> -Z  dominant index 2
+  tie3 +1-1+1                -> +Z  dominant index 2
+  tie3 +1-1-1                -> -Z  dominant index 2
+  tie3 -1+1+1                -> +Z  dominant index 2
+  tie3 -1+1-1                -> -Z  dominant index 2
+  tie3 -1-1+1                -> +Z  dominant index 2
+  tie3 -1-1-1                -> -Z  dominant index 2
+  all to index 2 (+Z/-Z by sign of z): yes
+near ties (one tied component 0.001 larger):
+  27/27 near ties follow the strict argmax
+  zero vector -> +Z (note 65 predicts +Z)
+
+== 5. scale invariance ==
++X  1x/0.25x/4x -> identical (+X s=0.8828 t=0.3047)   -v -> -X  s=0.8828 t=0.6953
+-X  1x/0.25x/4x -> identical (-X s=0.8828 t=0.3047)   -v -> +X  s=0.8828 t=0.6953
++Y  1x/0.25x/4x -> identical (+Y s=0.6953 t=0.8828)   -v -> -Y  s=0.3047 t=0.8828
+-Y  1x/0.25x/4x -> identical (-Y s=0.6953 t=0.3047)   -v -> +Y  s=0.3047 t=0.3047
++Z  1x/0.25x/4x -> identical (+Z s=0.3047 t=0.1328)   -v -> -Z  s=0.3047 t=0.8828
+-Z  1x/0.25x/4x -> identical (-Z s=0.3047 t=0.1328)   -v -> +Z  s=0.3047 t=0.8828
+
+overall: PASS

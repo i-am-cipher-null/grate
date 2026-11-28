@@ -1,0 +1,41 @@
+# probe_cube mode=scale pattern=1 reps=3 cases=24
+# DISPLAY=:0
+NvRmPrivGetChipIdStub: Could not read Tegra chip id/rev 
+Expected on kernels without Tegra3 support, using Tegra2
+EGL_VERSION = 1.4
+EGL_VENDOR  = NVIDIA
+GL_VENDOR   = NVIDIA Corporation
+GL_RENDERER = NVIDIA Tegra
+GL_VERSION  = OpenGL ES 2.0 14.01002
+GLSL_VERSION= OpenGL ES GLSL 1.00
+GL_MAX_CUBE_MAP_TEXTURE_SIZE = 2048
+vertex compile = OK
+fragment compile = OK
+samplerCube program link = OK
+completeness probe dir=(0,0,1) px=125 130 130 255 face=+Z
++X scale=1                               dir=( 1.000, 0.400,-0.750) px= 25 227  77 255 face=+X s=0.8828 t=0.3047
++X scale=0.25                            dir=( 0.250, 0.100,-0.188) px= 25 227  77 255 face=+X s=0.8828 t=0.3047
++X scale=4                               dir=( 4.000, 1.600,-3.000) px= 25 227  77 255 face=+X s=0.8828 t=0.3047
++X scale=-1                              dir=(-1.000,-0.400, 0.750) px= 50 227 178 255 face=-X s=0.8828 t=0.6953
+-X scale=1                               dir=(-1.000, 0.400, 0.750) px= 50 227  77 255 face=-X s=0.8828 t=0.3047
+-X scale=0.25                            dir=(-0.250, 0.100, 0.188) px= 50 227  77 255 face=-X s=0.8828 t=0.3047
+-X scale=4                               dir=(-4.000, 1.600, 3.000) px= 50 227  77 255 face=-X s=0.8828 t=0.3047
+-X scale=-1                              dir=( 1.000,-0.400,-0.750) px= 25 227 178 255 face=+X s=0.8828 t=0.6953
++Y scale=1                               dir=( 0.400, 1.000, 0.750) px= 75 178 227 255 face=+Y s=0.6953 t=0.8828
++Y scale=0.25                            dir=( 0.100, 0.250, 0.188) px= 75 178 227 255 face=+Y s=0.6953 t=0.8828
++Y scale=4                               dir=( 1.600, 4.000, 3.000) px= 75 178 227 255 face=+Y s=0.6953 t=0.8828
++Y scale=-1                              dir=(-0.400,-1.000,-0.750) px=100  77 227 255 face=-Y s=0.3047 t=0.8828
+-Y scale=1                               dir=( 0.400,-1.000, 0.400) px=100 178  77 255 face=-Y s=0.6953 t=0.3047
+-Y scale=0.25                            dir=( 0.100,-0.250, 0.100) px=100 178  77 255 face=-Y s=0.6953 t=0.3047
+-Y scale=4                               dir=( 1.600,-4.000, 1.600) px=100 178  77 255 face=-Y s=0.6953 t=0.3047
+-Y scale=-1                              dir=(-0.400, 1.000,-0.400) px= 75  77  77 255 face=+Y s=0.3047 t=0.3047
++Z scale=1                               dir=(-0.400, 0.750, 1.000) px=125  77  32 255 face=+Z s=0.3047 t=0.1328
++Z scale=0.25                            dir=(-0.100, 0.188, 0.250) px=125  77  32 255 face=+Z s=0.3047 t=0.1328
++Z scale=4                               dir=(-1.600, 3.000, 4.000) px=125  77  32 255 face=+Z s=0.3047 t=0.1328
++Z scale=-1                              dir=( 0.400,-0.750,-1.000) px=150  77 227 255 face=-Z s=0.3047 t=0.8828
+-Z scale=1                               dir=( 0.400, 0.750,-1.000) px=150  77  32 255 face=-Z s=0.3047 t=0.1328
+-Z scale=0.25                            dir=( 0.100, 0.188,-0.250) px=150  77  32 255 face=-Z s=0.3047 t=0.1328
+-Z scale=4                               dir=( 1.600, 3.000,-4.000) px=150  77  32 255 face=-Z s=0.3047 t=0.1328
+-Z scale=-1                              dir=(-0.400,-0.750, 1.000) px=125  77 227 255 face=+Z s=0.3047 t=0.8828
+cases=24 stable=24 unstable=0 gl_errors=0
+result = PASS

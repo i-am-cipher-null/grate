@@ -1,0 +1,23 @@
+# probe_cube mode=centers pattern=0 reps=5 cases=6
+# DISPLAY=:0
+NvRmPrivGetChipIdStub: Could not read Tegra chip id/rev 
+Expected on kernels without Tegra3 support, using Tegra2
+EGL_VERSION = 1.4
+EGL_VENDOR  = NVIDIA
+GL_VENDOR   = NVIDIA Corporation
+GL_RENDERER = NVIDIA Tegra
+GL_VERSION  = OpenGL ES 2.0 14.01002
+GLSL_VERSION= OpenGL ES GLSL 1.00
+GL_MAX_CUBE_MAP_TEXTURE_SIZE = 2048
+vertex compile = OK
+fragment compile = OK
+samplerCube program link = OK
+completeness probe dir=(0,0,1) px=255 0 255 255 face=+Z
++X                                       dir=( 1.000, 0.000, 0.000) px=255   0   0 255 face=+X
+-X                                       dir=(-1.000, 0.000, 0.000) px=  0 255   0 255 face=-X
++Y                                       dir=( 0.000, 1.000, 0.000) px=  0   0 255 255 face=+Y
+-Y                                       dir=( 0.000,-1.000, 0.000) px=255 255   0 255 face=-Y
++Z                                       dir=( 0.000, 0.000, 1.000) px=255   0 255 255 face=+Z
+-Z                                       dir=( 0.000, 0.000,-1.000) px=  0 255 255 255 face=-Z
+cases=6 stable=6 unstable=0 gl_errors=0
+result = PASS

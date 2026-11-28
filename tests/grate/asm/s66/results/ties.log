@@ -1,0 +1,65 @@
+# probe_cube mode=ties pattern=0 reps=2 cases=48
+# DISPLAY=:0
+NvRmPrivGetChipIdStub: Could not read Tegra chip id/rev 
+Expected on kernels without Tegra3 support, using Tegra2
+EGL_VERSION = 1.4
+EGL_VENDOR  = NVIDIA
+GL_VENDOR   = NVIDIA Corporation
+GL_RENDERER = NVIDIA Tegra
+GL_VERSION  = OpenGL ES 2.0 14.01002
+GLSL_VERSION= OpenGL ES GLSL 1.00
+GL_MAX_CUBE_MAP_TEXTURE_SIZE = 2048
+vertex compile = OK
+fragment compile = OK
+samplerCube program link = OK
+completeness probe dir=(0,0,1) px=255 0 255 255 face=+Z
+tie2 small=0 sgn=-1-1                    dir=( 0.200,-1.000,-1.000) px=  0 255 255 255 face=-Z
+tie2 small=0 sgn=-1+1                    dir=( 0.200,-1.000, 1.000) px=255   0 255 255 face=+Z
+tie2 small=0 sgn=+1-1                    dir=( 0.200, 1.000,-1.000) px=  0 255 255 255 face=-Z
+tie2 small=0 sgn=+1+1                    dir=( 0.200, 1.000, 1.000) px=255   0 255 255 face=+Z
+tie2 small=1 sgn=-1-1                    dir=(-1.000, 0.200,-1.000) px=  0 255 255 255 face=-Z
+tie2 small=1 sgn=-1+1                    dir=( 1.000, 0.200,-1.000) px=  0 255 255 255 face=-Z
+tie2 small=1 sgn=+1-1                    dir=(-1.000, 0.200, 1.000) px=255   0 255 255 face=+Z
+tie2 small=1 sgn=+1+1                    dir=( 1.000, 0.200, 1.000) px=255   0 255 255 face=+Z
+tie2 small=2 sgn=-1-1                    dir=(-1.000,-1.000, 0.200) px=255 255   0 255 face=-Y
+tie2 small=2 sgn=-1+1                    dir=(-1.000, 1.000, 0.200) px=  0   0 255 255 face=+Y
+tie2 small=2 sgn=+1-1                    dir=( 1.000,-1.000, 0.200) px=255 255   0 255 face=-Y
+tie2 small=2 sgn=+1+1                    dir=( 1.000, 1.000, 0.200) px=  0   0 255 255 face=+Y
+tie3 +1+1+1                              dir=( 1.000, 1.000, 1.000) px=255   0 255 255 face=+Z
+tie3 -1+1+1                              dir=(-1.000, 1.000, 1.000) px=255   0 255 255 face=+Z
+tie3 +1-1+1                              dir=( 1.000,-1.000, 1.000) px=255   0 255 255 face=+Z
+tie3 -1-1+1                              dir=(-1.000,-1.000, 1.000) px=255   0 255 255 face=+Z
+tie3 +1+1-1                              dir=( 1.000, 1.000,-1.000) px=  0 255 255 255 face=-Z
+tie3 -1+1-1                              dir=(-1.000, 1.000,-1.000) px=  0 255 255 255 face=-Z
+tie3 +1-1-1                              dir=( 1.000,-1.000,-1.000) px=  0 255 255 255 face=-Z
+tie3 -1-1-1                              dir=(-1.000,-1.000,-1.000) px=  0 255 255 255 face=-Z
+near small=0 hi=1 sgn=-1-1               dir=( 0.200,-1.001,-1.000) px=255 255   0 255 face=-Y
+near small=0 hi=1 sgn=-1+1               dir=( 0.200,-1.001, 1.000) px=255 255   0 255 face=-Y
+near small=0 hi=1 sgn=+1-1               dir=( 0.200, 1.001,-1.000) px=  0   0 255 255 face=+Y
+near small=0 hi=1 sgn=+1+1               dir=( 0.200, 1.001, 1.000) px=  0   0 255 255 face=+Y
+near small=0 hi=2 sgn=-1-1               dir=( 0.200,-1.000,-1.001) px=  0 255 255 255 face=-Z
+near small=0 hi=2 sgn=-1+1               dir=( 0.200,-1.000, 1.001) px=255   0 255 255 face=+Z
+near small=0 hi=2 sgn=+1-1               dir=( 0.200, 1.000,-1.001) px=  0 255 255 255 face=-Z
+near small=0 hi=2 sgn=+1+1               dir=( 0.200, 1.000, 1.001) px=255   0 255 255 face=+Z
+near small=1 hi=2 sgn=-1-1               dir=(-1.000, 0.200,-1.001) px=  0 255 255 255 face=-Z
+near small=1 hi=2 sgn=-1+1               dir=( 1.000, 0.200,-1.001) px=  0 255 255 255 face=-Z
+near small=1 hi=2 sgn=+1-1               dir=(-1.000, 0.200, 1.001) px=255   0 255 255 face=+Z
+near small=1 hi=2 sgn=+1+1               dir=( 1.000, 0.200, 1.001) px=255   0 255 255 face=+Z
+near small=1 hi=0 sgn=-1-1               dir=(-1.001, 0.200,-1.000) px=  0 255   0 255 face=-X
+near small=1 hi=0 sgn=-1+1               dir=( 1.001, 0.200,-1.000) px=255   0   0 255 face=+X
+near small=1 hi=0 sgn=+1-1               dir=(-1.001, 0.200, 1.000) px=  0 255   0 255 face=-X
+near small=1 hi=0 sgn=+1+1               dir=( 1.001, 0.200, 1.000) px=255   0   0 255 face=+X
+near small=2 hi=0 sgn=-1-1               dir=(-1.001,-1.000, 0.200) px=  0 255   0 255 face=-X
+near small=2 hi=0 sgn=-1+1               dir=(-1.001, 1.000, 0.200) px=  0 255   0 255 face=-X
+near small=2 hi=0 sgn=+1-1               dir=( 1.001,-1.000, 0.200) px=255   0   0 255 face=+X
+near small=2 hi=0 sgn=+1+1               dir=( 1.001, 1.000, 0.200) px=255   0   0 255 face=+X
+near small=2 hi=1 sgn=-1-1               dir=(-1.000,-1.001, 0.200) px=255 255   0 255 face=-Y
+near small=2 hi=1 sgn=-1+1               dir=(-1.000, 1.001, 0.200) px=  0   0 255 255 face=+Y
+near small=2 hi=1 sgn=+1-1               dir=( 1.000,-1.001, 0.200) px=255 255   0 255 face=-Y
+near small=2 hi=1 sgn=+1+1               dir=( 1.000, 1.001, 0.200) px=  0   0 255 255 face=+Y
+near3 hi=0                               dir=( 1.001, 1.000, 1.000) px=255   0   0 255 face=+X
+near3 hi=1                               dir=( 1.000, 1.001, 1.000) px=  0   0 255 255 face=+Y
+near3 hi=2                               dir=( 1.000, 1.000, 1.001) px=255   0 255 255 face=+Z
+zero                                     dir=( 0.000, 0.000, 0.000) px=255   0 255 255 face=+Z
+cases=48 stable=48 unstable=0 gl_errors=0
+result = PASS
