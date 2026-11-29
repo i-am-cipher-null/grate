@@ -1,0 +1,25 @@
+/*
+ * s69 probe: mfu-wr2-rd2-sep3
+ *
+ * MFU writes r2 in batch 0; the ALU reads r2 in batch 3.
+ *
+ * One ALU packet per batch, alu_buffer_size = 1, so the reader batch is its own
+ * group and holds the session's single store.
+ */
+alu_buffer_size = 1
+pseq_to_dw_exec_nb = 1
+
+.asm
+EXEC
+	MFU:	mul0: r2, #1, #1
+;
+EXEC
+;
+EXEC
+;
+EXEC
+	ALU:
+		ALU0:	MAD  r0.lh,  r2,  #1,  #0
+		ALU1:	MAD  r1.lh,  #1,    #1,  #1
+	DW:	store rt1, r0, r1
+;

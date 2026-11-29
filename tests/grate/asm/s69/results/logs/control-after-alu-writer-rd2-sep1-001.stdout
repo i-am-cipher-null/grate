@@ -1,0 +1,20 @@
+
+INFO: Available cmdline arguments:
+	--fullscreen -f
+	--width -w value
+	--height -h value
+	--vsync -v
+	--nodisplay -n
+	--singlebuffered -s
+	--guard -g
+	--display -d value
+	--rotate-display-degrees -r value
+
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+attribute position @0 (input)
+attribute color @1 (input)
+attribute gl_Position @0 (output)
+attribute vcolor @7 (output)
+result 0xFF00F700

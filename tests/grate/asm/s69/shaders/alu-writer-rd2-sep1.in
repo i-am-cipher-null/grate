@@ -1,0 +1,23 @@
+/*
+ * s69 probe: alu-writer-rd2-sep1
+ *
+ * Control: the ALU writes r2 in batch 0 and the ALU reads r2 in batch 1,
+ * which exercises the cross-batch row read and the readout without the MFU.
+ *
+ * One ALU packet per batch, alu_buffer_size = 1, so the reader batch is its own
+ * group and holds the session's single store.
+ */
+alu_buffer_size = 1
+pseq_to_dw_exec_nb = 1
+
+.asm
+EXEC
+	ALU:
+		ALU0:	MAD  r2.lh,  #1,  #1,  #0
+;
+EXEC
+	ALU:
+		ALU0:	MAD  r0.lh,  r2,  #1,  #0
+		ALU1:	MAD  r1.lh,  #1,    #1,  #1
+	DW:	store rt1, r0, r1
+;

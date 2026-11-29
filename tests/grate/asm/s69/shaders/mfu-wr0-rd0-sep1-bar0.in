@@ -1,0 +1,23 @@
+/*
+ * s69 probe: mfu-wr0-rd0-sep1-bar0
+ *
+ * Different producer value: MFU writes r0 = bar0 * 1.0 in batch 0; the
+ * ALU reads r0 in batch 1. The barycentric source clips the store code
+ * to the top value, so the readout must differ from the 1.0 sentinel.
+ *
+ * One ALU packet per batch, alu_buffer_size = 1, so the reader batch is its own
+ * group and holds the session's single store.
+ */
+alu_buffer_size = 1
+pseq_to_dw_exec_nb = 1
+
+.asm
+EXEC
+	MFU:	mul0: r0, bar0, #1
+;
+EXEC
+	ALU:
+		ALU0:	MAD  r2.lh,  r0,  #1,  #0
+		ALU1:	MAD  r3.lh,  #1,    #1,  #1
+	DW:	store rt1, r2, r3
+;

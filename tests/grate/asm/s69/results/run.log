@@ -1,0 +1,91 @@
+control-before immediate-operand            run 1: pass result=0x000000FF
+control-before varying-pipeline             run 1: pass result=0xFF01FF00
+control-before alu-writer-rd2-sep1          run 1: pass result=0xFF00F700
+control-before baseline-noproducer-rd2      run 1: pass result=0xFF000000
+variant        mfu-wr0-rd0-sep1             run 1: pass result=0xFF00F700
+variant        mfu-wr0-rd0-sep1             run 2: pass result=0xFF00F700
+variant        mfu-wr0-rd0-sep1             run 3: pass result=0xFF00F700
+variant        mfu-wr0-rd0-sep2             run 1: pass result=0xFF00F700
+variant        mfu-wr0-rd0-sep2             run 2: pass result=0xFF00F700
+variant        mfu-wr0-rd0-sep2             run 3: pass result=0xFF00F700
+variant        mfu-wr1-rd1-sep1             run 1: pass result=0xFF00F700
+variant        mfu-wr1-rd1-sep1             run 2: pass result=0xFF00F700
+variant        mfu-wr1-rd1-sep1             run 3: pass result=0xFF00F700
+variant        mfu-wr1-rd1-sep2             run 1: pass result=0xFF00F700
+variant        mfu-wr1-rd1-sep2             run 2: pass result=0xFF00F700
+variant        mfu-wr1-rd1-sep2             run 3: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1             run 1: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1             run 2: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1             run 3: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1             run 4: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1             run 5: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep2             run 1: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep2             run 2: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep2             run 3: pass result=0xFF00F700
+variant        mfu-wr3-rd3-sep1             run 1: pass result=0xFF00F700
+variant        mfu-wr3-rd3-sep1             run 2: pass result=0xFF00F700
+variant        mfu-wr3-rd3-sep1             run 3: pass result=0xFF00F700
+variant        mfu-wr3-rd3-sep2             run 1: pass result=0xFF00F700
+variant        mfu-wr3-rd3-sep2             run 2: pass result=0xFF00F700
+variant        mfu-wr3-rd3-sep2             run 3: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep3             run 1: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep3             run 2: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep3             run 3: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep4             run 1: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep4             run 2: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep4             run 3: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-bar0        run 1: pass result=0xFF00FF00
+variant        mfu-wr2-rd2-sep1-bar0        run 2: pass result=0xFF00FF00
+variant        mfu-wr2-rd2-sep1-bar0        run 3: pass result=0xFF00FF00
+variant        mfu-wr0-rd0-sep1-bar0        run 1: pass result=0xFF00FF00
+variant        mfu-wr0-rd0-sep1-bar0        run 2: pass result=0xFF00FF00
+variant        mfu-wr0-rd0-sep1-bar0        run 3: pass result=0xFF00FF00
+variant        mfu-wr2-rd2-sep1-bar1        run 1: pass result=0xFF00FF00
+variant        mfu-wr2-rd2-sep1-bar1        run 2: pass result=0xFF00FF00
+variant        mfu-wr2-rd2-sep1-bar1        run 3: pass result=0xFF00FF00
+variant        mfu-wr2-rd2-sep1-mul1        run 1: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-mul1        run 2: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-mul1        run 3: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-word2       run 1: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-word2       run 2: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-word2       run 3: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-word3       run 1: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-word3       run 2: pass result=0xFF00F700
+variant        mfu-wr2-rd2-sep1-word3       run 3: pass result=0xFF00F700
+variant        wrongdest-wr3-rd2            run 1: pass result=0xFF000000
+variant        wrongdest-wr3-rd2            run 2: pass result=0xFF000000
+variant        wrongdest-wr3-rd2            run 3: pass result=0xFF000000
+variant        wrongdest-wr0-rd1            run 1: pass result=0xFF000000
+variant        wrongdest-wr0-rd1            run 2: pass result=0xFF000000
+variant        wrongdest-wr0-rd1            run 3: pass result=0xFF000000
+variant        wrongdest-wr1-rd0            run 1: pass result=0xFF000000
+variant        wrongdest-wr1-rd0            run 2: pass result=0xFF000000
+variant        wrongdest-wr1-rd0            run 3: pass result=0xFF000000
+variant        baseline-noproducer-rd2      run 1: pass result=0xFF000000
+variant        baseline-noproducer-rd2      run 2: pass result=0xFF000000
+variant        baseline-noproducer-rd2      run 3: pass result=0xFF000000
+variant        baseline-noproducer-rd0      run 1: pass result=0xFF000000
+variant        baseline-noproducer-rd0      run 2: pass result=0xFF000000
+variant        baseline-noproducer-rd0      run 3: pass result=0xFF000000
+variant        baseline-filler-only-rd2     run 1: pass result=0xFF000000
+variant        baseline-filler-only-rd2     run 2: pass result=0xFF000000
+variant        baseline-filler-only-rd2     run 3: pass result=0xFF000000
+variant        alu-writer-rd2-sep1          run 1: pass result=0xFF00F700
+variant        alu-writer-rd2-sep1          run 2: pass result=0xFF00F700
+variant        alu-writer-rd2-sep1          run 3: pass result=0xFF00F700
+variant        alu-writer-rd3-sep1          run 1: pass result=0xFF00F700
+variant        alu-writer-rd3-sep1          run 2: pass result=0xFF00F700
+variant        alu-writer-rd3-sep1          run 3: pass result=0xFF00F700
+control-after  immediate-operand            run 1: pass result=0x000000FF
+control-after  varying-pipeline             run 1: pass result=0xFF01FF00
+control-after  alu-writer-rd2-sep1          run 1: pass result=0xFF00F700
+control-after  baseline-noproducer-rd2      run 1: pass result=0xFF000000
+{
+  "failed": 0,
+  "results_file": "results.tsv",
+  "variants_started": true,
+  "passed": 82,
+  "success": true,
+  "logs_directory": "logs/",
+  "runs": 82
+}

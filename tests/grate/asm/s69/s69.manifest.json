@@ -1,0 +1,155 @@
+{
+  "variants": [
+    {
+      "name": "mfu-wr0-rd0-sep1",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr0-rd0-sep1.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr0-rd0-sep2",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr0-rd0-sep2.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr1-rd1-sep1",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr1-rd1-sep1.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr1-rd1-sep2",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr1-rd1-sep2.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep1",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep1.in",
+      "repeat": 5,
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep2",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep2.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr3-rd3-sep1",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr3-rd3-sep1.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr3-rd3-sep2",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr3-rd3-sep2.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep3",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep3.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep4",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep4.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep1-bar0",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep1-bar0.in",
+      "expected": "0xFF00FF00"
+    },
+    {
+      "name": "mfu-wr0-rd0-sep1-bar0",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr0-rd0-sep1-bar0.in",
+      "expected": "0xFF00FF00"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep1-bar1",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep1-bar1.in",
+      "expected": "0xFF00FF00"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep1-mul1",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep1-mul1.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep1-word2",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep1-word2.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "mfu-wr2-rd2-sep1-word3",
+      "fs": "tests/grate/asm/s69/shaders/mfu-wr2-rd2-sep1-word3.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "wrongdest-wr3-rd2",
+      "fs": "tests/grate/asm/s69/shaders/wrongdest-wr3-rd2.in",
+      "expected": "0xFF000000"
+    },
+    {
+      "name": "wrongdest-wr0-rd1",
+      "fs": "tests/grate/asm/s69/shaders/wrongdest-wr0-rd1.in",
+      "expected": "0xFF000000"
+    },
+    {
+      "name": "wrongdest-wr1-rd0",
+      "fs": "tests/grate/asm/s69/shaders/wrongdest-wr1-rd0.in",
+      "expected": "0xFF000000"
+    },
+    {
+      "name": "baseline-noproducer-rd2",
+      "fs": "tests/grate/asm/s69/shaders/baseline-noproducer-rd2.in",
+      "expected": "0xFF000000"
+    },
+    {
+      "name": "baseline-noproducer-rd0",
+      "fs": "tests/grate/asm/s69/shaders/baseline-noproducer-rd0.in",
+      "expected": "0xFF000000"
+    },
+    {
+      "name": "baseline-filler-only-rd2",
+      "fs": "tests/grate/asm/s69/shaders/baseline-filler-only-rd2.in",
+      "expected": "0xFF000000"
+    },
+    {
+      "name": "alu-writer-rd2-sep1",
+      "fs": "tests/grate/asm/s69/shaders/alu-writer-rd2-sep1.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "alu-writer-rd3-sep1",
+      "fs": "tests/grate/asm/s69/shaders/alu-writer-rd3-sep1.in",
+      "expected": "0xFF00F700"
+    }
+  ],
+  "name": "s69-mfu-row-visibility",
+  "program": {
+    "lnk": "tests/grate/asm/linker_vs_tests.txt",
+    "fs": "tests/grate/asm/s69/shaders/baseline-noproducer-rd2.in",
+    "vs": "tests/grate/asm/vs_mov.txt"
+  },
+  "controls": [
+    {
+      "name": "immediate-operand",
+      "fs": "tests/grate/asm/fs_alu_immediate_control.txt",
+      "expected": "0x000000FF"
+    },
+    {
+      "name": "varying-pipeline",
+      "fs": "tests/grate/asm/fs_vs_tests.txt",
+      "expected": "0xFF01FF00"
+    },
+    {
+      "name": "alu-writer-rd2-sep1",
+      "fs": "tests/grate/asm/s69/shaders/alu-writer-rd2-sep1.in",
+      "expected": "0xFF00F700"
+    },
+    {
+      "name": "baseline-noproducer-rd2",
+      "fs": "tests/grate/asm/s69/shaders/baseline-noproducer-rd2.in",
+      "expected": "0xFF000000"
+    }
+  ],
+  "timeout": 20,
+  "repeat": 3
+}

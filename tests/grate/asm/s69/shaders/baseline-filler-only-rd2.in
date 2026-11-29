@@ -1,0 +1,21 @@
+/*
+ * s69 probe: baseline-filler-only-rd2
+ *
+ * Control: one NOP batch, then the ALU reads unwritten r2, so the batch
+ * structure alone cannot produce the sentinel.
+ *
+ * One ALU packet per batch, alu_buffer_size = 1, so the reader batch is its own
+ * group and holds the session's single store.
+ */
+alu_buffer_size = 1
+pseq_to_dw_exec_nb = 1
+
+.asm
+EXEC
+;
+EXEC
+	ALU:
+		ALU0:	MAD  r0.lh,  r2,  #1,  #0
+		ALU1:	MAD  r1.lh,  #1,    #1,  #1
+	DW:	store rt1, r0, r1
+;

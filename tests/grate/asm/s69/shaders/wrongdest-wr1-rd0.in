@@ -1,0 +1,22 @@
+/*
+ * s69 probe: wrongdest-wr1-rd0
+ *
+ * Control: the MFU writes r1 in batch 0 but the ALU reads r0 in batch 1.
+ * A correct destination mapping leaves r0 at 0.0.
+ *
+ * One ALU packet per batch, alu_buffer_size = 1, so the reader batch is its own
+ * group and holds the session's single store.
+ */
+alu_buffer_size = 1
+pseq_to_dw_exec_nb = 1
+
+.asm
+EXEC
+	MFU:	mul0: r1, #1, #1
+;
+EXEC
+	ALU:
+		ALU0:	MAD  r2.lh,  r0,  #1,  #0
+		ALU1:	MAD  r3.lh,  #1,    #1,  #1
+	DW:	store rt1, r2, r3
+;

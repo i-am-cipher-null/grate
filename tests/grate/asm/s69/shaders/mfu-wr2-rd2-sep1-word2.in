@@ -1,0 +1,23 @@
+/*
+ * s69 probe: mfu-wr2-rd2-sep1-word2
+ *
+ * Same as mfu-wr2-rd2-sep1 but the write is the 2nd MFU word of the
+ * producer batch, after 1 NOP MFU word(s).
+ *
+ * One ALU packet per batch, alu_buffer_size = 1, so the reader batch is its own
+ * group and holds the session's single store.
+ */
+alu_buffer_size = 1
+pseq_to_dw_exec_nb = 1
+
+.asm
+EXEC
+	MFU:	NOP
+	MFU:	mul0: r2, #1, #1
+;
+EXEC
+	ALU:
+		ALU0:	MAD  r0.lh,  r2,  #1,  #0
+		ALU1:	MAD  r1.lh,  #1,    #1,  #1
+	DW:	store rt1, r0, r1
+;

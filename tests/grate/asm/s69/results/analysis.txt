@@ -1,0 +1,34 @@
+s69 MFU row-write visibility
+results: /home/freebuff/src/grate/tests/grate/asm/s69/results/results.tsv
+
+case                           expected     observed                     runs  status
+immediate-operand              0x000000FF   0x000000FF                      2  pass
+varying-pipeline               0xFF01FF00   0xFF01FF00                      2  pass
+alu-writer-rd2-sep1            0xFF00F700   0xFF00F700                      5  pass
+baseline-noproducer-rd2        0xFF000000   0xFF000000                      5  pass
+mfu-wr0-rd0-sep1               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr0-rd0-sep2               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr1-rd1-sep1               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr1-rd1-sep2               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr2-rd2-sep1               0xFF00F700   0xFF00F700                      5  pass
+mfu-wr2-rd2-sep2               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr3-rd3-sep1               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr3-rd3-sep2               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr2-rd2-sep3               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr2-rd2-sep4               0xFF00F700   0xFF00F700                      3  pass
+mfu-wr2-rd2-sep1-bar0          0xFF00FF00   0xFF00FF00                      3  pass
+mfu-wr0-rd0-sep1-bar0          0xFF00FF00   0xFF00FF00                      3  pass
+mfu-wr2-rd2-sep1-bar1          0xFF00FF00   0xFF00FF00                      3  pass
+mfu-wr2-rd2-sep1-mul1          0xFF00F700   0xFF00F700                      3  pass
+mfu-wr2-rd2-sep1-word2         0xFF00F700   0xFF00F700                      3  pass
+mfu-wr2-rd2-sep1-word3         0xFF00F700   0xFF00F700                      3  pass
+wrongdest-wr3-rd2              0xFF000000   0xFF000000                      3  pass
+wrongdest-wr0-rd1              0xFF000000   0xFF000000                      3  pass
+wrongdest-wr1-rd0              0xFF000000   0xFF000000                      3  pass
+baseline-noproducer-rd0        0xFF000000   0xFF000000                      3  pass
+baseline-filler-only-rd2       0xFF000000   0xFF000000                      3  pass
+alu-writer-rd3-sep1            0xFF00F700   0xFF00F700                      3  pass
+
+distinct result words: 5 0x000000FF 0xFF000000 0xFF00F700 0xFF00FF00 0xFF01FF00
+runs: 82, failed: 0
+overall: PASS

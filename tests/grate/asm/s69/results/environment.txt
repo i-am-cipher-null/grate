@@ -1,0 +1,20 @@
+date    = 2026-11-29T09:46:03Z
+host    = kusma-ac100-blob
+kernel  = 3.1.10-6-ac100
+user    = freebuff
+display = :0
+Hardware	: Toshiba AC100 / Dynabook AZ
+ii  nvidia-tegra                          16.3-0ubuntu2                              armhf        NVIDIA binary Xorg driver for Tegra2 (ventana) GPUs.
+assembler = /home/freebuff/src/grate/build/assembler-s69
+36e837b041329f351063db7ae721eabe6350da73044545299b55b7686747d826  /home/freebuff/src/grate/build/assembler-s69
+--- device nodes used ---
+crw-rw----+ 1 root root 251,  0 nov.  28 11:10 /dev/nvhost-gr3d
+crw-rw----+ 1 root root  10, 61 nov.  29 10:46 /dev/nvmap
+--- GLES identity on this device (recorded by the s68 GLES probe;
+    these probes use nvhost-gr3d directly and do not go through GLES) ---
+EGL_VERSION  = 1.4
+EGL_VENDOR   = NVIDIA
+GL_VENDOR    = NVIDIA Corporation
+GL_RENDERER  = NVIDIA Tegra
+GL_VERSION   = OpenGL ES 2.0 14.01002
+GLSL_VERSION = OpenGL ES GLSL 1.00

@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "failed": 0,
+    "results_file": "results.tsv",
+    "variants_started": true,
+    "passed": 82,
+    "success": true,
+    "logs_directory": "logs/",
+    "runs": 82
+  },
+  "runner": "tests/grate/asm/s69/s69_runner.py (Python 3.4 compatible)",
+  "manifest_sha256": "055aa29cc473039c4ebd3ad0151d035f6c86b4849086c25ee3dc50128c74af1d",
+  "control_repeat": 1,
+  "repeat": 3,
+  "python": "3.4.3",
+  "assembler": "/home/freebuff/src/grate/build/assembler-s69",
+  "created_utc": "2026-11-29T09:46:00.118062Z",
+  "git_commit": "840d470c4295551ba2ac483016ca5554b4340633",
+  "manifest": "/home/freebuff/src/grate/tests/grate/asm/s69/s69.manifest.json",
+  "timeout_seconds": 20,
+  "platform": "linux",
+  "name": "s69-mfu-row-visibility"
+}
