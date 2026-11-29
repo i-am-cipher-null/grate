@@ -77,7 +77,13 @@ FX10 is a signed 10-bit two's-complement fixed-point value with eight fractional
 
 ## ALU instruction word encoding
 
-The ALU instructions comes in packets of 3 or 4 scalar instructions (the fourth instruction can be traded for embedded constants). Each ALU instruction package seems to run pipelined, and each instruction in a package can use partial results from the previous instruction.
+ALU instructions execute in packets of up to four scalar slots (the fourth
+slot can be traded for embedded constants). A row or global register read
+within a packet sees the value held before that packet. A row/global
+read-after-write within one batch is not a dependable way to pass a value to
+another packet; the slot-result forwarding path described under Result
+accumulation is separate from the row/global register file and provides the
+tested packet-to-packet path.
 
 |   Bits | Meaning                  |
 |-------:|:-------------------------|
@@ -114,12 +120,23 @@ Unlike a regular ALU instruction, the ALU3 instruction words, constituting immed
 
 #### Opcodes:
 
-| opcode | Mnemonic | Meaning            | pseudo-code                |
-|-------:|:--------:|:-------------------|:---------------------------|
-|      0 |    MAD   | Multiply-Add       | rA * rB + rC * rD          |
-|      1 |    MIN   | Minimum            | min(rA * rB, rC * rD)      |
-|      2 |    MAX   | Maximum            | max(rA * rB, rC * rD)      |
-|      3 |    CMP   | Compare and select | (rA < 0) ? rB : (rC * rD)  |
+| opcode | Mnemonic | Meaning            | pseudo-code                    |
+|-------:|:--------:|:-------------------|:-------------------------------|
+|      0 |   MAD    | Multiply-Add       | rA * rB + rC * rD              |
+|      1 |   MIN    | Minimum            | min(rA * rB, rC)               |
+|      2 |   MAX    | Maximum            | max(rA * rB, rC)               |
+|      3 |   CSEL   | Conditional select | (rA * rB < 0) ? rB : (rC * rD) |
+
+CSEL tests the sign of `rA * rB`. It returns the unmultiplied `rB` when that
+product is negative and returns `rC * rD` otherwise. A zero product takes the
+latter branch.
+Negative values in the `rC * rD` candidate and negative zero have not been
+tested.
+
+The MIN/MAX pseudo-code entries describe the tested form with the fourth
+source set to `#1`. The first term is multiplied by `rB`, while the second
+term is `rC`; both operations compare signed values, and result scaling
+follows the selected result. Other fourth-source encodings are not established.
 
 #### Scale result:
 
@@ -129,6 +146,19 @@ Unlike a regular ALU instruction, the ALU3 instruction words, constituting immed
 |   1   |    x2    |
 |   2   |    x4    |
 |   3   |    / 2   |
+
+#### Result saturation
+
+ALU bit 56 (`sat`) clamps the result to the inclusive range 0.0..1.0.
+The result path is:
+
+`operation -> result scale -> saturation -> condition code -> write`
+
+Saturation is applied after result scaling and before condition-code
+evaluation. A value of 2.0 becomes 1.0, -0.5 becomes 0.0, and an in-range
+value is unchanged. Saturation is defined for MAD, MUL and MAX in FP20
+(`.lh`) and FX10 (`.l*`) destinations, and for MIN in an FP20 destination.
+Its behavior with accumulation or a condition-register destination is unknown.
 
 #### Condition code:
 
@@ -141,13 +171,21 @@ The conditional operation is applied to the ALU's result, so the final result is
 |     2 | greater than zero        |
 |     3 | greater or equal to zero |
 
+A non-zero condition code replaces the arithmetic result with a Boolean 0.0
+or 1.0 result. No additional condition-enable bit is required.
+
 #### Condition registers:
 
-The condition register comprises two fixed10 values, 0.0 or 1.0. In order to write a value to the condition register, the destination register should be selected to the condition register 64..71. To write to the higher part of the condition register, "write high subregister" bit needs to be set; otherwise lower part will be written regardless of the "write low subregister" bit state.
+Condition-register destinations are selected from registers 64..71. Each
+condition register has low and high FX10 sub-registers holding Boolean values
+0.0 or 1.0. A write stores a Boolean derived from the ALU result; a condition modifier
+first replaces that result with the condition's Boolean value. The low and high sub-registers were independently addressable in the tested
+cases. The high sub-register is selected with the write-high bit.
 
-    Condition register stored value = !!(ALU result)
-
-Looks like ALU can address up to 2 source CR's in one ALU[0-3] sub-instruction.
+A read in the same ALU packet as the write returned the old value (zero in the
+test), while a read in the next packet observed the updated value. Thus the
+tested condition-register write is not forwarded to another scalar slot in
+the same packet. Other condition-register source-selector combinations are not fully mapped.
 
 #### Kill register:
 
@@ -204,18 +242,76 @@ Patents:
 |     75 | polygon face            |
 |     76 | kill (discard) fragment |
 
+The row-register range 0..15 is four groups of four components:
+`r(4 * group + component)`. The fixed MFU multiplier interface is
+`r0..r3`; TEX also uses these four registers, with bit 4 selecting the
+coordinate order and bit 5 selecting the destination pair. DW selects its
+source pair independently with bit 15. The ALU can address all sixteen row
+registers.
+
+ALU and MFU multiplier row writes are readable by later batches in the tested
+`alu_buffer_size = 1` arrangements. MFU fetch (`ipl`) row visibility and
+visibility with larger buffer groups are not established.
+
 #### Result accumulation:
 
 Patent: https://www.google.com/patents/US8521800
 
-When the "recv" bit is set, operand rC is overridden with the accumulation value.
+##### ALU result registers (`alu0`..`alu3`)
 
-|       | recv            | send             |
-|-------|-----------------|------------------|
-| ALU0: | ALU0 += ALU3    | No action        |
-| ALU1: | ALU1 += ALU0    | ALU0 += ALU1     |
-| ALU2: | ALU2 += ALU1    | ALU0 += ALU2     |
-| ALU3: | ALU3 += ALU2    | ALU2 += ALU3     |
+Registers `alu0`..`alu3` expose the results produced by ALU slots 0..3.
+The selected register is determined by the **writer's slot number**: slot N
+writes the value read through `aluN`; the ordinary destination register number
+24..27 does not select the register.
+
+ALU packets are buffered in groups controlled by `alu_buffer_size`. With one
+ALU packet in a group, any other slot in that packet can read `aluN`; a slot
+reading its own latch receives zero. With multiple packets, a read in packet
+k receives slot N's result from packet `(k - 1) mod M`, where M is the number
+of packets in the group. This predecessor rule is established for the tested packet-group
+configurations; other distributions are not established.
+
+The format must match: an FX10 low-half write is read through `aluN.l`,
+and an FP20 write (both halves) through bare `aluN`. The behavior of a
+high-half-only write has not been established.
+
+The ALU result registers are forwarding paths, not general-purpose storage. A value
+that must survive a group must be written to a row or global register. A
+limited carry from one group to the next occurs with
+`alu_buffer_size = 1`: the previous group's final packet slot-0 result can
+be read by slot 0 of the next group. Carry behavior for `alu_buffer_size`
+values 2, 3 and 4 is unknown. The relationship between ALU forwarding groups
+and DW groups when a batch contains multiple ALU packets is unknown.
+
+##### Packet-local `recv`/`send` accumulation (bits 60 and 61)
+
+The `recv` bit replaces operand rC with the accumulation value. The
+`send` bit sends a slot's raw result to another slot's accumulator.
+
+|       | recv         | send         |
+|:------|:-------------|:-------------|
+| ALU0: | ALU0 += ALU3 | ???          |
+| ALU1: | ALU1 += ALU0 | ALU0 += ALU1 |
+| ALU2: | ALU2 += ALU1 | ALU0 += ALU2 |
+| ALU3: | ALU3 += ALU2 | ALU2 += ALU3 |
+
+With `recv` set on slot j, that slot adds the preceding slot's raw result;
+slot 0 receives from slot 3. The preceding slot does not need `send` set.
+With `send` set, the raw result is delivered to the destination shown above.
+Incoming values are added to the destination slot's accumulator even when
+that slot does not have `recv` set. Multiple sends to one accumulator add
+together; positive overflow saturated at 1.0 in the tested case. These
+accumulation paths operate within one packet. Delivery to another packet is
+unknown.
+
+The destination of slot 0's `send` is unknown. The routing behavior for
+untested combinations, negative-value accumulation and saturation outside
+the tested positive overflow case is also unknown.
+
+Multiple ordinary writes to the same destination in one packet combine by
+bitwise OR of their encodings when the formats match, for both FX10 and FP20.
+Mixed FP20/FX10 writes are not understood. This write-collision behavior is
+separate from `recv`/`send` accumulation.
 
 #### Addition disable
 
@@ -225,6 +321,12 @@ When bit "addition disable" is set, the Multiply-Add operation turns into two mu
 |:----------------------:|:---------------------:|:---------------:|:----------------:|
 |            1           |           0           |      rC\*rD     |       rA\*rB     |
 |            0           |           1           |      rA\*rB     |       rC\*rD     |
+
+For ordinary ALU destinations, the write mask also determines the stored
+format: writing both halves (`.lh`) stores an FP20 value, while writing only
+the low or high half (`.l*` or `.*h`) stores an FX10 value in that half.
+A later unqualified FP20 read uses the high half, so a low-half-only FX10
+write is not a suitable producer for such a read.
 
 ## MFU instruction word encoding
 
