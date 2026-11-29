@@ -23,9 +23,7 @@ The different units seems to be synchronized by separate timing streams.
 
 ## Program sequencer
 
-Allows to execute large fragment shaders in multiple passes. This feature not used in practice, BLOB driver gives up on large shaders.
-
-Controls recirculation of pixel over the fragment shader pipeline.
+Controls recirculation of a pixel over the fragment-shader pipeline, allowing a program to execute in multiple passes. The conditions under which the driver uses this mechanism are unknown.
 
 Patent: https://www.google.com/patents/US8411096<br>
 Patent: https://www.google.com/patents/US8659601
@@ -34,14 +32,21 @@ Patent: https://www.google.com/patents/US8659601
 
 Patent: https://www.google.com/patents/US8856499
 
-Instructions schedule specifies the number of MFU instructions or ALU instruction packets (with an ALU packet encoding up to 4 scalar instructions, see below) executed by the respective stage, each from 0 to 3 per fragment pipeline instructions batch, with 0 being a NOP (see below).
+A scheduling word selects the first instruction or packet in the corresponding
+stream and the number to execute in the batch. MFU scheduling counts
+instruction words; ALU scheduling counts four-slot packets. A count of zero is
+a NOP, but the stage still occupies one clock cycle. A batch contains one PSEQ
+word, one MFU schedule word, one TEX word, one ALU schedule word, one ALU
+complement word and one DW word. It can issue up to three MFU words, one TEX
+word, three ALU packets and one DW word. The address is an index into the corresponding stream (MFU words or ALU packets).
 
 | Bits | Meaning                           |
 |-----:|:----------------------------------|
 | 2..7 | Address                           |
 | 0..1 | Number of instructions to execute |
 
-If the "number of instructions to execute" is 0, then the pipeline stage is NOP, however still takes 1 clock cycle. The "address" is the number of pushed instructions before the instruction to execute, so unit[Address] ... unit[Address + Number of instructions to execute] instructions (or instruction packets) will be executed, where unit stands for MFU or ALU.
+On AR20, the meanings of schedule-word bits 8..30 are unknown. These
+positions are set to zero in the AR20 schedule words used here.
 
 ## Registers
 
