@@ -801,21 +801,28 @@ target.
 
 ## PSEQ instruction word encoding
 
-PSEQ stands for Program Sequencer. It fetches raw data from a selected render target, converts that data into FX10 [FP20(?)] format and loads it into registers.
+PSEQ (Program Sequencer) fetches a selected render target into one of the
+two row-register pairs. The observed fetch encoding is
+`0x00800008 | (N << 16) | (pair << 1)`, where N is the render-target index
+and pair is 0 for r0/r1 or 1 for r2/r3. For example, `0x00820008` selects
+RT2 and r0/r1.
 
 |   Bits | Meaning                 |
 |-------:|:------------------------|
-| 24..31 | ???                     |
-|     23 | enable (?)              |
+| 25..31 | ???                     |
+|     24 | partial-write path      |
+|     23 | fetch enable            |
 | 20..22 | ???                     |
-| 16..19 | render target select    |
+| 16..19 | render-target index     |
 |  4..15 | ???                     |
-|      3 | enable (?)              |
+|      3 | fetch enable            |
 |      2 | ???                     |
 |      1 | dest registers select   |
 |      0 | ???                     |
 
-Note: bit 3 and bit 23 seems to usually be set together. It's not known which one is the actual enable-bit.
+Both bits 3 and 23 must be set for the ordinary fetch. Clearing either one
+suppressed the fetch and left the destination registers at their previous
+values.
 
 #### Destination registers select:
 
@@ -823,6 +830,52 @@ Note: bit 3 and bit 23 seems to usually be set together. It's not known which on
 |------:|:----------|
 |     1 | R2 - R3   |
 |     0 | R0 - R1   |
+
+Bits 16..19 select the render target. Fetches from bound RT1, RT3, RT4 and RT5 surfaces return the source values.
+Results for unbound target indexes are undefined.
+
+### Render-target formats
+
+For RT5, RGBA8888 preserves all four components in R, G, B, A order. The
+narrower formats convert as follows:
+
+| Format   | Result             |
+|:---------|:-------------------|
+| RGBA8888 | RGBA               |
+| A8       | (0, 0, 0, A)       |
+| L8       | (L, L, L, 1.0)     |
+| RGB565   | RGB 5/6/5, A = 1.0 |
+
+The round-trip establishes these mappings for the tested formats and RT5
+configuration, not for every target class or surface layout.
+
+### Partial-write path
+
+With bit 23 set, bit 24 selects a different observed path: the normal fetch
+does not occur, but the fourth component of the low destination word is
+cleared. This is a partial write, not ordinary fetch suppression. The role of
+the other fields in this form is unknown.
+
+### Addressing limits
+
+PSEQ fetch addressing follows the fetching fragment's window position, not
+an address left by a preceding DW store. A source map shifted by 16 columns
+is read back with the same shift.
+
+The identity mapping also holds for the tiled framebuffer, linear and tiled
+RT3, and a linear allocation with 16 texels of row-pitch padding. A tiled RT3
+allocation 16 texels wider than the target retains the same mapping. Other
+tile layouts and padding amounts are not characterized.
+
+Within one submission, a PSEQ fetch reads the most recent preceding write to
+the source surface. In the fetching draw, a store before the fetch is visible;
+a store after the fetch does not change the value already fetched. This
+ordering does not establish synchronization across separate submissions.
+
+The address-generation mechanism is unknown; the available results do not
+distinguish position registers from the fragment's own target coordinate.
+PSEQ visibility to MFU or ALU in the same batch, cross-submission visibility,
+source/destination aliasing, and other read/write orderings are unknown.
 
 ## More patents
 
