@@ -662,37 +662,80 @@ and varying clip-w behavior has not been fully characterized.
 
 ## TEX instruction word encoding
 
-The TEX instruction takes the texture coordinates and LOD bias from the first row of the pixel packet (i.e. R0-R3 registers) and writes the sampled data to that first row as well. 
+TEX reads S, T, R and LOD as FP20 values from the first row of the pixel
+packet, using the register group selected by bit 4. Coordinates must be
+present in those row registers before the TEX stage; ALU-produced coordinates
+are read from a preceding batch. The producer must write FP20 to both halves
+of the row (`.lh`); an FX10 low-half-only write is not a valid TEX coordinate. TEX writes the sampled RGBA result as FX10
+halves to the register pair selected by bit 5. The sample is available to the
+ALU and DW stages of the same batch in the tested `alu_buffer_size = 1`
+configuration.
 
-|   Bits | Meaning                               |
-|-------:|:--------------------------------------|
-| 13..31 | ???                                   |
-|     12 | enable bias                           |
-|     11 | ???                                   |
-|     10 | enable                                |
-|   6..9 | ???                                   |
-|      5 | sampled data destination regs select  |
-|      4 | texcoords / lod regs select           |
-|   0..3 | sampler index                         |
+|   Bits | Meaning                              |
+|-------:|:-------------------------------------|
+|     13 | explicit LOD                         |
+| 14..31 | ???                                  |
+|     12 | LOD bias                             |
+|     11 | ???                                  |
+|     10 | fetch enable                         |
+|   6..9 | ???                                  |
+|      5 | destination pair select              |
+|      4 | coordinate/LOD register group select |
+|   0..3 | sampler index                        |
 
+### Sampler and enable
 
-#### Texture coordinates and LOD registers select:
+Clearing bit 10 suppresses the fetch and leaves the destination registers
+unchanged. A control with bit 10 set overwrites the same registers, confirming
+that the disabled case is not a fetch that writes zero.
 
-The texture coordinate components (S, T, R) and level-of-detail bias are loaded from the row registers as fp20's.
+### Coordinate and destination registers
+
+The coordinate components S, T, R and the LOD value are read as FP20 from the
+row registers:
 
 |  Value | Meaning (S, T, R, LOD order) |
 |-------:|:-----------------------------|
 |      1 | R2, R3, R0, R1               |
 |      0 | R0, R1, R2, R3               |
 
-#### Sampled data destination registers select:
-
-The sampled RGBA data is stored in the two registers as four fx10's.
+Bit 5 selects the destination pair:
 
 |  Value | Meaning |
 |-------:|:--------|
 |      1 | R2-R3   |
 |      0 | R0-R1   |
+
+The RGBA channel order was confirmed through both destination pairs,
+r0-r1 and r2-r3. The four components retain RGBA order in the tested
+readback paths.
+
+Wrapping and filtering modes are configured in sampler state, separately
+from the TEX instruction word. They are not encoded by the fields documented
+here.
+
+### Cube-map sampling
+
+The Tegra 2 cube-sampling path selects faces in the order +X, -X, +Y,
+-Y, +Z and -Z. The MFU preparation described above produces row 0 as the
+cube S coordinate and row 1 as the negative of the cube T coordinate.
+The sign conversion occurs in the texture-sampling path, but its internal
+location is unknown.
+
+The row-2 descriptor agrees with the selected face, but direct consumption
+of row 2 by TEX has not been established. The tested cube mapping uses the
+GLES 2.0 face-coordinate convention on all six faces.
+
+### LOD selection
+
+Bit 12 selects LOD bias. When bit 12 is clear, bit 13 selects explicit LOD.
+With both bits clear, the LOD register is ignored and the texture unit uses a
+derivative-based estimate. When both bits are set, bias takes precedence in
+the tested hardware.
+
+The derivative-based path is handled by the fixed-function texture/sampler
+hardware. The exact derivative reduction, mip-level thresholds, and filtering
+policy are outside the scope of this instruction-word reference.
 
 ## DW instruction word encoding
 
