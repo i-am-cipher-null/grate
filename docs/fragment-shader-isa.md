@@ -743,18 +743,27 @@ Data write instruction controls write of values contained in the row registers R
 
 |   Bits | Meaning                 |
 |-------:|:------------------------|
-| 16..31 | ???                     |
+| 18..31 | ???                     |
+| 16..17 | render-target class     |
 |     15 | source registers select |
 | 11..14 | ???                     |
 |     10 | stencil write           |
 |   6..9 | ???                     |
 |   2..5 | render target index     |
-|      1 | ???                     |
-|      0 | enable                  |
+|   0..1 | write mode              |
+
+The low two bits select the operation: 0 is a no-op, 1 is an ordinary
+render-target write, 2 is a single-register spill write (`r0`), and 3 is a
+multi-register spill write. They are a mode field, not a simple enable bit.
+Bits 16..17 are a render-target class, separate from the target index. In the
+tested AR20 paths, class 1 is used for depth and class 2 for ordinary target
+stores. Class 0 also worked in some contexts; the remaining class meanings
+are unknown.
 
 #### Source registers select:
 
-Seems have no effect when the depth or stencil write enabled.
+The effect of source-register selection during depth or stencil writes is
+unknown.
 
 |  Value | Meaning |
 |-------:|:--------|
@@ -765,14 +774,30 @@ Seems have no effect when the depth or stencil write enabled.
 
 Some of the render targets have an additional special purpose, like depth/stencil store. They are hardwired and their special purpose is active under certain conditions, like when depth/stencil test is enabled.
 
-| Render target | Usage             |
-|--------------:|:------------------|
-|             0 | Depth buffer      |
-|             1 | Color buffer      |
-|             2 | Stencil buffer    |
-|             3 | Coverage buffer ? |
-|             4 | Spill buffer      |
-|         5..12 | MRT n+1           |
+#### DW execution and batching
+
+The ALU/DW buffer groups `alu_buffer_size` consecutive batches. When a group
+contains exactly one DW and it is in the group's first batch, the store
+completes at the end of the group and sees row-register writes made by later
+batches in that group. This behavior was tested with group sizes 2, 3 and 4;
+other sizes and arrangements are not established.
+
+The count field in the fragment start word at `0x520` counts execution
+slots: `number_of_batches * alu_buffer_size`. A count that is not a multiple
+of the group size hangs the draw. The driver currently writes the batch count,
+so its dispatch path uses `alu_buffer_size = 1`.
+
+| Render target | Usage                    |
+|--------------:|:-------------------------|
+|             0 | Depth buffer             |
+|             1 | Color buffer             |
+|             2 | Stencil buffer           |
+|             3 | Auxiliary shader surface |
+|             4 | Register-spill surface   |
+|         5..12 | MRT 1 + i                |
+
+RT3 is an auxiliary shader-accessible surface, not a fixed-function coverage
+target.
 
 ## PSEQ instruction word encoding
 
