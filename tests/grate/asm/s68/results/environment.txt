@@ -1,0 +1,21 @@
+date    = 2026-11-29T00:02:36Z
+host    = kusma-ac100-blob
+kernel  = 3.1.10-6-ac100
+user    = freebuff
+display = :0
+Hardware	: Toshiba AC100 / Dynabook AZ
++++-=====================================-==========================================-============-===============================================================================
+ii  nvidia-tegra                          16.3-0ubuntu2                              armhf        NVIDIA binary Xorg driver for Tegra2 (ventana) GPUs.
+--- device nodes ---
+crw-rw----+ 1 root root 253,  0 nov.  28 11:10 /dev/nvhost-ctrl
+crw-rw----+ 1 root root 250,  0 nov.  28 11:10 /dev/nvhost-gr2d
+crw-rw----+ 1 root root 251,  0 nov.  28 11:10 /dev/nvhost-gr3d
+crw-rw----+ 1 root root 249,  0 nov.  28 11:10 /dev/nvhost-isp
+crw-rw----+ 1 root root 252,  0 nov.  28 11:10 /dev/nvhost-mpe
+crw-rw----+ 1 root root 248,  0 nov.  28 11:10 /dev/nvhost-vi
+crw-rw----+ 1 root root  10, 61 nov.  29 01:00 /dev/nvmap
+--- user ACLs ---
+/dev/nvmap: user::rw- user:freebuff:rw- 
+/dev/nvhost-ctrl: user::rw- user:freebuff:rw- 
+/dev/nvhost-gr3d: user::rw- user:freebuff:rw- 
+/dev/nvhost-gr2d: user::rw- user:freebuff:rw- 

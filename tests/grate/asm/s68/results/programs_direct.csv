@@ -1,0 +1,2 @@
+mode,vs_perm,fs_perm,prog,vs_compile,fs_compile,link,a_pos,a_dir,u_cube,a_dir_active,ok,gl_errors
+direct,direct,direct,3,OK,OK,OK,0,-1,0,0,1,0

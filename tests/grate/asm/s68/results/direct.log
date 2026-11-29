@@ -1,0 +1,53 @@
+# probe_perm mode=direct dirs=36 reps=2
+# DISPLAY=:0
+NvRmPrivGetChipIdStub: Could not read Tegra chip id/rev 
+Expected on kernels without Tegra3 support, using Tegra2
+EGL_VERSION = 1.4
+EGL_VENDOR  = NVIDIA
+GL_VENDOR   = NVIDIA Corporation
+GL_RENDERER = NVIDIA Tegra
+GL_VERSION  = OpenGL ES 2.0 14.01002
+GLSL_VERSION= OpenGL ES GLSL 1.00
+GL_MAX_CUBE_MAP_TEXTURE_SIZE = 2048
+vs       direct compile = OK
+fs       direct compile = OK
+link direct+direct = OK
+completeness dir=(0,0,1) px=125 130 130 255 face=+Z
+XD_xyz           base=XD perm=xyz dir=( 1.000, 0.310,-0.570) px= 25 202  89 255 face=+X s=0.7891 t=0.3516
+XN_xyz           base=XN perm=xyz dir=(-1.000,-0.310, 0.570) px= 50 202 166 255 face=-X s=0.7891 t=0.6484
+YD_xyz           base=YD perm=xyz dir=( 0.420, 1.000,-0.290) px= 75 182  89 255 face=+Y s=0.7109 t=0.3516
+YN_xyz           base=YN perm=xyz dir=(-0.420,-1.000, 0.290) px=100  73  89 255 face=-Y s=0.2891 t=0.3516
+ZD_xyz           base=ZD perm=xyz dir=( 0.230,-0.470, 1.000) px=125 158 190 255 face=+Z s=0.6172 t=0.7422
+ZN_xyz           base=ZN perm=xyz dir=(-0.230, 0.470,-1.000) px=150 158  65 255 face=-Z s=0.6172 t=0.2578
+XD_xzy           base=XD perm=xzy dir=( 1.000,-0.570, 0.310) px= 25  89 202 255 face=+X s=0.3516 t=0.7891
+XN_xzy           base=XN perm=xzy dir=(-1.000, 0.570,-0.310) px= 50  89  53 255 face=-X s=0.3516 t=0.2109
+YD_xzy           base=YD perm=xzy dir=( 0.420,-0.290, 1.000) px=125 182 166 255 face=+Z s=0.7109 t=0.6484
+YN_xzy           base=YN perm=xzy dir=(-0.420, 0.290,-1.000) px=150 182  89 255 face=-Z s=0.7109 t=0.3516
+ZD_xzy           base=ZD perm=xzy dir=( 0.230, 1.000,-0.470) px= 75 158  65 255 face=+Y s=0.6172 t=0.2578
+ZN_xzy           base=ZN perm=xzy dir=(-0.230,-1.000, 0.470) px=100  97  65 255 face=-Y s=0.3828 t=0.2578
+XD_yxz           base=XD perm=yxz dir=( 0.310, 1.000,-0.570) px= 75 166  53 255 face=+Y s=0.6484 t=0.2109
+XN_yxz           base=XN perm=yxz dir=(-0.310,-1.000, 0.570) px=100  89  53 255 face=-Y s=0.3516 t=0.2109
+YD_yxz           base=YD perm=yxz dir=( 1.000, 0.420,-0.290) px= 25 166  73 255 face=+X s=0.6484 t=0.2891
+YN_yxz           base=YN perm=yxz dir=(-1.000,-0.420, 0.290) px= 50 166 182 255 face=-X s=0.6484 t=0.7109
+ZD_yxz           base=ZD perm=yxz dir=(-0.470, 0.230, 1.000) px=125  65  97 255 face=+Z s=0.2578 t=0.3828
+ZN_yxz           base=ZN perm=yxz dir=( 0.470,-0.230,-1.000) px=150  65 158 255 face=-Z s=0.2578 t=0.6172
+XD_yzx           base=XD perm=yzx dir=( 0.310,-0.570, 1.000) px=125 166 202 255 face=+Z s=0.6484 t=0.7891
+XN_yzx           base=XN perm=yzx dir=(-0.310, 0.570,-1.000) px=150 166  53 255 face=-Z s=0.6484 t=0.2109
+YD_yzx           base=YD perm=yzx dir=( 1.000,-0.290, 0.420) px= 25  73 166 255 face=+X s=0.2891 t=0.6484
+YN_yzx           base=YN perm=yzx dir=(-1.000, 0.290,-0.420) px= 50  73  89 255 face=-X s=0.2891 t=0.3516
+ZD_yzx           base=ZD perm=yzx dir=(-0.470, 1.000, 0.230) px= 75  65 158 255 face=+Y s=0.2578 t=0.6172
+ZN_yzx           base=ZN perm=yzx dir=( 0.470,-1.000,-0.230) px=100 190 158 255 face=-Y s=0.7422 t=0.6172
+XD_zxy           base=XD perm=zxy dir=(-0.570, 1.000, 0.310) px= 75  53 166 255 face=+Y s=0.2109 t=0.6484
+XN_zxy           base=XN perm=zxy dir=( 0.570,-1.000,-0.310) px=100 202 166 255 face=-Y s=0.7891 t=0.6484
+YD_zxy           base=YD perm=zxy dir=(-0.290, 0.420, 1.000) px=125  89  73 255 face=+Z s=0.3516 t=0.2891
+YN_zxy           base=YN perm=zxy dir=( 0.290,-0.420,-1.000) px=150  89 182 255 face=-Z s=0.3516 t=0.7109
+ZD_zxy           base=ZD perm=zxy dir=( 1.000, 0.230,-0.470) px= 25 190  97 255 face=+X s=0.7422 t=0.3828
+ZN_zxy           base=ZN perm=zxy dir=(-1.000,-0.230, 0.470) px= 50 190 158 255 face=-X s=0.7422 t=0.6172
+XD_zyx           base=XD perm=zyx dir=(-0.570, 0.310, 1.000) px=125  53  89 255 face=+Z s=0.2109 t=0.3516
+XN_zyx           base=XN perm=zyx dir=( 0.570,-0.310,-1.000) px=150  53 166 255 face=-Z s=0.2109 t=0.6484
+YD_zyx           base=YD perm=zyx dir=(-0.290, 1.000, 0.420) px= 75  89 182 255 face=+Y s=0.3516 t=0.7109
+YN_zyx           base=YN perm=zyx dir=( 0.290,-1.000,-0.420) px=100 166 182 255 face=-Y s=0.6484 t=0.7109
+ZD_zyx           base=ZD perm=zyx dir=( 1.000,-0.470, 0.230) px= 25  97 190 255 face=+X s=0.3828 t=0.7422
+ZN_zyx           base=ZN perm=zyx dir=(-1.000, 0.470,-0.230) px= 50  97  65 255 face=-X s=0.3828 t=0.2578
+cases=36 stable=36 unstable=0 gl_errors=0
+result = PASS

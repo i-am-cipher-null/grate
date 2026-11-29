@@ -1,0 +1,341 @@
+# probe_perm mode=matrix dirs=36 reps=2
+# DISPLAY=:0
+NvRmPrivGetChipIdStub: Could not read Tegra chip id/rev 
+Expected on kernels without Tegra3 support, using Tegra2
+EGL_VERSION = 1.4
+EGL_VENDOR  = NVIDIA
+GL_VENDOR   = NVIDIA Corporation
+GL_RENDERER = NVIDIA Tegra
+GL_VERSION  = OpenGL ES 2.0 14.01002
+GLSL_VERSION= OpenGL ES GLSL 1.00
+GL_MAX_CUBE_MAP_TEXTURE_SIZE = 2048
+vs       direct compile = OK
+fs       direct compile = OK
+link direct+direct = OK
+vs       xyz  compile = OK
+fs       xyz  compile = OK
+link xyz+xyz = OK
+vs       xyz  compile = OK
+fs       xzy  compile = OK
+link xyz+xzy = OK
+vs       xyz  compile = OK
+fs       yxz  compile = OK
+link xyz+yxz = OK
+vs       xyz  compile = OK
+fs       yzx  compile = OK
+link xyz+yzx = OK
+vs       xyz  compile = OK
+fs       zxy  compile = OK
+link xyz+zxy = OK
+vs       xyz  compile = OK
+fs       zyx  compile = OK
+link xyz+zyx = OK
+vs       xzy  compile = OK
+fs       xyz  compile = OK
+link xzy+xyz = OK
+vs       xzy  compile = OK
+fs       xzy  compile = OK
+link xzy+xzy = OK
+vs       xzy  compile = OK
+fs       yxz  compile = OK
+link xzy+yxz = OK
+vs       xzy  compile = OK
+fs       yzx  compile = OK
+link xzy+yzx = OK
+vs       xzy  compile = OK
+fs       zxy  compile = OK
+link xzy+zxy = OK
+vs       xzy  compile = OK
+fs       zyx  compile = OK
+link xzy+zyx = OK
+vs       yxz  compile = OK
+fs       xyz  compile = OK
+link yxz+xyz = OK
+vs       yxz  compile = OK
+fs       xzy  compile = OK
+link yxz+xzy = OK
+vs       yxz  compile = OK
+fs       yxz  compile = OK
+link yxz+yxz = OK
+vs       yxz  compile = OK
+fs       yzx  compile = OK
+link yxz+yzx = OK
+vs       yxz  compile = OK
+fs       zxy  compile = OK
+link yxz+zxy = OK
+vs       yxz  compile = OK
+fs       zyx  compile = OK
+link yxz+zyx = OK
+vs       yzx  compile = OK
+fs       xyz  compile = OK
+link yzx+xyz = OK
+vs       yzx  compile = OK
+fs       xzy  compile = OK
+link yzx+xzy = OK
+vs       yzx  compile = OK
+fs       yxz  compile = OK
+link yzx+yxz = OK
+vs       yzx  compile = OK
+fs       yzx  compile = OK
+link yzx+yzx = OK
+vs       yzx  compile = OK
+fs       zxy  compile = OK
+link yzx+zxy = OK
+vs       yzx  compile = OK
+fs       zyx  compile = OK
+link yzx+zyx = OK
+vs       zxy  compile = OK
+fs       xyz  compile = OK
+link zxy+xyz = OK
+vs       zxy  compile = OK
+fs       xzy  compile = OK
+link zxy+xzy = OK
+vs       zxy  compile = OK
+fs       yxz  compile = OK
+link zxy+yxz = OK
+vs       zxy  compile = OK
+fs       yzx  compile = OK
+link zxy+yzx = OK
+vs       zxy  compile = OK
+fs       zxy  compile = OK
+link zxy+zxy = OK
+vs       zxy  compile = OK
+fs       zyx  compile = OK
+link zxy+zyx = OK
+vs       zyx  compile = OK
+fs       xyz  compile = OK
+link zyx+xyz = OK
+vs       zyx  compile = OK
+fs       xzy  compile = OK
+link zyx+xzy = OK
+vs       zyx  compile = OK
+fs       yxz  compile = OK
+link zyx+yxz = OK
+vs       zyx  compile = OK
+fs       yzx  compile = OK
+link zyx+yzx = OK
+vs       zyx  compile = OK
+fs       zxy  compile = OK
+link zyx+zxy = OK
+vs       zyx  compile = OK
+fs       zyx  compile = OK
+link zyx+zyx = OK
+completeness dir=(0,0,1) px=125 130 130 255 face=+Z
+xyz+xyz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25 202  89 255 face=+X s=0.7891 t=0.3516
+xyz+xyz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50 202 166 255 face=-X s=0.7891 t=0.6484
+xyz+xyz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75 182  89 255 face=+Y s=0.7109 t=0.3516
+xyz+xyz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100  73  89 255 face=-Y s=0.2891 t=0.3516
+xyz+xyz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125 158 190 255 face=+Z s=0.6172 t=0.7422
+xyz+xyz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150 158  65 255 face=-Z s=0.6172 t=0.2578
+xyz+xzy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25  89 202 255 face=+X s=0.3516 t=0.7891
+xyz+xzy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50  89  53 255 face=-X s=0.3516 t=0.2109
+xyz+xzy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125 182 166 255 face=+Z s=0.7109 t=0.6484
+xyz+xzy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150 182  89 255 face=-Z s=0.7109 t=0.3516
+xyz+xzy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75 158  65 255 face=+Y s=0.6172 t=0.2578
+xyz+xzy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100  97  65 255 face=-Y s=0.3828 t=0.2578
+xyz+yxz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75 166  53 255 face=+Y s=0.6484 t=0.2109
+xyz+yxz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100  89  53 255 face=-Y s=0.3516 t=0.2109
+xyz+yxz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25 166  73 255 face=+X s=0.6484 t=0.2891
+xyz+yxz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50 166 182 255 face=-X s=0.6484 t=0.7109
+xyz+yxz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125  65  97 255 face=+Z s=0.2578 t=0.3828
+xyz+yxz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150  65 158 255 face=-Z s=0.2578 t=0.6172
+xyz+yzx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125 166 202 255 face=+Z s=0.6484 t=0.7891
+xyz+yzx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150 166  53 255 face=-Z s=0.6484 t=0.2109
+xyz+yzx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25  73 166 255 face=+X s=0.2891 t=0.6484
+xyz+yzx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50  73  89 255 face=-X s=0.2891 t=0.3516
+xyz+yzx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75  65 158 255 face=+Y s=0.2578 t=0.6172
+xyz+yzx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100 190 158 255 face=-Y s=0.7422 t=0.6172
+xyz+zxy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75  53 166 255 face=+Y s=0.2109 t=0.6484
+xyz+zxy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100 202 166 255 face=-Y s=0.7891 t=0.6484
+xyz+zxy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125  89  73 255 face=+Z s=0.3516 t=0.2891
+xyz+zxy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150  89 182 255 face=-Z s=0.3516 t=0.7109
+xyz+zxy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25 190  97 255 face=+X s=0.7422 t=0.3828
+xyz+zxy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50 190 158 255 face=-X s=0.7422 t=0.6172
+xyz+zyx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125  53  89 255 face=+Z s=0.2109 t=0.3516
+xyz+zyx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150  53 166 255 face=-Z s=0.2109 t=0.6484
+xyz+zyx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75  89 182 255 face=+Y s=0.3516 t=0.7109
+xyz+zyx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100 166 182 255 face=-Y s=0.6484 t=0.7109
+xyz+zyx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25  97 190 255 face=+X s=0.3828 t=0.7422
+xyz+zyx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50  97  65 255 face=-X s=0.3828 t=0.2578
+xzy+xyz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25  89 202 255 face=+X s=0.3516 t=0.7891
+xzy+xyz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50  89  53 255 face=-X s=0.3516 t=0.2109
+xzy+xyz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125 182 166 255 face=+Z s=0.7109 t=0.6484
+xzy+xyz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150 182  89 255 face=-Z s=0.7109 t=0.3516
+xzy+xyz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75 158  65 255 face=+Y s=0.6172 t=0.2578
+xzy+xyz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100  97  65 255 face=-Y s=0.3828 t=0.2578
+xzy+xzy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25 202  89 255 face=+X s=0.7891 t=0.3516
+xzy+xzy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50 202 166 255 face=-X s=0.7891 t=0.6484
+xzy+xzy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75 182  89 255 face=+Y s=0.7109 t=0.3516
+xzy+xzy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100  73  89 255 face=-Y s=0.2891 t=0.3516
+xzy+xzy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125 158 190 255 face=+Z s=0.6172 t=0.7422
+xzy+xzy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150 158  65 255 face=-Z s=0.6172 t=0.2578
+xzy+yxz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75  53 166 255 face=+Y s=0.2109 t=0.6484
+xzy+yxz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100 202 166 255 face=-Y s=0.7891 t=0.6484
+xzy+yxz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125  89  73 255 face=+Z s=0.3516 t=0.2891
+xzy+yxz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150  89 182 255 face=-Z s=0.3516 t=0.7109
+xzy+yxz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25 190  97 255 face=+X s=0.7422 t=0.3828
+xzy+yxz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50 190 158 255 face=-X s=0.7422 t=0.6172
+xzy+yzx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125  53  89 255 face=+Z s=0.2109 t=0.3516
+xzy+yzx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150  53 166 255 face=-Z s=0.2109 t=0.6484
+xzy+yzx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75  89 182 255 face=+Y s=0.3516 t=0.7109
+xzy+yzx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100 166 182 255 face=-Y s=0.6484 t=0.7109
+xzy+yzx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25  97 190 255 face=+X s=0.3828 t=0.7422
+xzy+yzx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50  97  65 255 face=-X s=0.3828 t=0.2578
+xzy+zxy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75 166  53 255 face=+Y s=0.6484 t=0.2109
+xzy+zxy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100  89  53 255 face=-Y s=0.3516 t=0.2109
+xzy+zxy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25 166  73 255 face=+X s=0.6484 t=0.2891
+xzy+zxy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50 166 182 255 face=-X s=0.6484 t=0.7109
+xzy+zxy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125  65  97 255 face=+Z s=0.2578 t=0.3828
+xzy+zxy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150  65 158 255 face=-Z s=0.2578 t=0.6172
+xzy+zyx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125 166 202 255 face=+Z s=0.6484 t=0.7891
+xzy+zyx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150 166  53 255 face=-Z s=0.6484 t=0.2109
+xzy+zyx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25  73 166 255 face=+X s=0.2891 t=0.6484
+xzy+zyx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50  73  89 255 face=-X s=0.2891 t=0.3516
+xzy+zyx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75  65 158 255 face=+Y s=0.2578 t=0.6172
+xzy+zyx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100 190 158 255 face=-Y s=0.7422 t=0.6172
+yxz+xyz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75 166  53 255 face=+Y s=0.6484 t=0.2109
+yxz+xyz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100  89  53 255 face=-Y s=0.3516 t=0.2109
+yxz+xyz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25 166  73 255 face=+X s=0.6484 t=0.2891
+yxz+xyz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50 166 182 255 face=-X s=0.6484 t=0.7109
+yxz+xyz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125  65  97 255 face=+Z s=0.2578 t=0.3828
+yxz+xyz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150  65 158 255 face=-Z s=0.2578 t=0.6172
+yxz+xzy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125 166 202 255 face=+Z s=0.6484 t=0.7891
+yxz+xzy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150 166  53 255 face=-Z s=0.6484 t=0.2109
+yxz+xzy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25  73 166 255 face=+X s=0.2891 t=0.6484
+yxz+xzy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50  73  89 255 face=-X s=0.2891 t=0.3516
+yxz+xzy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75  65 158 255 face=+Y s=0.2578 t=0.6172
+yxz+xzy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100 190 158 255 face=-Y s=0.7422 t=0.6172
+yxz+yxz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25 202  89 255 face=+X s=0.7891 t=0.3516
+yxz+yxz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50 202 166 255 face=-X s=0.7891 t=0.6484
+yxz+yxz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75 182  89 255 face=+Y s=0.7109 t=0.3516
+yxz+yxz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100  73  89 255 face=-Y s=0.2891 t=0.3516
+yxz+yxz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125 158 190 255 face=+Z s=0.6172 t=0.7422
+yxz+yxz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150 158  65 255 face=-Z s=0.6172 t=0.2578
+yxz+yzx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25  89 202 255 face=+X s=0.3516 t=0.7891
+yxz+yzx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50  89  53 255 face=-X s=0.3516 t=0.2109
+yxz+yzx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125 182 166 255 face=+Z s=0.7109 t=0.6484
+yxz+yzx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150 182  89 255 face=-Z s=0.7109 t=0.3516
+yxz+yzx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75 158  65 255 face=+Y s=0.6172 t=0.2578
+yxz+yzx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100  97  65 255 face=-Y s=0.3828 t=0.2578
+yxz+zxy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125  53  89 255 face=+Z s=0.2109 t=0.3516
+yxz+zxy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150  53 166 255 face=-Z s=0.2109 t=0.6484
+yxz+zxy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75  89 182 255 face=+Y s=0.3516 t=0.7109
+yxz+zxy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100 166 182 255 face=-Y s=0.6484 t=0.7109
+yxz+zxy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25  97 190 255 face=+X s=0.3828 t=0.7422
+yxz+zxy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50  97  65 255 face=-X s=0.3828 t=0.2578
+yxz+zyx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75  53 166 255 face=+Y s=0.2109 t=0.6484
+yxz+zyx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100 202 166 255 face=-Y s=0.7891 t=0.6484
+yxz+zyx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125  89  73 255 face=+Z s=0.3516 t=0.2891
+yxz+zyx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150  89 182 255 face=-Z s=0.3516 t=0.7109
+yxz+zyx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25 190  97 255 face=+X s=0.7422 t=0.3828
+yxz+zyx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50 190 158 255 face=-X s=0.7422 t=0.6172
+yzx+xyz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125 166 202 255 face=+Z s=0.6484 t=0.7891
+yzx+xyz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150 166  53 255 face=-Z s=0.6484 t=0.2109
+yzx+xyz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25  73 166 255 face=+X s=0.2891 t=0.6484
+yzx+xyz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50  73  89 255 face=-X s=0.2891 t=0.3516
+yzx+xyz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75  65 158 255 face=+Y s=0.2578 t=0.6172
+yzx+xyz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100 190 158 255 face=-Y s=0.7422 t=0.6172
+yzx+xzy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75 166  53 255 face=+Y s=0.6484 t=0.2109
+yzx+xzy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100  89  53 255 face=-Y s=0.3516 t=0.2109
+yzx+xzy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25 166  73 255 face=+X s=0.6484 t=0.2891
+yzx+xzy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50 166 182 255 face=-X s=0.6484 t=0.7109
+yzx+xzy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125  65  97 255 face=+Z s=0.2578 t=0.3828
+yzx+xzy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150  65 158 255 face=-Z s=0.2578 t=0.6172
+yzx+yxz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125  53  89 255 face=+Z s=0.2109 t=0.3516
+yzx+yxz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150  53 166 255 face=-Z s=0.2109 t=0.6484
+yzx+yxz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75  89 182 255 face=+Y s=0.3516 t=0.7109
+yzx+yxz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100 166 182 255 face=-Y s=0.6484 t=0.7109
+yzx+yxz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25  97 190 255 face=+X s=0.3828 t=0.7422
+yzx+yxz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50  97  65 255 face=-X s=0.3828 t=0.2578
+yzx+yzx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75  53 166 255 face=+Y s=0.2109 t=0.6484
+yzx+yzx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100 202 166 255 face=-Y s=0.7891 t=0.6484
+yzx+yzx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125  89  73 255 face=+Z s=0.3516 t=0.2891
+yzx+yzx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150  89 182 255 face=-Z s=0.3516 t=0.7109
+yzx+yzx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25 190  97 255 face=+X s=0.7422 t=0.3828
+yzx+yzx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50 190 158 255 face=-X s=0.7422 t=0.6172
+yzx+zxy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25 202  89 255 face=+X s=0.7891 t=0.3516
+yzx+zxy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50 202 166 255 face=-X s=0.7891 t=0.6484
+yzx+zxy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75 182  89 255 face=+Y s=0.7109 t=0.3516
+yzx+zxy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100  73  89 255 face=-Y s=0.2891 t=0.3516
+yzx+zxy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125 158 190 255 face=+Z s=0.6172 t=0.7422
+yzx+zxy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150 158  65 255 face=-Z s=0.6172 t=0.2578
+yzx+zyx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25  89 202 255 face=+X s=0.3516 t=0.7891
+yzx+zyx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50  89  53 255 face=-X s=0.3516 t=0.2109
+yzx+zyx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125 182 166 255 face=+Z s=0.7109 t=0.6484
+yzx+zyx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150 182  89 255 face=-Z s=0.7109 t=0.3516
+yzx+zyx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75 158  65 255 face=+Y s=0.6172 t=0.2578
+yzx+zyx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100  97  65 255 face=-Y s=0.3828 t=0.2578
+zxy+xyz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75  53 166 255 face=+Y s=0.2109 t=0.6484
+zxy+xyz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100 202 166 255 face=-Y s=0.7891 t=0.6484
+zxy+xyz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125  89  73 255 face=+Z s=0.3516 t=0.2891
+zxy+xyz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150  89 182 255 face=-Z s=0.3516 t=0.7109
+zxy+xyz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25 190  97 255 face=+X s=0.7422 t=0.3828
+zxy+xyz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50 190 158 255 face=-X s=0.7422 t=0.6172
+zxy+xzy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125  53  89 255 face=+Z s=0.2109 t=0.3516
+zxy+xzy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150  53 166 255 face=-Z s=0.2109 t=0.6484
+zxy+xzy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75  89 182 255 face=+Y s=0.3516 t=0.7109
+zxy+xzy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100 166 182 255 face=-Y s=0.6484 t=0.7109
+zxy+xzy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25  97 190 255 face=+X s=0.3828 t=0.7422
+zxy+xzy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50  97  65 255 face=-X s=0.3828 t=0.2578
+zxy+yxz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25  89 202 255 face=+X s=0.3516 t=0.7891
+zxy+yxz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50  89  53 255 face=-X s=0.3516 t=0.2109
+zxy+yxz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125 182 166 255 face=+Z s=0.7109 t=0.6484
+zxy+yxz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150 182  89 255 face=-Z s=0.7109 t=0.3516
+zxy+yxz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75 158  65 255 face=+Y s=0.6172 t=0.2578
+zxy+yxz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100  97  65 255 face=-Y s=0.3828 t=0.2578
+zxy+yzx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25 202  89 255 face=+X s=0.7891 t=0.3516
+zxy+yzx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50 202 166 255 face=-X s=0.7891 t=0.6484
+zxy+yzx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75 182  89 255 face=+Y s=0.7109 t=0.3516
+zxy+yzx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100  73  89 255 face=-Y s=0.2891 t=0.3516
+zxy+yzx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125 158 190 255 face=+Z s=0.6172 t=0.7422
+zxy+yzx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150 158  65 255 face=-Z s=0.6172 t=0.2578
+zxy+zxy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125 166 202 255 face=+Z s=0.6484 t=0.7891
+zxy+zxy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150 166  53 255 face=-Z s=0.6484 t=0.2109
+zxy+zxy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25  73 166 255 face=+X s=0.2891 t=0.6484
+zxy+zxy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50  73  89 255 face=-X s=0.2891 t=0.3516
+zxy+zxy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75  65 158 255 face=+Y s=0.2578 t=0.6172
+zxy+zxy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100 190 158 255 face=-Y s=0.7422 t=0.6172
+zxy+zyx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75 166  53 255 face=+Y s=0.6484 t=0.2109
+zxy+zyx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100  89  53 255 face=-Y s=0.3516 t=0.2109
+zxy+zyx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25 166  73 255 face=+X s=0.6484 t=0.2891
+zxy+zyx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50 166 182 255 face=-X s=0.6484 t=0.7109
+zxy+zyx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125  65  97 255 face=+Z s=0.2578 t=0.3828
+zxy+zyx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150  65 158 255 face=-Z s=0.2578 t=0.6172
+zyx+xyz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125  53  89 255 face=+Z s=0.2109 t=0.3516
+zyx+xyz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150  53 166 255 face=-Z s=0.2109 t=0.6484
+zyx+xyz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75  89 182 255 face=+Y s=0.3516 t=0.7109
+zyx+xyz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100 166 182 255 face=-Y s=0.6484 t=0.7109
+zyx+xyz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25  97 190 255 face=+X s=0.3828 t=0.7422
+zyx+xyz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50  97  65 255 face=-X s=0.3828 t=0.2578
+zyx+xzy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75  53 166 255 face=+Y s=0.2109 t=0.6484
+zyx+xzy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100 202 166 255 face=-Y s=0.7891 t=0.6484
+zyx+xzy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125  89  73 255 face=+Z s=0.3516 t=0.2891
+zyx+xzy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150  89 182 255 face=-Z s=0.3516 t=0.7109
+zyx+xzy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 25 190  97 255 face=+X s=0.7422 t=0.3828
+zyx+xzy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px= 50 190 158 255 face=-X s=0.7422 t=0.6172
+zyx+yxz XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px=125 166 202 255 face=+Z s=0.6484 t=0.7891
+zyx+yxz XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=150 166  53 255 face=-Z s=0.6484 t=0.2109
+zyx+yxz YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25  73 166 255 face=+X s=0.2891 t=0.6484
+zyx+yxz YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50  73  89 255 face=-X s=0.2891 t=0.3516
+zyx+yxz ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75  65 158 255 face=+Y s=0.2578 t=0.6172
+zyx+yxz ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100 190 158 255 face=-Y s=0.7422 t=0.6172
+zyx+yzx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 75 166  53 255 face=+Y s=0.6484 t=0.2109
+zyx+yzx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px=100  89  53 255 face=-Y s=0.3516 t=0.2109
+zyx+yzx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 25 166  73 255 face=+X s=0.6484 t=0.2891
+zyx+yzx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px= 50 166 182 255 face=-X s=0.6484 t=0.7109
+zyx+yzx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125  65  97 255 face=+Z s=0.2578 t=0.3828
+zyx+yzx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150  65 158 255 face=-Z s=0.2578 t=0.6172
+zyx+zxy XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25  89 202 255 face=+X s=0.3516 t=0.7891
+zyx+zxy XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50  89  53 255 face=-X s=0.3516 t=0.2109
+zyx+zxy YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px=125 182 166 255 face=+Z s=0.7109 t=0.6484
+zyx+zxy YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=150 182  89 255 face=-Z s=0.7109 t=0.3516
+zyx+zxy ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px= 75 158  65 255 face=+Y s=0.6172 t=0.2578
+zyx+zxy ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=100  97  65 255 face=-Y s=0.3828 t=0.2578
+zyx+zyx XD_xyz   xyz  dir=( 1.000, 0.310,-0.570) px= 25 202  89 255 face=+X s=0.7891 t=0.3516
+zyx+zyx XN_xyz   xyz  dir=(-1.000,-0.310, 0.570) px= 50 202 166 255 face=-X s=0.7891 t=0.6484
+zyx+zyx YD_xyz   xyz  dir=( 0.420, 1.000,-0.290) px= 75 182  89 255 face=+Y s=0.7109 t=0.3516
+zyx+zyx YN_xyz   xyz  dir=(-0.420,-1.000, 0.290) px=100  73  89 255 face=-Y s=0.2891 t=0.3516
+zyx+zyx ZD_xyz   xyz  dir=( 0.230,-0.470, 1.000) px=125 158 190 255 face=+Z s=0.6172 t=0.7422
+zyx+zyx ZN_xyz   xyz  dir=(-0.230, 0.470,-1.000) px=150 158  65 255 face=-Z s=0.6172 t=0.2578
+cases=216 stable=216 unstable=0 gl_errors=0
+result = PASS

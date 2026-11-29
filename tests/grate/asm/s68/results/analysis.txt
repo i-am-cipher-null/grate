@@ -1,0 +1,100 @@
+== permutation algebra self-test ==
+compose(Pv,Pf)[k] = Pv[Pf[k]]; 36 pairs + 7 named identities checked against a literal swizzle simulation
+  36/36 pair compositions and all named identities agree
+
+== Experiment A: direct-coordinate reference ==
+dir_id       direction          rgba                   face s        t       
+XD_xyz       ( 1.00, 0.31,-0.57) 25 202 89 255          +X   0.789062 0.351562
+XD_xzy       ( 1.00,-0.57, 0.31) 25 89 202 255          +X   0.351562 0.789062
+XD_yxz       ( 0.31, 1.00,-0.57) 75 166 53 255          +Y   0.648438 0.210938
+XD_yzx       ( 0.31,-0.57, 1.00) 125 166 202 255        +Z   0.648438 0.789062
+XD_zxy       (-0.57, 1.00, 0.31) 75 53 166 255          +Y   0.210938 0.648438
+XD_zyx       (-0.57, 0.31, 1.00) 125 53 89 255          +Z   0.210938 0.351562
+XN_xyz       (-1.00,-0.31, 0.57) 50 202 166 255         -X   0.789062 0.648438
+XN_xzy       (-1.00, 0.57,-0.31) 50 89 53 255           -X   0.351562 0.210938
+XN_yxz       (-0.31,-1.00, 0.57) 100 89 53 255          -Y   0.351562 0.210938
+XN_yzx       (-0.31, 0.57,-1.00) 150 166 53 255         -Z   0.648438 0.210938
+XN_zxy       ( 0.57,-1.00,-0.31) 100 202 166 255        -Y   0.789062 0.648438
+XN_zyx       ( 0.57,-0.31,-1.00) 150 53 166 255         -Z   0.210938 0.648438
+YD_xyz       ( 0.42, 1.00,-0.29) 75 182 89 255          +Y   0.710938 0.351562
+YD_xzy       ( 0.42,-0.29, 1.00) 125 182 166 255        +Z   0.710938 0.648438
+YD_yxz       ( 1.00, 0.42,-0.29) 25 166 73 255          +X   0.648438 0.289062
+YD_yzx       ( 1.00,-0.29, 0.42) 25 73 166 255          +X   0.289062 0.648438
+YD_zxy       (-0.29, 0.42, 1.00) 125 89 73 255          +Z   0.351562 0.289062
+YD_zyx       (-0.29, 1.00, 0.42) 75 89 182 255          +Y   0.351562 0.710938
+YN_xyz       (-0.42,-1.00, 0.29) 100 73 89 255          -Y   0.289062 0.351562
+YN_xzy       (-0.42, 0.29,-1.00) 150 182 89 255         -Z   0.710938 0.351562
+YN_yxz       (-1.00,-0.42, 0.29) 50 166 182 255         -X   0.648438 0.710938
+YN_yzx       (-1.00, 0.29,-0.42) 50 73 89 255           -X   0.289062 0.351562
+YN_zxy       ( 0.29,-0.42,-1.00) 150 89 182 255         -Z   0.351562 0.710938
+YN_zyx       ( 0.29,-1.00,-0.42) 100 166 182 255        -Y   0.648438 0.710938
+ZD_xyz       ( 0.23,-0.47, 1.00) 125 158 190 255        +Z   0.617188 0.742188
+ZD_xzy       ( 0.23, 1.00,-0.47) 75 158 65 255          +Y   0.617188 0.257812
+ZD_yxz       (-0.47, 0.23, 1.00) 125 65 97 255          +Z   0.257812 0.382812
+ZD_yzx       (-0.47, 1.00, 0.23) 75 65 158 255          +Y   0.257812 0.617188
+ZD_zxy       ( 1.00, 0.23,-0.47) 25 190 97 255          +X   0.742188 0.382812
+ZD_zyx       ( 1.00,-0.47, 0.23) 25 97 190 255          +X   0.382812 0.742188
+ZN_xyz       (-0.23, 0.47,-1.00) 150 158 65 255         -Z   0.617188 0.257812
+ZN_xzy       (-0.23,-1.00, 0.47) 100 97 65 255          -Y   0.382812 0.257812
+ZN_yxz       ( 0.47,-0.23,-1.00) 150 65 158 255         -Z   0.257812 0.617188
+ZN_yzx       ( 0.47,-1.00,-0.23) 100 190 158 255        -Y   0.742188 0.617188
+ZN_zxy       (-1.00,-0.23, 0.47) 50 190 158 255         -X   0.742188 0.617188
+ZN_zyx       (-1.00, 0.47,-0.23) 50 97 65 255           -X   0.382812 0.257812
+direct reference: 36 directions, 0 unstable
+spec consistency (unpermuted base directions): 6/6 agree
+
+== Experiment B/C: 6x6 matrix against the composed direction ==
+Pv   Pf   Pc   base -> face/s/t per base (D=direction id, unchanged here)
+xyz  xyz  xyz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xyz  xzy  xzy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xyz  yxz  yxz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xyz  yzx  yzx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xyz  zxy  zxy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xyz  zyx  zyx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xzy  xyz  xzy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xzy  xzy  xyz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xzy  yxz  zxy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xzy  yzx  zyx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xzy  zxy  yxz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+xzy  zyx  yzx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yxz  xyz  yxz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yxz  xzy  yzx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yxz  yxz  xyz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yxz  yzx  xzy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yxz  zxy  zyx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yxz  zyx  zxy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yzx  xyz  yzx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yzx  xzy  yxz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yzx  yxz  zyx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yzx  yzx  zxy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yzx  zxy  xyz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+yzx  zyx  xzy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zxy  xyz  zxy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zxy  xzy  zyx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zxy  yxz  xzy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zxy  yzx  xyz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zxy  zxy  yzx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zxy  zyx  yxz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zyx  xyz  zyx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zyx  xzy  zxy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zyx  yxz  yzx  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zyx  yzx  yxz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zyx  zxy  xzy  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+zyx  zyx  xyz  XD:PASS  XN:PASS  YD:PASS  YN:PASS  ZD:PASS  ZN:PASS
+matrix rows=216 rep-stable=216/216
+status counts: PASS=216
+
+== Experiment D: correlation with the s67 chunk descriptors ==
+Pf   s67 map        s67 fragment expr                  observed (all bases)
+xyz  00000edc       vec3(vdir.x, vdir.y, vdir.z)       PASS
+xzy  00000dec       vec3(vdir.x, vdir.z, vdir.y)       PASS
+yxz  00000ecd       vec3(vdir.y, vdir.x, vdir.z)       PASS
+yzx  00000dce       vec3(vdir.y, vdir.z, vdir.x)       PASS
+zxy  00000ced       vec3(vdir.z, vdir.x, vdir.y)       PASS
+zyx  00000cde       vec3(vdir.z, vdir.y, vdir.x)       PASS
+  distinct s67 descriptor values: 6 ['00000cde', '00000ced', '00000dce', '00000dec', '00000ecd', '00000edc']
+  distinct s67 executable hashes: 1
+
+wrote /home/freebuff/src/grate/tests/grate/asm/s68/results/comparison.csv (216 rows)
+
+overall: PASS
