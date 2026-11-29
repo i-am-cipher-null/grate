@@ -64,11 +64,16 @@ The FP20 format is similar to [IEEE 754 FP32](https://en.wikipedia.org/wiki/Sing
 
 This means that there's a 14 bit significand, with 13 bits explicitly stored. A 6 bit exponent gives an exponent bias of 31, with a minimum exponent value of -31, and a maximum exponent value of 32.
 
+For the tested AR20 arithmetic path, exponent code `0x3f` is finite rather than an
+IEEE infinity/NaN encoding. FP20 arithmetic writeback truncates rather than
+rounding to nearest. Over-range row values saturate near the upper end of the
+format (about `2^33` in the tested chains); they do not wrap. The exact
+saturation significand at the upper limit is unknown. These are execution
+properties, separate from the FP20 field layout.
+
 ### FX10
 
-The FX10 format is similar to [most signed fixed-point formats](https://en.wikipedia.org/wiki/Fixed-point_arithmetic), using 10 bits of storage, and a scaling-factor of 1/256.
-
-This means we have a minumum value of -4.0, and a maximum value of ~3.996.
+FX10 is a signed 10-bit two's-complement fixed-point value with eight fractional bits (a scale of 1/256), giving a representable range of -2.0 through 511/256 (approximately 1.9961).
 
 ## ALU instruction word encoding
 
