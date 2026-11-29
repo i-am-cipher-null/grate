@@ -28,11 +28,18 @@ Prior to linking, the vertex export is being squeezed. For instance, if vertex p
 
 VEC4.xyzw:
 
-- Vertex attribute data will be fetched from VPE export to TRAM row.
+- The ordinary mode copies the selected vertex export into the TRAM row.
+  For position export 0, `LINK fp20, fp20, fp20, fp20, tramN.xyzw, export0`
+  copies the four position components. On AR20, the fragment can fetch the
+  interpolated clip-space z and w lanes from this row with ordinary FP20
+  `ipl` fetches. This provides the `gl_FragCoord.z` input; no `(z)` modifier is needed.
 
 VEC4.x = VEC4.z:
 
-- Vertex position.z coordinate will be set to the export.x component and propagated to the fragment shader (gl_FragCoord.z), export.x should be swizzled to TRAM.w (actual TRAM seems untouched).
+- This is a separate special select and is **not** the fragment-z path on
+  AR20. In the tested one-lane form, it replaces the ordinary export copy and
+  does not provide the position z and w values needed to reconstruct fragment
+  depth. It should not be used to obtain `gl_FragCoord.z`.
 
 | Value  | Meaning                  |
 |-------:|:-------------------------|
