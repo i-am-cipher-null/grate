@@ -359,6 +359,51 @@ The MFU unit can fetch and interpolate 4 component vectors per instruction and/o
 |     10 |  PRESIN  | Sine, first step             | rD = sin(rA)        |
 |     11 |  PRECOS  | Cosine, first step           | rD = cos(rA)        |
 
+The `register` field is the single SFU register selector; `rA` and `rD` in the pseudo-code denote the input and result, not separate encoded selectors.
+
+**PREEX2/EX2, PRESIN/SIN and PRECOS/COS are paired operations.** The PRE
+operation prepares an internal intermediate for the corresponding second-step
+operation; it is not an ordinary result to store as the function value. The
+pseudo-code entries describe the combined PRE/second-step operation. Both
+operations must name the same SFU operand register. A write to that register
+between the two operations invalidates the pending pair, even if it restores
+the same value; this was observed for writes through both the multiplier and
+ALU. The effect of writes to other registers on the pending pair is unknown.
+
+The pair remained valid across multiple MFU words and batch boundaries in
+the tested sequences; its maximum lifetime is unknown. The second-step
+operation does not consume the intermediate: repeating the same main
+operation reuses it. A second PRE on the same register does not simply replace
+the pending intermediate and instead corrupts the result. Two pairs on
+different registers were successfully interleaved.
+
+The tested EX2, SIN and COS second-step operations did not produce their
+normal functions without the corresponding PRE. Intervening SFU operations
+can affect a pending pair, but their interactions are not fully characterized.
+
+##### SFU numeric behavior
+
+The SFU result path is not clamped to the colour range 0..1: for example,
+`rcp(0.5)` and `sqrt(4)` produce 2.0 in the tested path. The later output
+conversion/store can clamp independently. The tested SFU operations produced
+results within FP20 precision for the inputs examined; PRE-based EX2, SIN and
+COS also perform the expected range preparation, including trigonometric
+range reduction.
+
+At the following inputs:
+
+| Operation |            Input | Result                        |
+|:----------|-----------------:|:------------------------------|
+| RCP       |                0 | largest positive finite value |
+| RSQ       | 0 or -4 (tested) | largest positive finite value |
+| SQRT      |   negative value | 0                             |
+| LG2       |                0 | minimum finite FP20 value     |
+| FRC       |            -0.25 | 0.75                          |
+
+The tested `EX2` path returns zero at -31 and below. These range and edge
+observations describe the tested AR20 datapath; they do not imply IEEE
+exception values or define every untested input encoding. 
+
 #### var0..3:
 
 The varying id corresponds to the TRAM component: var0 is TRAM.x, var1 is TRAM.y, var2 is TRAM.z, var3 is TRAM.w.
@@ -375,6 +420,32 @@ The varying id corresponds to the TRAM component: var0 is TRAM.x, var1 is TRAM.y
 |      1 |   VAR1   | Interpolate one float20 value  |
 |      2 |   VAR2   | Interpolate two fixed10 values |
 
+##### LINK export and TRAM mapping
+
+The four component positions in a LINK export map independently to the four
+TRAM destinations named by the LINK swizzle. The
+k-th exported component is written to the TRAM component named by the k-th
+swizzle letter. Repeated destination letters overwrite that component, with
+the later export component winning in the tested cases. `exportM` selects the
+M-th enabled export, not the vertex register number: when exports 0 and 7 were
+enabled, `export1` selected the value exported from register 7. The `tN`
+prefix in the fragment fetch selects TRAM row N.
+
+A LINK column set to NOP does not update its destination component.
+At the fetch stage, an `ipl` operand of NOP leaves its row register unchanged,
+whereas `sat(NOP)` writes zero. Applying saturate to a fetch clamped a value of
+1.5 to 1.0 in the FP20 row register; the ordinary FX10 byte readback alone
+cannot distinguish the clamped and unclamped values above 1.0.
+
+The tested `(dis)` modifier disabled interpolation for its component and
+exposed a vertex value instead. The selected vertex was not identified by the
+single-sample test. Format conversion also remains partly unresolved: tested
+FX10 low-format fetches produced a value in the low half and zero in the high
+half, while high-format fetches duplicated the value into both halves. Reading
+an FX10-low component as FP20, or an FP20 component through the tested FX10
+fetch, returned zero. These observations are specific to the tested formats
+and encodings and do not establish a general conversion rule.
+
 #### mul0..1
 
 | Bits  | Meaning              |
@@ -383,50 +454,211 @@ The varying id corresponds to the TRAM component: var0 is TRAM.x, var1 is TRAM.y
 |  4..7 | source register 1    |
 |  0..3 | source register 0    |
 
-##### mul0..1 destination registers:
+##### Destination registers
 
-| Value | Meaning            |
-|------:|:-------------------|
-|     0 | ???                |
-|     1 | barycentric weight |
-|  2..3 | ???                |
-|     4 | row register 0     |
-|     5 | row register 1     |
-|     6 | row register 2     |
-|     7 | row register 3     |
+| Value   | Meaning              |
+|--------:|:---------------------|
+|       0 | ???                  |
+|    1..3 | interpolation weight |
+|       4 | row register 0       |
+|       5 | row register 1       |
+|       6 | row register 2       |
+|       7 | row register 3       |
 
-##### mul0..1 source registers:
+Destinations 4..7 write row registers 0..3. Destinations 1..3 select
+interpolation-weight state; their exact internal distinction is unknown.
+In the standard interpolation path, `mul0` supplies the first vertex weight and `mul1`
+the second; the third is `1 - w0 - w1`. If both multipliers write the same
+row in one MFU word, the `mul0` value is retained.
 
-The SFU result is evaluated first and is available to use by MUL's via "SFU result" register.
+An MFU multiplier row write is visible to an ALU read in the immediately
+following batch (N+1), for all four row destinations and both multiplier
+units. This was also observed when the producer was MFU word 1, 2 or 3.
+The result applies to `alu_buffer_size = 1`. Same-batch visibility and
+visibility of rows written by an MFU fetch (`ipl`) are unknown.
 
-|  Value | Meaning                 |
-|-------:|:------------------------|
-|   0..3 | row register 0..3       |
-|   4..7 | ??? (global registers?) |
-|   8..9 | ???                     |
-|     10 | SFU result              |
-|     11 | barycentric coef 0      |
-|     12 | barycentric coef 1      |
-|     13 | 1.0                     |
-| 14..15 | ???                     |
+##### SFU operand and multiplier source selectors
+
+The six-bit field in bits 58..63 is the **SFU operand selector**. In
+`sfu: OPCODE rN`, `rN` names this selector and not necessarily an
+ordinary row register. The meaning of bits 4 and 5 in the RCP decode is
+unknown.
+
+| RCP selector (low nibble) | Meaning                                                  |
+|--------------------------:|:---------------------------------------------------------|
+|                      0..3 | row operand 0..3; reciprocal is written back to that row |
+|                         4 | perspective-denominator operand                          |
+|                      5..7 | row-indexed normalization-family operands                |
+|                     8..15 | major-axis normalization family                          |
+
+For the tested single-step `RSQ`, `SQRT`, `LG2` and `FRC` opcodes,
+the low three bits select the SFU operand/result row. Bit 3 still triggers
+the row writes and multiplier-source routing described below. The paired
+`PREEX2/EX2`, `PRESIN/SIN` and `PRECOS/COS` operations have not been
+characterized for these bit-3 effects.
+
+The multiplier source fields are separate four-bit selectors:
+
+| Value   | Meaning                                                       |
+|--------:|:--------------------------------------------------------------|
+|    0..3 | row register 0..3                                             |
+|       4 | separate multiplier input; its source has not been identified |
+|    5..6 | ???                                                           |
+|    7..8 | ???                                                           |
+|       9 | fetch-associated value                                        |
+|      10 | SFU result (`sfu`)                                            |
+|      11 | barycentric coefficient 0                                     |
+|      12 | barycentric coefficient 1                                     |
+|      13 | constant 1.0 (`#1`)                                           |
+|  14..15 | ???                                                           |
+
+Multiplier source selector 10 (`sfu`) directly selects the SFU result. It
+is separate from the six-bit SFU operand selector, even though both fields
+use the numeric value 10 for different purposes. Selectors 11 and 12 are
+the first and second vertex barycentric coefficients in triangle order.
+
+##### RCP normalization selectors
+
+For RCP selectors 8..15, the SFU computes
+
+$$
+M = \max(|r0|, |r1|, |r2|), \qquad \mathrm{SFU} = \frac{1}{M}.
+$$
+
+The reciprocal is positive and uses the maximum component magnitude.
+Selectors 8..15 share this calculation. Selectors 5..7 use row registers
+1..3 respectively and apply a sign-preserving normalized-significand
+operation. For an ALU-seeded value v, the observed operation uses
+`m = abs(v) / 2^floor(log2(abs(v)))` and an exponent of 32 when
+`abs(v) < 2`, or 16 when `abs(v) >= 2`. The interpolator-fed path has an
+additional W-dependent contribution whose source is unknown; it is not
+explained by the ALU-visible row value alone.
+
+##### Multiplier source routing and row writes
+
+When SFU operand bit 3 is set (selectors 8..15 in the tested family), the
+major magnitude M is injected into multiplier source slot r2. The SFU result
+is also injected into source slot `selector & 7` when that slot is r0..r3.
+If both injections target r2 (selector 10), the SFU result takes precedence.
+Other multiplier row-source slots see the row values after the SFU row
+writes.
+
+For the tested single-step opcodes RCP, RSQ, SQRT, LG2 and FRC, bit 3 also
+writes a face descriptor to row 2:
+
+$$
+2d + (s < 0), \quad
+d = \arg\max_i |r_i|, \quad s = r_d.
+$$
+
+Ties select the highest component index. If d is 0 or 1, row d receives
+`-sign(s)` times the pre-word row-2 value. If d is 2, row 0 receives
+`sign(s)` times its pre-word value. Rows not mentioned retain their
+values. The zero vector produces descriptor 4. The paired PRE/second-step
+operations have not been tested for these side effects.
+
+##### Cube-coordinate preparation
+
+The sequence
+
+```
+sfu:  rcp r10
+mul0: r0, r2, r0
+mul1: r1, r2, r1
+```
+
+uses the major-axis normalization above. Here `r10` is SFU operand
+selector 10. With input direction (x, y, z), the generated rows are:
+
+| Dominant component | Descriptor / face | Row 0 | Row 1 |
+|:-------------------|:------------------|:-----:|:-----:|
+| +X                 | 0 / +X            | -z/M  | +y/M  |
+| -X                 | 1 / -X            | +z/M  | +y/M  |
+| +Y                 | 2 / +Y            | +x/M  | -z/M  |
+| -Y                 | 3 / -Y            | +x/M  | +z/M  |
+| +Z                 | 4 / +Z            | +x/M  | +y/M  |
+| -Z                 | 5 / -Z            | -x/M  | +y/M  |
+
+The six descriptors correspond to the cube faces +X, -X, +Y, -Y, +Z
+and -Z. Row 0 agrees with the cube S coordinate; row 1 is the negative
+of the cube T coordinate on all six faces. The sign conversion between
+row 1 and sampled T occurs on the texture-sampling side; its internal
+location is unknown. The descriptor agrees with the selected face, but
+whether TEX reads row 2 directly or receives equivalent sideband state is
+unknown. Ties select the highest-index component, near-ties use the
+strict maximum, and the zero vector selects +Z.
+
+##### Multiplier inputs and interpolation weights
+
+In either multiplier source field, selectors 0..3 select row registers
+0..3 as FP20. Write FP20 values to these rows before using them as
+multiplier inputs; an FX10-only write is not a valid FP20 seed. `mul0` and `mul1` can produce
+independent results in one MFU word.
+
+Interpolation fetches use barycentric-weight state established by earlier
+multiplier operations. A fetch uses weights written earlier in the same
+batch or in a preceding batch; later writes do not affect an earlier fetch.
+The maximum lifetime of this state is unknown. An unwritten weight is not a
+defined zero.
 
 #### Interpolation
 
-The barycentric interpolation weights are the MUL's results written to the "barycentric weight" destination register. The weight w0 (related to the first triangle vertex - the "barycentric coef 0" source register) is hardwired to the result of the mul0, the second vertex w1 ("barycentric coef 1" source register) to the mul1. Again, only destination "barycentric weight" registers are hardwired, "barycentric coef" sources are not. The third vertex weight is derived from the w0 and w1 as "1.0 - w0 - w1". The SFU operation should be set to "rcp r4".
+Let `lambda_i` be the screen-space barycentric weight of vertex i and
+`W_i` its clip-space W. The first and second barycentric selectors provide
+values proportional to `lambda_i / W_i`. Define the perspective denominator
 
-	barycentric weight = barycentric coef * 1.0 / w
+$$
+D = \sum_i \frac{\lambda_i}{W_i}.
+$$
 
-#### Fragment w component
+The reciprocal of SFU operand selector 4 supplies the common normalization
+factor. Multiplying the first and second barycentric values by this factor
+gives the perspective-correct weights
+`(lambda_i / W_i) / D`; the third weight is `1 - w0 - w1`.
+Varying interpolation uses the weighted sum of the vertex values.
 
-The w component is stored in the r4 and available to the first instruction of the scheduled MFU instructions sequence.
+For the FP20 interpolation path, IPL operand slot k fetches varying
+component k into row k. If an IPL fetch and `sfu: rcp r10` occur in the same
+MFU word, the SFU uses the row values from before that word's fetch; the
+newly fetched values are visible to subsequent MFU words.
+
+Fragment fetch selects a TRAM row and component. The assignment of vertex
+exports to TRAM locations is handled by the LINK program; the physical
+TRAM allocation and the proprietary per-chunk varying descriptor are not
+fully understood. See [Shader Linking](shader-linking.md).
+
+#### SFU selector 4 and the perspective denominator
+
+The token `r4` in `sfu: rcp r4` is SFU operand selector 4, not ALU row
+register 4. It supplies a per-fragment quantity proportional to
+
+$$
+Q_4 = 2^{16} D, \qquad D = \sum_i \frac{\lambda_i}{W_i}.
+$$
+
+Thus `sfu: rcp r4` returns approximately `1 / (2^16 * D)`. With
+constant clip W, D reduces to `1 / W`; with unequal vertex W it follows
+the per-fragment perspective denominator. The exact internal precision is
+not established.
+
+The MFU multiplier source selector 4 is a different input and does not
+select Q4. The three uses of the spelling r4 (SFU operand, multiplier
+source and ALU row register) must not be confused.
 
 #### Fragment z component
 
-The z component comes in some form via r3. The fetch operation of the r3 should be set to NOP with "saturation" being enabled for r3. After the r3 has been populated, the following expansion should be performed:
+The fragment shader obtains clip-space z and w from the ordinary LINK copy
+of the vertex position export and fetches those lanes through IPL. The
+fragment depth is consistent with
 
-	gl_FragCoord.z = 1/1000 + max(0.0, r3.low) * 1/4000 + max(0.0, r3.high) * 1/4
+$$
+window\_z = (clip\_z / clip\_w) * viewport\_scale + viewport\_bias.
+$$
 
-There is also dependency on the linker: it should perform the "magic" write to the TRAM0.w with "VEC4 select = VEC4.z".
+The viewport scale and bias are render state supplied by the driver. The
+LINK `(z)` modifier is not the source of fragment z in the tested path;
+the ordinary position export is used. The raw readback has limited precision,
+and varying clip-w behavior has not been fully characterized.
 
 ## TEX instruction word encoding
 
