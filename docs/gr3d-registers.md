@@ -64,7 +64,7 @@ by writing the index pointer and the two draw registers.
 | Addr | Name | Status | Fields / notes |
 |--:|:--|:--:|:--|
 | `0x100 + 2i` | `ATTRIB_PTR(i)`, i = 0..15 | D | 32-bit byte address of attribute `i` (relocated). |
-| `0x101 + 2i` | `ATTRIB_MODE(i)` | V/M | `type` 0..3 (**measured** for codes 0..14, [[Geometry Submission]] §1.1), `size` 4..7 (**measured** for 0..4: a count, 0 supplies nothing, and missing components read as (0, 0, 0, 1) - [[Geometry Submission]] §1.2), `stride` 8..31 (**bytes**, stream-observed from the working `0x0000104d` = type `0xd`, size `4`, stride `16`). |
+| `0x101 + 2i` | `ATTRIB_MODE(i)` | V/M | `type` 0..3 (**measured** for codes 0..14, [[Geometry Submission]] §1.1), `size` 4..7 (**measured** for 0..4: a count, 0 supplies nothing, and missing components read as (0, 0, 0, 1) - [[Geometry Submission]] §1.2), `stride` 8..31 (**measured** to be a byte count with per-vertex advancement, 0 broadcasting the base record, no clamping - [[Geometry Submission]] §1.4). |
 | `0x120` | `VP_ATTRIB_IN_OUT_SELECT` | V | `out_mask` 0..15, `in_mask` 16..31: one bit per export the vertex program may write and per attribute it may read. `0x00030081` = exports 0 and 7, attributes 0 and 1 - exactly what the program in `host1x_gr3d_triangle()` declares (`gl_Position`, `vcolor`, two attributes), which is what makes it a measurement rather than a guess. |
 | `0x121` | `INDEX_PTR` | D | byte address of the index buffer (relocated). |
 | `0x122` | `DRAW_PARAMS` | V | `primitive_type` 24..26, `provoking_vertex` 27, `index_mode` 28..29, `first` 0..23; bits 30..31 are always set (`value \|= 0xC0000000`) - clearing them is untested, but every working stream has them |
@@ -111,6 +111,15 @@ old AR20 notes in [[Geometry Submission]] give `size` as bits 4..6 and `stride`
 as bits 8..19; the measured value contradicts both - `0x0000104d` for a `vec4`
 float32 attribute only decodes with `size` at 4..7 = 4 and `stride` at 8..31 = 16
 bytes. Strides above 64 KiB are therefore expressible in principle.
+
+**The `stride` field is a byte count and it is measured.** Records at 16-byte
+spacing with a programmed stride of 20, 32, 64 and `0x100` moved the second and
+third vertices to `base + stride` and `base + 2 * stride`, strides of 4, 8 and 12
+were taken literally (the fetches overlap the record instead of being clamped),
+and a stride of 0 reads the base record for every vertex instead of packing. The
+stride is per attribute, and it composes additively with the low bits of the
+address word. [[Geometry Submission]] §1.4 has the table, §1.7 the two-attribute
+cases.
 
 **Conversion is measured, and it is not the GL rule.** All fifteen `type`
 codes draw; the unnormalised integer formats pass the integer through as a
@@ -866,11 +875,18 @@ names them:
 ## 16. Gaps
 
 * **Vertex front end**: the attribute `type` field ([[Geometry Submission]]
-  §1.1) and the component count for `size` 0..4 (§1.2) are measured. Strides
-  other than 16, attribute base alignment, `size` above 4, the index modes, the
-  primitive types, the provoking-vertex bit and the `0x120` masks are still
-  stream-observed or unknown. `tests/host1x/idx-probe.c` is the harness for
-  them.
+  §1.1), the component count for `size` 0..4 with the (0, 0, 0, 1) fill (§1.2),
+  the stride (§1.4), byte-granular address offsets (§1.5, §1.6) and the
+  interleaved/separate layouts (§1.7) are measured. `size` above 4, the exact bit
+  boundaries of `size` and `stride`, the index modes, the primitive types, the
+  provoking-vertex bit and the `0x120` masks are still stream-observed or
+  unknown. `tests/host1x/idx-probe.c` is the harness for them. The most useful
+  next experiments, in driver order: which vertex the fetch counts from when the
+  index buffer holds non-sequential indices (§1.4 measures stride with indices
+  0, 1, 2 only), whether `DRAW_PARAMS` bits 0..23 select a starting vertex in the
+  non-indexed modes, and where inside the vertex front end the (0, 0, 0, 1) fill
+  is applied - the position-export test (§1.2) put it at or before the vertex
+  program's input but did not separate fetch from a later VPE stage.
 * **Blocks 0xb00 (GSHIM) and 0xc00 (PIPEALIAS)**: now measured to be inert for
   the fragment path on AR20 (sections 12 and 13) - every register poked with
   several values changed no pixel of a textured full frame. What remains is the

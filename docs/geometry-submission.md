@@ -39,9 +39,11 @@ word is the memory address, the second the format description.
 The measured word `0x0000104d` is a `vec4` float32 attribute: format `0xd`, size
 4, stride 16. An earlier revision of this table gave the size field as 4..6 and
 the stride as 8..19; neither narrower bound is established, and the size field has
-to be at least 4 bits to hold the value 4. The `type` field itself is measured across
-all fifteen codes; the `size` and `stride` boundaries are not
-(see section 1.1).
+to be at least 4 bits to hold the value 4. The `type` field is measured across all
+fifteen codes, `size` is a component count and `stride` a byte count whose
+per-vertex effect is measured (sections 1.1, 1.2 and 1.4); only the exact bit
+boundaries of `size` and `stride` rest on the working word rather than on a bit
+sweep.
 
 The address word is a byte address and the hardware adds nothing to it: the
 relocation the driver writes is the whole address. Grate currently builds that
@@ -142,16 +144,63 @@ Two properties make this a fill rather than a fetch: the result is identical
 for both data sets at every count below 4, so it does not follow the memory
 after the supplied components, and it is identical for float32 and for
 ubyte-norm, so it is not a per-format artefact. It is also not a copy of
-another component - a copy would have changed with set b. Whether the fill is
-applied at the fetch or later in the vertex pipeline is not localised by this
-experiment; what a vertex program reads is (0, 0, 0, 1).
+another component - a copy would have changed with set b. What a vertex
+program reads is (0, 0, 0, 1).
+
+**The fill is already there when the position export reads it.** The colour
+varying only shows what reached the fragment stage, so `fill-position` repeats
+the measurement with the attribute routed to `o0` instead: both instructions of
+the vertex program are changed to read attribute 1 (the low byte of the second
+instruction word is the attribute index, `0x0040010d` instead of `0x0040000d`),
+and attribute 1 is given component count 2 while the two words after the
+two supplied ones are `z` = 1.0 and `w` = 0.0. Three draws:
+
+| component count | bytes at comps 3, 4 | drawn pixels | bbox |
+|--:|:--|--:|:--|
+| 2 | `z` = 1.0, `w` = 0.0 | 8192 | x 64..191, y 48..174 |
+| 4 | `z` = 0.0, `w` = 1.0 | 8192 | x 64..191, y 48..174 |
+| 4 | `z` = 1.0, `w` = 0.0 | 0 | - |
+
+The third row is the control: with four components the same bad `w` is fetched
+and the triangle disappears, which proves those bytes are exactly where
+components 3 and 4 are read from. The first row draws the known-good triangle,
+so with two components the missing `z` and `w` cannot have come from memory; the
+vertex program got (0, 1) there. The fill is therefore available at, or before,
+the vertex program's input, and it is not something the varying or interpolation
+path introduces. It does not separate the fetch from a later VPE stage, and both
+exports in this experiment read the same filled value, so the exact stage inside
+the vertex front end is still unlocalised.
 
 `size` 0 supplying nothing is the observation that rules out a count-minus-one
 encoding: under that encoding 0 would have meant four components, and the
 control data would have reached the output.
 
-Established for codes 0 and 13 only (`float32`, `ubyte-norm`), for `size` 0..4
-and stride 16. Values of `size` above 4 and other formats are untested.
+**It holds for every conversion family tested.** `fill-formats` repeats the
+count-1 and count-3 measurements, with the count-4 control, for one
+unnormalised integer format, two normalised byte formats, `fixed16` and
+`float16`. The trailing words differ between set a and set b in every case, so a
+fetched component would show up:
+
+| format | code | size 1, set a | size 1, set b | size 3, set a | size 3, set b | comp 4 at size 4 |
+|:--|--:|:--|:--|:--|:--|:--|
+| `ubyte-norm` | `0x1` | `40 00 00 ff` | `40 00 00 ff` | `40 80 c0 ff` | `40 e0 a0 ff` | `20`, `60` |
+| `sbyte-norm` | `0x3` | `41 00 00 ff` | `41 00 00 ff` | `41 81 c1 ff` | `41 a1 e1 ff` | `21`, `61` |
+| `uint` | `0x8` | `ff 00 00 ff` | `ff 00 00 ff` | `ff 00 00 ff` | `ff ff ff ff` | `00`, `00` |
+| `fixed16` | `0xc` | `40 00 00 ff` | `40 00 00 ff` | `40 7f bf ff` | `40 9f 7f ff` | `10`, `20` |
+| `float16` | `0xe` | `40 00 00 ff` | `40 00 00 ff` | `40 7f bf ff` | `40 af 7f ff` | `20`, `40` |
+
+The values are r, g, b, a of the readback word, which is little-endian with red in
+the low byte. Every size-1 row is identical for both data sets, so components 2
+to 4 do not follow memory; every size-3 row has the fourth component at `ff` for
+both sets while the size-4 rows take it from memory. The `uint` row is the
+unnormalised case: `1` passes through as 1.0 and `0` as 0, so set b puts `ff`
+where components 2 and 3 would be fetched and the size-1 draw still reads
+`(1, 0, 0, 1)`. The fill therefore survives conversion: the same (0, 0, 0, 1) is
+supplied before the type conversion runs for all five families.
+
+Established for codes 0, 1, 3, 8, 12, 13 and 14 (`float32`, `ubyte`, `ubyte-norm`,
+`sbyte-norm`, `uint`, `fixed16`, `float16`), for `size` 0..4 and stride 16. The
+other eight codes, `size` above 4 and other strides were not tested for the fill.
 
 ## 1.3 `sshort-norm` transition points (measured)
 
@@ -205,6 +254,160 @@ Representative negatives all read back `0x00`: `0x8000` (-32768), `0x8001`
 (-32767), `0xc000` (-16384), `0xff00` (-256), `0xfffe` (-2) and `0xffff` (-1).
 The coarse scan across the positive half is in the log; `0x4000` (16384) reads
 back `0x7f`, the code below the one level that sits at 0.5.
+
+## 1.4 Attribute address calculation (measured)
+
+The pointer, the stride and the vertex number combine as
+
+```
+address(attribute n, vertex v) = base[n] + offset + v * stride[n]
+```
+
+Every term is a byte quantity and every term is measured:
+
+| Term | Where it comes from | Evidence |
+|:--|:--|:--|
+| `base[n]` | the address word of attribute `n`, at `0x100 + 2n` | the tests relocate `0x400` and the bytes at `0x400` are the ones fetched; the hardware adds nothing to the word (section 1) |
+| `offset` | low bits of the same address word | section 1.5: +4, +8, +12, +16 and +20 move the fetch by that many bytes |
+| `v` | the vertex the element fetch produced | the same section shows `DRAW_PARAMS.FIRST` does not add to it in this configuration |
+| `stride[n]` | bits 8..31 of the attribute's mode word | the table below |
+
+The stride is a **byte** count, not a word or component count: with a `vec4`
+float32 element (16 bytes) programming 32, 64 and `0x100` moved the second vertex
+to `base + 32`, `base + 64` and `base + 0x100`, not to four or sixteen times
+those. It is **not clamped**: strides of 4, 8 and 12 - all smaller than the
+element - fetch from inside the first record and return overlapping words. And a
+stride of **zero is a broadcast**, not packed data: all three vertices read the
+same bytes at the base address and the packed records after them are never
+fetched.
+
+The measurement writes records with red, green and blue vertex colours at
+16-byte spacing from `0x400` and leaves the rest of the buffer at a sentinel word
+whose every channel is 0.0625 (reads back `10`), so a fetch through the
+programmed stride lands on something recognisable. The three sample points are
+the vertices of the known-good triangle itself, read back through the tile walk
+the `sample` test calibrates: the tile is sixteen 4x4 blocks running down the
+tile first and then across, and only that order decodes the triangle without a
+background pixel inside a scanline.
+
+| stride | bytes fetched for v0, v1, v2 | readback v0 / v1 / v2 | what was fetched |
+|--:|:--|:--|:--|
+| 0 | `400`, `400`, `400` | `ff0000ff` three times | record 0 for every vertex |
+| 4 | `400`, `404`, `408` | `ff0103fc` / `07f90403` / `fc04f903` | 4th, 8th byte of record 0 |
+| 8 | `400`, `408`, `410` | `ff0003fc` / `ff00fc03` / `ff00fc03` | second vertex inside record 0 |
+| 12 | `400`, `40c`, `418` | `fc0103fd` / `03f904fc` / `0304f907` | spans records 0 and 1 |
+| 16 | `400`, `410`, `420` | `ff0301fc` / `ff04f903` / `fff90403` | records 0, 1, 2 |
+| 20 | `400`, `414`, `428` | `fc0103ff` / `03f904ff` / `1313f9ff` | record 0, then two shifted reads |
+| 32 | `400`, `420`, `440` | `fd0100fc` / `fcf90003` / `16131013` | record 0, record 2, sentinel |
+| 64 | `400`, `440`, `480` | `fc0000fc` / `13101013` / `13101013` | sentinels for v1 and v2 |
+| 256 | `400`, `500`, `600` | `fc0000fc` / `13101013` / `13101013` | sentinels for v1 and v2 |
+
+The readback word is little-endian with red in the low byte, so `ff0000ff` is
+full red and `13101013` is the sentinel. The observed values match the byte
+addresses in the second column exactly, including the partial records at stride
+4, 8 and 12, which is what makes this a measurement of `v * stride` rather than
+of a coincidence between two layouts.
+
+Only the colour attribute's stride was varied; the position attribute kept the
+known-good stride 16 throughout, and the geometry did not change at any stride,
+so the stride is per attribute (section 1.7). The draw is the indexed one the
+library submits, so `v` is the vertex number the element fetch produced rather
+than a draw-order counter.
+
+## 1.5 Attribute pointer offsets and the first-vertex field (measured)
+
+Adding a byte offset to an attribute's address word moves the fetch by exactly
+that many bytes, for every vertex, and for any granularity down to one byte:
+
+| pointer | readback v0 / v1 / v2 | what v0 fetched |
+|--:|:--|:--|
+| `400` | `ff624222` / `ffbf9f7f` / `fffcdcdb` | `r, g, b, a` of record 0 |
+| `404` | `80ff6242` / `deffbf9f` / `fdfffcdc` | `g, b, a` of record 0, `r` of record 1 |
+| `408` | `a080ff62` / `dfdeffbf` / `fdfdfffc` | `b, a` of record 0, `r, g` of record 1 |
+| `40c` | `c0a080ff` / `fedfdeff` / `fefdfdff` | `a` of record 0, `r, g, b` of record 1 |
+| `410` | `ffc0a080` / `fffedfde` / `fffefdfd` | record 1 |
+| `414` | `ddffc0a0` / `fbfffedf` / `16fffefd` | `g, b, a` of record 1, `r` of record 2 |
+
+The records here are float32 `(0.125, 0.25, 0.375, 1)`, `(0.5, 0.625, 0.75, 1)`
+and `(0.875, 0.875, 1, 1)` at 16-byte spacing, so `ff624222` is `(22, 42, 62,
+ff)` - `r`, `g`, `b`, `a` of the first record - and `80ff6242` is that record
+shifted by one component. The pointer offset and the stride compose additively:
+every vertex's fetch starts at `base + offset` and advances by the stride from
+there.
+
+**`DRAW_PARAMS` bits 0..23 do not move the attribute fetch.** Writing 1 and 2
+into them (draw words `ec000000`, `ec000001`, `ec000002`) with the same pointer,
+stride and data gives bit-identical readback for all three vertices:
+
+| draw word | pointer | readback v0 / v1 / v2 |
+|:--|--:|:--|
+| `ec000000` | `400` | `ff624222` / `ffbf9f7f` / `fffcdcdb` |
+| `ec000001` | `400` | `ff624222` / `ffbf9f7f` / `fffcdcdb` |
+| `ec000002` | `400` | `ff624222` / `ffbf9f7f` / `fffcdcdb` |
+| `ec000001` | `410` | `ffc0a080` / `fffedfde` / `fffefdfd` |
+| `ec000000` | `420` | `fdfddddd` / `fcfcfbfb` / `16161616` |
+
+So in this configuration the two adjustments do not compose, they do not overlap,
+and only the pointer has an effect: the first-vertex field is not an attribute
+address contribution here. This is scoped to the indexed draw the library
+submits (`0xec000000`, index buffer at `0x121`); whether the field selects a
+starting vertex in some other index mode is untested, and the field's documented
+position in `DRAW_PARAMS` is not contradicted by this - the attribute fetch
+simply does not use it. A driver cannot use it to advance attributes; it has to
+advance the pointer, one stride per vertex.
+
+## 1.6 Alignment (measured)
+
+No tested format has an alignment requirement. The fetch is byte-granular: the
+same address word with 1, 2 or 3 added returns the bytes starting there.
+
+| format | pointer offsets | result |
+|:--|:--|:--|
+| `ubyte-norm` (`0x1`) | `400`, `401`, `402`, `403` | `ff312111`, `5aff3121`, `5a5aff31`, `5a5a5aff`: each byte shifted by one, with the sentinel byte `5a` filling in |
+| `ushort-norm` (`0x5`) | `400`, `401`, `402` | `ffbf7f7f`, `5bffbf7f`, `5affbf7f`: odd offsets mix the two bytes of each component |
+| `float32` (`0xd`) | `400`, `401`, `402`, `403`, `404` | `ff624222`, `ff000000`, `ff000000`, `ff0000ff`, `ffff6242` |
+
+The float32 rows need the follow-up: a one-byte shift turns well-formed floats
+into denormals (`0x003e0000` and friends), which convert to 0, so a shifted read
+reads back `00` in three channels - exactly what `ff000000` shows. What rules out
+address masking is that `401`, `402` and `403` all differ from the aligned
+`400` (`ff624222`) and from each other (`403` ends `ff0000ff`, because the fourth
+component of that shifted read happens to land on a 1.0). A masked fetch would
+have returned the aligned record in all three cases.
+
+Every one of these draws produced a full triangle (8192 pixels), so a misaligned
+attribute address is accepted, not rejected and not rounded. The 16-bit and
+32-bit results are scoped to the offsets listed; addresses that cross a 4 KiB
+page or the end of a buffer were not tested.
+
+## 1.7 Multiple attributes, interleaved and separate layouts (measured)
+
+Each attribute has its own address, its own stride and its own format, and
+nothing in the configuration ties them to a shared layout. The two-attribute job
+was run twice with the same effective data - once interleaved in one buffer with
+32-byte records (position at `+0`, colour at `+16`) and once with the position in
+its own buffer at offset 0 and the colour at `0x400`:
+
+| layout | position | colour | readback v0 / v1 / v2 | bbox |
+|:--|:--|:--|:--|:--|
+| interleaved | `400` stride 32 | `410` stride 32 | `ff624222` / `ffbf9f7f` / `fffcdcdb` | x 64..191, y 48..174 |
+| separate | `000` stride 16 | `400` stride 16 | `ff624222` / `ffbf9f7f` / `fffcdcdb` | x 64..191, y 48..174 |
+| interleaved | `400` stride 32, float32 | `410` stride 32, `ubyte-norm` | `3e010000` / `3f010000` / `3f5e0000` | x 64..191, y 48..174 |
+| separate | `000` stride 16, float32 | `400` stride 16, `ubyte-norm` | `3e010000` / `3f010000` / `3f5e0000` | x 64..191, y 48..174 |
+
+Interleaved and separate produce identical pixels, so the buffer split itself
+changes nothing about the fetched values. Changing only the colour's format (to
+`ubyte-norm`) while the position stays float32 leaves the geometry, the pixel
+count and the bbox unchanged and changes only the colour values, which is what
+per-attribute format means in practice. The two attributes can share a buffer
+with different offsets and different strides (the interleaved rows use 32 for
+both, but nothing in the hardware forces them to agree: the two address words and
+two mode words are independent registers).
+
+This is measured for two attributes. Nothing was done with three or more, with
+overlapping attributes, or with an attribute whose stride crosses another's
+records, so no statement is made about how many attributes can be interleaved at
+once beyond the two the existing job uses.
 
 ## 2. Input/output masks (`0x120`)
 
