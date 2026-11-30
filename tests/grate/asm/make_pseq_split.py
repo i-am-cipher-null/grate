@@ -225,7 +225,7 @@ def variants():
                        ["b-rt5-nofetch.in"], {"GRATE_RT5": "1"},
                        "pattern B everywhere, the fetch did not happen"))
     out.append(variant("drawb-only", TEMPLATE_B,
-                       {"FETCH_WORD": f"0x{FETCH_RT5:08X}",
+                       {"FETCH_WORD": FETCH_RT5,
                         "STORE_B_SLOT": STORE4,
                         "B0_SLOT": PATTERN_B[0], "B1_SLOT": PATTERN_B[1],
                         "B2_SLOT": PATTERN_B[2], "B3_SLOT": PATTERN_B[3]},

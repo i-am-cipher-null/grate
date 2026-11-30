@@ -53,6 +53,8 @@ NOP = "NOP"
 
 # SAMPLE, coordinates r0..r3, destination r2/r3, enable + bias.
 SAMPLE_BIAS = "txb r2, r3, tex0, r0, r1, r2, r3"
+SAMPLE_BIAS_01 = "txb r0, r1, tex0, r0, r1, r2, r3"
+SAMPLE_BIAS_SEL = "txb r2, r3, tex0, r2, r3, r0, r1"
 SAMPLE_BIAS_WORD = 0x00001420     # bit-field base for unknown-bit probes
 SAMPLE_LOD = "txl r2, r3, tex0, r0, r1, r2, r3"
 SAMPLE_LOD_WORD = 0x00002420      # bit-field base for unknown-bit probes
@@ -103,26 +105,26 @@ def variants():
         # Sampler selection. Index 1 is the GRATE_TEX2 surface (0x000000FF),
         # so sampling it at a black coordinate separates "index selected
         # another texture" from "the fetch happened to be white".
-        variant("idx1-white", tex0="0x00001421", env={"GRATE_TEX2": "1"}),
-        variant("idx1-black", s="0.125", tex0="0x00001421",
+        variant("idx1-white", tex0="txb r2, r3, tex1, r0, r1, r2, r3", env={"GRATE_TEX2": "1"}),
+        variant("idx1-black", s="0.125", tex0="txb r2, r3, tex1, r0, r1, r2, r3",
                 env={"GRATE_TEX2": "1"}),
-        variant("idx2-black", s="0.125", tex0="0x00001422"),
-        variant("idx3-black", s="0.125", tex0="0x00001423"),
-        variant("idx5-black", s="0.125", tex0="0x00001425"),
-        variant("idx15-black", s="0.125", tex0="0x0000142F"),
+        variant("idx2-black", s="0.125", tex0="txb r2, r3, tex2, r0, r1, r2, r3"),
+        variant("idx3-black", s="0.125", tex0="txb r2, r3, tex3, r0, r1, r2, r3"),
+        variant("idx5-black", s="0.125", tex0="txb r2, r3, tex5, r0, r1, r2, r3"),
+        variant("idx15-black", s="0.125", tex0="txb r2, r3, tex15, r0, r1, r2, r3"),
 
         # Destination pair (bit 5) and source select (bit 4). With bit 4 set
         # the coordinates come from r2, r3, r0, r1, so s is the R constant
         # (written to r2) and t is the LOD constant (written to r3).
-        variant("dest-r0r1", s="0.875", tex0="0x00001400",
+        variant("dest-r0r1", s="0.875", tex0=SAMPLE_BIAS_01,
                 store="store rt1, r0, r1"),
-        variant("sel-s", s="0.875", r="0.125", tex0="0x00001430"),
+        variant("sel-s", s="0.875", r="0.125", tex0=SAMPLE_BIAS_SEL),
         # With bit 4 set, s comes from r2 and t from r3, so R_CONST is s and
         # L_CONST is t. The pair differs only in bit 4 and must name different
         # rows (row 0 against row 3).
-        variant("sel-t", r="0.5", lod="0.125", tex0="0x00001430",
+        variant("sel-t", r="0.5", lod="0.125", tex0=SAMPLE_BIAS_SEL,
                 env={"GRATE_TEX_ROWCOLOR": "1"}),
-        variant("sel-t-control", r="0.5", lod="0.125", tex0="0x00001420",
+        variant("sel-t-control", r="0.5", lod="0.125", tex0=SAMPLE_BIAS,
                 env={"GRATE_TEX_ROWCOLOR": "1"}),
 
         # The six "unknown" TEX bits, on the sampler-1 fetch (a bit that
