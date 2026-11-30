@@ -294,7 +294,8 @@ typedef union fragment_tex_instruction {
 		unsigned enable:1;
 		unsigned unk_11:1;
 		unsigned enable_bias:1;
-		unsigned unk_13_31:19;
+		unsigned explicit_lod:1;
+		unsigned unk_14_31:18;
 	};
 
 	uint32_t data;
@@ -302,14 +303,14 @@ typedef union fragment_tex_instruction {
 
 typedef union fragment_dw_instruction {
 	struct __attribute__((packed)) {
-		unsigned enable:1;
-		unsigned unk_1:1;
+		unsigned write_mode:2;
 		unsigned render_target_index:4;
 		unsigned unk_6_9:4;
 		unsigned stencil_write:1;
 		unsigned unk_11_14:4;
 		unsigned src_regs_select:1;
-		unsigned unk_16_31:16;
+		unsigned render_target_class:2;
+		unsigned unk_18_31:14;
 	};
 
 	uint32_t data;

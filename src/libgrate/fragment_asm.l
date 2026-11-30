@@ -46,7 +46,7 @@ int yywrap(void)
 ".asm"			return T_ASM;
 ".constants"		return T_CONSTANTS;
 ".uniforms"		return T_UNIFORMS;
-[-]{0,1}[0-9]+\.[0-9]+	{
+[-]{0,1}[0-9]+\.[0-9]+([eE][-+]{0,1}[0-9]+)?	{
 				fragment_asmlval.f = atof(yytext);
 				return T_FLOAT;
 			}
@@ -83,6 +83,7 @@ sat			return T_SATURATE;
 "*"			return '*';
 
 PSEQ:			return T_PSEQ;
+fetch			return T_PSEQ_FETCH;
 MFU:			return T_MFU;
 TEX:			return T_TEX;
 ALU:			return T_ALU;
@@ -204,6 +205,7 @@ tex[0-9]{1,2}		{
 
 TEX			return T_TEX_OPCODE;
 TXB			return T_TXB_OPCODE;
+TXL			return T_TXL_OPCODE;
 
 "store"			return T_DW_STORE;
 

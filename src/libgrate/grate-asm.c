@@ -529,6 +529,7 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 	tex_instr tex_instructions[64];
 	alu_instr alu_instructions[64];
 	dw_instr dw_instructions[64];
+	uint32_t alu_complements[64];
 	instr_sched mfu_sched[64];
 	instr_sched alu_sched[64];
 	unsigned alu_buffer_size = 1;
@@ -546,9 +547,9 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 
 	memset(pseq_instructions, 0, sizeof(pseq_instructions));
 	memset(mfu_instructions, 0, sizeof(mfu_instructions));
-	memset(mfu_instructions, 0, sizeof(mfu_instructions));
-	memset(tex_instructions, 0, sizeof(pseq_instructions));
+	memset(tex_instructions, 0, sizeof(tex_instructions));
 	memset(alu_instructions, 0, sizeof(alu_instructions));
+	memset(alu_complements, 0, sizeof(alu_complements));
 	memset(dw_instructions, 0, sizeof(dw_instructions));
 	memset(mfu_sched, 0, sizeof(mfu_sched));
 	memset(alu_sched, 0, sizeof(alu_sched));
@@ -575,7 +576,7 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 		case 2: /* NONINCR */
 			switch (offset) {
 			case 0x541:
-				if (pseq_nb + count >= 64) {
+				if (pseq_nb + count > 64) {
 					error = "ERROR: over 64 PSEQ instructions";
 					goto err;
 				}
@@ -589,7 +590,7 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 					pseq_to_dw_exec_nb = (shader->words[i + count] >> 6) & 0x7f;
 				break;
 			case 0x601:
-				if (mfu_sched_nb + count >= 64) {
+				if (mfu_sched_nb + count > 64) {
 					error = "ERROR: over 64 MFU schedule entries";
 					goto err;
 				}
@@ -599,7 +600,7 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 							shader->words[i + 1 + k];
 				break;
 			case 0x604:
-				if (mfu_nb + count >= 64 * 2) {
+				if (mfu_nb + count > 64 * 2) {
 					error = "ERROR: over 64 MFU instructions";
 					goto err;
 				}
@@ -618,7 +619,7 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 				}
 				break;
 			case 0x701:
-				if (tex_nb + count >= 64) {
+				if (tex_nb + count > 64) {
 					error = "ERROR: over 64 TEX instructions";
 					goto err;
 				}
@@ -628,7 +629,7 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 							shader->words[i + 1 + k];
 				break;
 			case 0x801:
-				if (alu_sched_nb + count >= 64) {
+				if (alu_sched_nb + count > 64) {
 					error = "ERROR: over 64 ALU schedule entries";
 					goto err;
 				}
@@ -638,7 +639,7 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 							shader->words[i + 1 + k];
 				break;
 			case 0x804:
-				if (alu_nb + count >= 64 * 8) {
+				if (alu_nb + count > 64 * 8) {
 					error = "ERROR: over 64 ALU instructions";
 					goto err;
 				}
@@ -681,17 +682,17 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 				}
 				break;
 			case 0x806:
-				if (alu_complement_nb + count >= 64) {
+				if (alu_complement_nb + count > 64) {
 					error = "ERROR: over 64 ALU complement entries";
 					goto err;
 				}
 
 				for (k = 0; k < count; k++)
-					alu_instructions[alu_complement_nb++].complement =
+					alu_complements[alu_complement_nb++] =
 							shader->words[i + 1 + k];
 				break;
 			case 0x901:
-				if (dw_nb + count >= 64) {
+				if (dw_nb + count > 64) {
 					error = "ERROR: over 64 DW instructions";
 					goto err;
 				}
@@ -761,7 +762,7 @@ const char *grate_shader_disasm_fs(struct grate_shader *shader)
 			mfu, mfu_sched[i].instructions_nb,
 			tex,
 			alu, alu_sched[i].instructions_nb,
-			dw);
+			dw, alu_complements[i]);
 
 		sz += strlen(instr_txt) + 2;
 		tmp = realloc(disassembly, sz);

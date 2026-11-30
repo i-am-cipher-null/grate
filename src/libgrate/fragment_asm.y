@@ -142,6 +142,7 @@ static uint32_t float_to_fx10(float f)
 %token <u> T_NUMBER
 
 %token T_PSEQ
+%token T_PSEQ_FETCH
 %token T_MFU
 %token T_TEX
 %token T_DW
@@ -187,6 +188,7 @@ static uint32_t float_to_fx10(float f)
 %token <u> T_TEX_SAMPLER_ID
 %token T_TEX_OPCODE
 %token T_TXB_OPCODE
+%token T_TXL_OPCODE
 
 %token T_ALU_rB
 %token T_ALU_rC
@@ -325,7 +327,7 @@ sections:
 	|
 	T_ALU_BUFFER_SIZE '=' T_NUMBER
 	{
-		if ($3 != 0 && $3 > 4) {
+		if ($3 < 1 || $3 > 4) {
 			PARSE_ERROR("Invalid ALU buffer size, should be 1-4");
 		}
 
@@ -414,7 +416,9 @@ CONSTANT:
 		if ($2 > 31) {
 			PARSE_ERROR("Invalid constant index, max 31");
 		}
-
+		if ($5 > UINT32_MAX) {
+			PARSE_ERROR("Constant word must be 32 bits");
+		}
 		asm_fs_constants[$2] = $5;
 	}
 	|
@@ -478,7 +482,27 @@ EXEC_PIPELINE_BATCH:
 PSEQ_INSTRUCTION:
 	T_PSEQ T_HEX
 	{
+		if ($2 > UINT32_MAX) {
+			PARSE_ERROR("PSEQ word must be 32 bits");
+		}
 		asm_pseq_instructions[asm_fs_instructions_nb].data = $2;
+	}
+	|
+	T_PSEQ T_PSEQ_FETCH T_DW_RENDER_TARGET ',' T_ROW_REGISTER ',' T_ROW_REGISTER
+	{
+		unsigned pair;
+		if ($3 > 15) {
+			PARSE_ERROR("Invalid PSEQ render target, 15 is maximum");
+		}
+		if ($5 == 0 && $7 == 1) {
+			pair = 0;
+		} else if ($5 == 2 && $7 == 3) {
+			pair = 1;
+		} else {
+			PARSE_ERROR("PSEQ destination registers should be either r0,r1 or r2,r3");
+		}
+		asm_pseq_instructions[asm_fs_instructions_nb].data =
+			0x00800008 | ($3 << 16) | (pair << 1);
 	}
 	|
 	T_PSEQ T_OPCODE_NOP
@@ -514,6 +538,9 @@ MFU_INSTRUCTIONS: MFU_INSTRUCTIONS MFU_INSTRUCTION
 MFU_INSTRUCTION:
 	T_MFU T_HEX ',' T_HEX
 	{
+		if ($2 > UINT32_MAX || $4 > UINT32_MAX) {
+			PARSE_ERROR("MFU instruction words must be 32 bits");
+		}
 		asm_mfu_instructions[asm_mfu_instructions_nb].part0 = $4;
 		asm_mfu_instructions[asm_mfu_instructions_nb].part1 = $2;
 	}
@@ -565,6 +592,9 @@ MFU_FUNC:
 	|
 	T_MFU_SFU MFU_OPCODE T_ROW_REGISTER
 	{
+		if ($3 > 63) {
+			PARSE_ERROR("Invalid SFU operand selector, 63 is maximum");
+		}
 		asm_mfu_instructions[asm_mfu_instructions_nb].opcode = $2;
 		asm_mfu_instructions[asm_mfu_instructions_nb].reg = $3;
 	}
@@ -572,6 +602,12 @@ MFU_FUNC:
 
 MFU_MUL_DST:
 	T_MFU_MUL_DST
+	{
+		if ($1 > 7) {
+			PARSE_ERROR("Invalid multiplier destination selector, 7 is maximum");
+		}
+		yyval.u = $1;
+	}
 	|
 	T_MFU_MUL_DST_BARYCENTRIC
 	{
@@ -623,6 +659,12 @@ MFU_MUL_SRC:
 	}
 	|
 	T_MUL_SRC
+	{
+		if ($1 > 15) {
+			PARSE_ERROR("Invalid multiplier source selector, 15 is maximum");
+		}
+		yyval.u = $1;
+	}
 	;
 
 MFU_OPCODE:
@@ -798,8 +840,39 @@ TEX_INSTRUCTION:
 		}
 	}
 	|
+	T_TEX T_TXL_OPCODE T_ROW_REGISTER ',' T_ROW_REGISTER ',' T_TEX_SAMPLER_ID ',' T_ROW_REGISTER ',' T_ROW_REGISTER ',' T_ROW_REGISTER ',' T_ROW_REGISTER
+	{
+		asm_tex_instructions[asm_fs_instructions_nb].enable = 1;
+		asm_tex_instructions[asm_fs_instructions_nb].explicit_lod = 1;
+		if ($3 == 0 && $5 == 1) {
+			asm_tex_instructions[asm_fs_instructions_nb].sample_dst_regs_select = 0;
+		}
+		else if ($3 == 2 && $5 == 3) {
+			asm_tex_instructions[asm_fs_instructions_nb].sample_dst_regs_select = 1;
+		}
+		else {
+			PARSE_ERROR("TEX destination registers should be either \"r0,r1\" or \"r2,r3\"");
+		}
+		if ($7 > 15) {
+			PARSE_ERROR("Invalid TEX sampler id, 15 is maximum");
+		}
+		asm_tex_instructions[asm_fs_instructions_nb].sampler_index = $7;
+		if ($9 == 0 && $11 == 1 && $13 == 2 && $15 == 3) {
+			asm_tex_instructions[asm_fs_instructions_nb].src_regs_select = TEX_SRC_R0_R1_R2_R3;
+		}
+		else if ($9 == 2 && $11 == 3 && $13 == 0 && $15 == 1) {
+			asm_tex_instructions[asm_fs_instructions_nb].src_regs_select = TEX_SRC_R2_R3_R0_R1;
+		}
+		else {
+			PARSE_ERROR("TXL source registers should be either \"r0,r1,r2,r3\" or \"r2,r3,r0,r1\"");
+		}
+	}
+	|
 	T_TEX T_HEX
 	{
+		if ($2 > UINT32_MAX) {
+			PARSE_ERROR("TEX word must be 32 bits");
+		}
 		asm_tex_instructions[asm_fs_instructions_nb].data = $2;
 	}
 	|
@@ -898,8 +971,48 @@ ALU_IMMEDIATE:
 		}
 	}
 	|
+	T_IMMEDIATE '=' T_HEX
+	{
+		if ($3 > 0xfffff) {
+			PARSE_ERROR("FP20 immediate must be 20 bits");
+		}
+		switch ($1) {
+		case 0:
+			asm_alu_instructions[asm_alu_instructions_nb].imm0.fp20 = $3;
+			break;
+		case 1:
+			asm_alu_instructions[asm_alu_instructions_nb].imm1.fp20 = $3;
+			break;
+		case 2:
+			asm_alu_instructions[asm_alu_instructions_nb].imm2.fp20 = $3;
+			break;
+		default:
+			PARSE_ERROR("Invalid immediate number, 2 maximum");
+		}
+	}
+	|
 	T_IMMEDIATE '.' T_LOW '=' FX10
 	{
+		switch ($1) {
+		case 0:
+			asm_alu_instructions[asm_alu_instructions_nb].imm0.fx10_low = $5;
+			break;
+		case 1:
+			asm_alu_instructions[asm_alu_instructions_nb].imm1.fx10_low = $5;
+			break;
+		case 2:
+			asm_alu_instructions[asm_alu_instructions_nb].imm2.fx10_low = $5;
+			break;
+		default:
+			PARSE_ERROR("Invalid immediate number, 2 maximum");
+		}
+	}
+	|
+	T_IMMEDIATE '.' T_LOW '=' T_HEX
+	{
+		if ($5 > 0x3ff) {
+			PARSE_ERROR("FX10 immediate must be 10 bits");
+		}
 		switch ($1) {
 		case 0:
 			asm_alu_instructions[asm_alu_instructions_nb].imm0.fx10_low = $5;
@@ -931,11 +1044,34 @@ ALU_IMMEDIATE:
 			PARSE_ERROR("Invalid immediate number, 2 maximum");
 		}
 	}
+	|
+	T_IMMEDIATE '.' T_HIGH '=' T_HEX
+	{
+		if ($5 > 0x3ff) {
+			PARSE_ERROR("FX10 immediate must be 10 bits");
+		}
+		switch ($1) {
+		case 0:
+			asm_alu_instructions[asm_alu_instructions_nb].imm0.fx10_high = $5;
+			break;
+		case 1:
+			asm_alu_instructions[asm_alu_instructions_nb].imm1.fx10_high = $5;
+			break;
+		case 2:
+			asm_alu_instructions[asm_alu_instructions_nb].imm2.fx10_high = $5;
+			break;
+		default:
+			PARSE_ERROR("Invalid immediate number, 2 maximum");
+		}
+	}
 	;
 
 ALU_OPERATION:
 	T_HEX ',' T_HEX
 	{
+		if ($1 > UINT32_MAX || $3 > UINT32_MAX) {
+			PARSE_ERROR("ALU instruction words must be 32 bits");
+		}
 		yyval.aluX_instr.part0 = $3;
 		yyval.aluX_instr.part1 = $1;
 	}
@@ -1342,8 +1478,8 @@ ALU_REG:
 	|
 	T_ALU_UNIFORM  ALU_SRC_FLOAT_TYPE
 	{
-		if ($1 > 63) {
-			PARSE_ERROR("Invalid uniform reg, should be 0..63");
+		if ($1 > 31) {
+			PARSE_ERROR("Invalid uniform reg, should be 0..31");
 		}
 
 		memset(&yyval.alu_reg, 0, sizeof(yyval.alu_reg));
@@ -1477,6 +1613,9 @@ ALU_SRC_FLOAT_TYPE:
 ALU_COMPLEMENT:
 	T_ALU_COMPLEMENT T_HEX
 	{
+		if ($2 > UINT32_MAX) {
+			PARSE_ERROR("ALU complement word must be 32 bits");
+		}
 		asm_alu_instructions[asm_fs_instructions_nb].complement = $2;
 	}
 	|
@@ -1488,12 +1627,15 @@ ALU_COMPLEMENT:
 DW_INSTRUCTION:
 	T_DW T_HEX
 	{
+		if ($2 > UINT32_MAX) {
+			PARSE_ERROR("DW word must be 32 bits");
+		}
 		asm_dw_instructions[asm_fs_instructions_nb].data = $2;
 	}
 	|
 	T_DW T_DW_STORE T_DW_RENDER_TARGET ',' T_ROW_REGISTER ',' T_ROW_REGISTER
 	{
-		asm_dw_instructions[asm_fs_instructions_nb].enable = 1;
+		asm_dw_instructions[asm_fs_instructions_nb].write_mode = 1;
 
 		if ($5 == 0 && $7 == 1) {
 			asm_dw_instructions[asm_fs_instructions_nb].src_regs_select = 0;
@@ -1510,15 +1652,15 @@ DW_INSTRUCTION:
 		}
 
 		asm_dw_instructions[asm_fs_instructions_nb].render_target_index = $3;
-		asm_dw_instructions[asm_fs_instructions_nb].unk_16_31 = 2;
+		asm_dw_instructions[asm_fs_instructions_nb].render_target_class = 2;
 	}
 	|
 	T_DW T_DW_STORE T_DW_STENCIL
 	{
-		asm_dw_instructions[asm_fs_instructions_nb].enable = 1;
+		asm_dw_instructions[asm_fs_instructions_nb].write_mode = 1;
 		asm_dw_instructions[asm_fs_instructions_nb].stencil_write = 1;
 		asm_dw_instructions[asm_fs_instructions_nb].render_target_index = 2;
-		asm_dw_instructions[asm_fs_instructions_nb].unk_16_31 = 2;
+		asm_dw_instructions[asm_fs_instructions_nb].render_target_class = 2;
 	}
 	|
 	T_DW T_OPCODE_NOP

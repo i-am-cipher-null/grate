@@ -95,7 +95,8 @@ const char * fragment_pipeline_disassemble(
 	const mfu_instr *mfu, unsigned mfu_nb,
 	const tex_instr *tex,
 	const alu_instr *alu, unsigned alu_nb,
-	const dw_instr *dw);
+	const dw_instr *dw,
+	uint32_t alu_complement);
 
 extern int asm_discards_fragment;
 

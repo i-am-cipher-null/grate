@@ -256,6 +256,15 @@ static const char * disassemble_mfu(const mfu_instr *mfu)
 	static char ret[128];
 	char *buf = ret;
 
+	if (mfu->__pad || mfu->opcode > MFU_PRECOS ||
+	    mfu->var0_opcode > MFU_VAR_FX10 ||
+	    mfu->var1_opcode > MFU_VAR_FX10 ||
+	    mfu->var2_opcode > MFU_VAR_FX10 ||
+	    mfu->var3_opcode > MFU_VAR_FX10) {
+		sprintf(ret, "0x%08X, 0x%08X", mfu->part1, mfu->part0);
+		return ret;
+	}
+
 	buf += sprintf(buf, "sfu: %s r%d\n\t\t",
 		       mfu_opcode(mfu->opcode), mfu->reg);
 
@@ -409,7 +418,7 @@ static const char * alu_dst(const union fragment_alu_instruction *alu)
 
 	switch (alu->dst_reg) {
 	case FRAGMENT_CONDITION_REG_0 ... FRAGMENT_CONDITION_REG_7:
-		adj = (alu->write_low_sub_reg || alu->write_low_sub_reg);
+		adj = (alu->write_low_sub_reg || alu->write_high_sub_reg);
 	case FRAGMENT_KILL_REG:
 		buf += sprintf(buf, "%s", reg_name(alu->dst_reg, adj));
 		break;
@@ -447,10 +456,100 @@ static const char * alu_opcode(const union fragment_alu_instruction *alu)
 	return "ERR!";
 }
 
+static int alu_source_is_representable(unsigned reg, unsigned fixed10,
+				       unsigned high)
+{
+	if (reg == FRAGMENT_LOWP_VEC2_0_1 ||
+	    (reg >= FRAGMENT_CONDITION_REG_0 &&
+	     reg <= FRAGMENT_CONDITION_REG_7))
+		return fixed10;
+
+	if (reg == FRAGMENT_POS_X || reg == FRAGMENT_POS_Y ||
+	    reg == FRAGMENT_POLYGON_FACE)
+		return !fixed10 && !high;
+
+	if (!fixed10 && high)
+		return 0;
+
+	if (reg >= FRAGMENT_ROW_REG_0 && reg <= FRAGMENT_ROW_REG_15)
+		return 1;
+	if (reg >= FRAGMENT_GENERAL_PURPOSE_REG_0 &&
+	    reg <= FRAGMENT_GENERAL_PURPOSE_REG_7)
+		return 1;
+	if (reg >= FRAGMENT_ALU_RESULT_REG_0 &&
+	    reg <= FRAGMENT_ALU_RESULT_REG_3)
+		return 1;
+	if (reg >= FRAGMENT_EMBEDDED_CONSTANT_0 &&
+	    reg <= FRAGMENT_EMBEDDED_CONSTANT_2)
+		return 1;
+	if (reg >= FRAGMENT_UNIFORM_REG_0 &&
+	    reg <= FRAGMENT_UNIFORM_REG_31)
+		return 1;
+
+	return 0;
+}
+
+static int alu_instruction_is_representable(
+	const union fragment_alu_instruction *alu)
+{
+	unsigned dst = alu->dst_reg;
+
+	if (alu->addition_disable && alu->opcode != ALU_OPCODE_MAD)
+		return 0;
+
+	if (dst >= FRAGMENT_ROW_REG_0 && dst <= FRAGMENT_ROW_REG_15) {
+		/* All row-register write masks have structured syntax. */
+	} else if (dst >= FRAGMENT_GENERAL_PURPOSE_REG_0 &&
+		   dst <= FRAGMENT_GENERAL_PURPOSE_REG_7) {
+		/* All general-purpose register write masks have structured syntax. */
+	} else if (dst == FRAGMENT_LOWP_VEC2_0_1) {
+		/* The low-precision register has structured syntax. */
+	} else if (dst >= FRAGMENT_UNIFORM_REG_0 &&
+		   dst <= FRAGMENT_UNIFORM_REG_0 + 7) {
+		/* The assembler accepts uniform destinations u0..u7. */
+	} else if (dst >= FRAGMENT_CONDITION_REG_0 &&
+		   dst <= FRAGMENT_CONDITION_REG_7) {
+		if (alu->write_low_sub_reg != alu->write_high_sub_reg)
+			return 0;
+	} else if (dst == FRAGMENT_KILL_REG) {
+		if (!alu->write_low_sub_reg || !alu->write_high_sub_reg)
+			return 0;
+	} else {
+		return 0;
+	}
+
+	if (!alu_source_is_representable(alu->rA_reg_select,
+					 alu->rA_fixed10,
+					 alu->rA_sub_reg_select_high) ||
+	    !alu_source_is_representable(alu->rB_reg_select,
+					 alu->rB_fixed10,
+					 alu->rB_sub_reg_select_high) ||
+	    !alu_source_is_representable(alu->rC_reg_select,
+					 alu->rC_fixed10,
+					 alu->rC_sub_reg_select_high))
+		return 0;
+
+	if (!alu->rD_enable) {
+		if (alu->rD_fixed10 || alu->rD_absolute_value ||
+		    alu->rD_minus_one || alu->rD_sub_reg_select_high ||
+		    alu->rD_reg_select)
+			return 0;
+	} else if (!alu->rD_fixed10 && alu->rD_sub_reg_select_high) {
+		return 0;
+	}
+
+	return 1;
+}
+
 static const char * disassemble_alu(const union fragment_alu_instruction *alu)
 {
 	static char ret[256];
 	char *buf = ret;
+
+	if (!alu_instruction_is_representable(alu)) {
+		sprintf(ret, "0x%08X, 0x%08X", alu->part1, alu->part0);
+		return ret;
+	}
 
 	buf += sprintf(buf, "%-5s%-8s%-12s%-12s%-12s%-5s",
 		       alu_opcode(alu),
@@ -534,7 +633,7 @@ static float fx10(uint32_t value)
 static const char * disassemble_alu_imm(const alu_instr *alu__)
 {
 	alu_instr alu = *alu__;
-	uint32_t swap;
+	uint32_t swap, value;
 	static char ret[128];
 	char *buf = ret;
 	int comma = 0;
@@ -556,14 +655,20 @@ static const char * disassemble_alu_imm(const alu_instr *alu__)
 
 			switch (i) {
 			case 0:
-				buf += sprintf(buf, "%f", fp20(alu.imm0.fp20));
+				value = alu.imm0.fp20;
 				break;
 			case 1:
-				buf += sprintf(buf, "%f", fp20(alu.imm1.fp20));
+				value = alu.imm1.fp20;
 				break;
-			case 2:
-				buf += sprintf(buf, "%f", fp20(alu.imm2.fp20));
+			default:
+				value = alu.imm2.fp20;
 				break;
+			}
+
+			if (((value >> 13) & 0x3f) == 0x3f) {
+				buf += sprintf(buf, "0x%05X", value);
+			} else {
+				buf += sprintf(buf, "%#.9g", fp20(value));
 			}
 		}
 
@@ -578,15 +683,16 @@ static const char * disassemble_alu_imm(const alu_instr *alu__)
 
 			switch (i) {
 			case 0:
-				buf += sprintf(buf, "%f", fx10(alu.imm0.fx10_low));
+				value = alu.imm0.fx10_low;
 				break;
 			case 1:
-				buf += sprintf(buf, "%f", fx10(alu.imm1.fx10_low));
+				value = alu.imm1.fx10_low;
 				break;
-			case 2:
-				buf += sprintf(buf, "%f", fx10(alu.imm2.fx10_low));
+			default:
+				value = alu.imm2.fx10_low;
 				break;
 			}
+			buf += sprintf(buf, "%#.9g", fx10(value));
 		}
 
 		if (imm_fx10_high[i]) {
@@ -600,19 +706,55 @@ static const char * disassemble_alu_imm(const alu_instr *alu__)
 
 			switch (i) {
 			case 0:
-				buf += sprintf(buf, "%f", fx10(alu.imm0.fx10_high));
+				value = alu.imm0.fx10_high;
 				break;
 			case 1:
-				buf += sprintf(buf, "%f", fx10(alu.imm1.fx10_high));
+				value = alu.imm1.fx10_high;
 				break;
-			case 2:
-				buf += sprintf(buf, "%f", fx10(alu.imm2.fx10_high));
+			default:
+				value = alu.imm2.fx10_high;
 				break;
 			}
+			buf += sprintf(buf, "%#.9g", fx10(value));
 		}
 	}
 
 	return ret;
+}
+
+static void mark_alu_immediate(unsigned reg, unsigned fixed10,
+				   unsigned high)
+{
+	if (reg < FRAGMENT_EMBEDDED_CONSTANT_0 ||
+	    reg > FRAGMENT_EMBEDDED_CONSTANT_2)
+		return;
+
+	if (fixed10) {
+		if (high)
+			imm_fx10_high[reg - FRAGMENT_EMBEDDED_CONSTANT_0] = 1;
+		else
+			imm_fx10_low[reg - FRAGMENT_EMBEDDED_CONSTANT_0] = 1;
+	} else {
+		imm_fp20[reg - FRAGMENT_EMBEDDED_CONSTANT_0] = 1;
+	}
+
+	alu_imm_used = 1;
+}
+
+static void mark_alu_packet_immediates(const alu_instr *alu)
+{
+	unsigned i;
+
+	for (i = 0; i < 3; i++) {
+		const union fragment_alu_instruction *slot = &alu->a[i];
+
+		mark_alu_immediate(slot->rA_reg_select, slot->rA_fixed10,
+				   slot->rA_sub_reg_select_high);
+		mark_alu_immediate(slot->rB_reg_select, slot->rB_fixed10,
+				   slot->rB_sub_reg_select_high);
+		mark_alu_immediate(slot->rC_reg_select, slot->rC_fixed10,
+				   slot->rC_sub_reg_select_high);
+	}
 }
 
 static const char * disassemble_alus(const alu_instr *alu)
@@ -624,6 +766,7 @@ static const char * disassemble_alus(const alu_instr *alu)
 	memset(imm_fx10_low, 0, sizeof(imm_fx10_low));
 	memset(imm_fx10_high, 0, sizeof(imm_fx10_high));
 	alu_imm_used = 0;
+	mark_alu_packet_immediates(alu);
 
 	buf += sprintf(buf, "\t\tALU0:\t%s\n", disassemble_alu(&alu->a[0]));
 	buf += sprintf(buf, "\t\tALU1:\t%s\n", disassemble_alu(&alu->a[1]));
@@ -638,12 +781,36 @@ static const char * disassemble_alus(const alu_instr *alu)
 	return ret;
 }
 
+static const char * disassemble_pseq(const pseq_instr *pseq)
+{
+	static char ret[32];
+	uint32_t data = pseq->data;
+
+	if ((data & ~0x000f0002U) == 0x00800008U) {
+		unsigned target = (data >> 16) & 0xf;
+		unsigned pair = (data >> 1) & 1;
+		sprintf(ret, "fetch rt%u, r%u, r%u",
+			target, pair ? 2 : 0, pair ? 3 : 1);
+	} else {
+		sprintf(ret, "0x%08X", data);
+	}
+	return ret;
+}
+
 static const char * disassemble_tex(const tex_instr *tex)
 {
 	static char ret[64];
 	char *buf = ret;
 
-	if (tex->enable_bias) {
+	if (!tex->enable || tex->unk_6_9 || tex->unk_11 ||
+	    tex->unk_14_31 || (tex->enable_bias && tex->explicit_lod)) {
+		sprintf(ret, "0x%08X", tex->data);
+		return ret;
+	}
+
+	if (tex->explicit_lod) {
+		buf += sprintf(buf, "txl ");
+	} else if (tex->enable_bias) {
 		buf += sprintf(buf, "txb ");
 	} else {
 		buf += sprintf(buf, "tex ");
@@ -663,12 +830,8 @@ static const char * disassemble_tex(const tex_instr *tex)
 		buf += sprintf(buf, "r0, r1, r2");
 	}
 
-	if (tex->enable_bias) {
+	if (tex->enable_bias || tex->explicit_lod) {
 		buf += sprintf(buf, tex->src_regs_select ? ", r1" : ", r3");
-	}
-
-	if (tex->unk_6_9 || tex->unk_11 || tex->unk_13_31) {
-		sprintf(buf, " // 0x%08X", tex->data);
 	}
 
 	return ret;
@@ -679,28 +842,25 @@ static const char * disassemble_dw(const dw_instr *dw)
 	static char ret[64];
 	char *buf = ret;
 
-	if (dw->enable) {
-		buf += sprintf(buf, "store ");
+	if (dw->data == 0) {
+		sprintf(ret, "NOP");
+		return ret;
+	}
+	if (dw->write_mode != 1 || dw->render_target_class != 2 ||
+	    dw->unk_6_9 || dw->unk_11_14 || dw->unk_18_31 ||
+	    (dw->stencil_write &&
+	     (dw->render_target_index != 2 || dw->src_regs_select))) {
+		sprintf(ret, "0x%08X", dw->data);
+		return ret;
+	}
 
-		if (dw->stencil_write && dw->render_target_index == 2) {
-			buf += sprintf(buf, "stencil");
-		} else {
-			buf += sprintf(buf, "rt%d, ", dw->render_target_index);
-
-			if (dw->src_regs_select) {
-				buf += sprintf(buf, "r2, r3");
-			} else {
-				buf += sprintf(buf, "r0, r1");
-			}
-		}
+	buf += sprintf(buf, "store ");
+	if (dw->stencil_write) {
+		buf += sprintf(buf, "stencil");
 	} else {
-		buf += sprintf(buf, "NOP");
+		buf += sprintf(buf, "rt%d, ", dw->render_target_index);
+		buf += sprintf(buf, dw->src_regs_select ? "r2, r3" : "r0, r1");
 	}
-
-	if (dw->unk_1 || dw->unk_6_9 || dw->unk_11_14 || dw->unk_16_31 != 2) {
-		sprintf(buf, " // 0x%08X", dw->data);
-	}
-
 	return ret;
 }
 
@@ -709,7 +869,8 @@ const char * fragment_pipeline_disassemble(
 	const mfu_instr *mfu, unsigned mfu_nb,
 	const tex_instr *tex,
 	const alu_instr *alu, unsigned alu_nb,
-	const dw_instr *dw)
+	const dw_instr *dw,
+	uint32_t alu_complement)
 {
 	static char ret[2048];
 	char *locale;
@@ -726,7 +887,7 @@ const char * fragment_pipeline_disassemble(
 	buf += sprintf(buf, "EXEC\n");
 
 	if (pseq->data != 0x00000000) {
-		buf += sprintf(buf, "\tPSEQ:\t0x%08X\n", pseq->data);
+		buf += sprintf(buf, "\tPSEQ:\t%s\n", disassemble_pseq(pseq));
 	}
 
 	for (i = 0; i < mfu_nb; i++) {
@@ -739,6 +900,9 @@ const char * fragment_pipeline_disassemble(
 
 	for (i = 0; i < alu_nb; i++) {
 		buf += sprintf(buf, "\tALU:\n%s", disassemble_alus(alu + i));
+	}
+	if (alu_complement) {
+		buf += sprintf(buf, "\tALU_COMPLEMENT: 0x%08X\n", alu_complement);
 	}
 
 	if (dw->data != 0x00000000) {
