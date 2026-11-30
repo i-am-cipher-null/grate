@@ -3,6 +3,7 @@ tests = [
 	'gr2d-clear',
 	'gr2d-context',
 	'gr2d-probe',
+	'idx-probe',
 	'gr3d-triangle',
 ]
 
