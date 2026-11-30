@@ -119,7 +119,7 @@ divide by `2^n - 1`, the normalised signed formats convert as
 `(2x + 1) / (2^n - 1)` - including the half-LSB offset, so `0x00` becomes
 `1/255`, not zero - `fixed16` is signed 16.16, and the float formats arrive
 as stored. The full table with the sweep evidence is [[Geometry Submission]]
-1.1.
+§1.1, and the measured `sshort-norm` transition points are in §1.3.
 
 ### 2.1 The 0x100-word window structure
 

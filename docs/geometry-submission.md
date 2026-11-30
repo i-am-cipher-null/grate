@@ -86,7 +86,7 @@ where the whole sweep rather than one sample decides the answer.
 | 4 | `ushort` | `float(x)` | `0x0001` reads back `0xff` |
 | 5 | `ushort-norm` | `x / 65535` | `0x8000 -> 0x7f`, `0x4000 -> 0x40`, `0x1000 -> 0x10` |
 | 6 | `sshort` | `float((int16) x)` | `0x8000`, `0xffff` -> `0x00`; `0x4000` -> `0xff` |
-| 7 | `sshort-norm` | `(2x + 1) / 65535` | `0x4000 -> 0x7f`, `0x1000 -> 0x20`, `0xffff -> 0x00`; four points, no sweep |
+| 7 | `sshort-norm` | `(2x + 1) / 65535` | `0x4000 -> 0x7f`, `0x1000 -> 0x20`, `0xffff -> 0x00`; transition sweep in section 1.3 |
 | 8 | `uint` | `float(x)` | `0x00000001` reads back `0xff` |
 | 9 | `uint-norm` | `x / 0xffffffff` | `0x80000000 -> 0x7f`, `0x00010000 -> 0x00` |
 | 10 | `sint` | `float((int32) x)` | `0x80000000` and `0xffffffff` -> `0x00` |
@@ -152,6 +152,59 @@ control data would have reached the output.
 
 Established for codes 0 and 13 only (`float32`, `ubyte-norm`), for `size` 0..4
 and stride 16. Values of `size` above 4 and other formats are untested.
+
+## 1.3 `sshort-norm` transition points (measured)
+
+The `sshort-norm` conversion is `(2x + 1) / 65535` (section 1.1). The 8-bit
+readback cannot show that value directly, but it does show the input codes at
+which the output byte changes, which is the sharpest statement this path
+supports. `sshort-norm-transitions` and its control
+`ushort-norm-transitions` in `tests/host1x/idx-probe.c` find each transition by
+bisection over the nonnegative half and then re-read both sides of it.
+
+| output byte | `sshort-norm` input | `ushort-norm` input (control) |
+|--:|:--|:--|
+| `0x01` | `0x0040` (64) | `0x0080` (128) |
+| `0x20` | `0x0fc0` (4032) | `0x1f80` (8064) |
+| `0x40` | `0x1fc0` (8128) | `0x3f80` (16256) |
+| `0x60` | `0x2fbf` (12223) | `0x5f7f` (24447) |
+| `0x7f` | `0x3f3f` (16191) | `0x7e7f` (32383) |
+| `0x80` | `0x403f` (16447) | `0x807e` (32894) |
+| `0xa0` | `0x503f` (20543) | `0xa07e` (41086) |
+| `0xc0` | `0x603f` (24639) | `0xc07e` (49278) |
+| `0xe0` | `0x703e` (28734) | `0xe07d` (57469) |
+| `0xff` | `0x7fbe` (32702) | `0xff7d` (65405) |
+
+**The control is what ties the table to the fetch.** `ushort-norm` converts as
+`y / 65535`, so the same converted value sits at `y = 2x + 1` for a signed input
+`x`. That is where the measured unsigned transitions land: `2 * 12223 + 1 =
+24447`, `2 * 16191 + 1 = 32383`, `2 * 16447 = 32894`, `2 * 20543 + 1 = 41087`
+(measured 41086), `2 * 32702 + 1 = 65405`. Two different formats therefore
+produce the same output byte at the same converted value, which is the evidence
+that the conversion rule above is the fetch's business rather than the
+readback's.
+
+**The staircase, and what it is not.** Each output level spans 128 input codes,
+as 32768 codes over 256 levels requires, and the first level is half as wide
+because the ramp starts at zero. The one exception is the step across
+`0x7f -> 0x80`, which spans 256 (16191 to 16447), so that level is twice as
+wide. The phase is otherwise not constant either: the transitions below `0x80`
+sit at `128k - 64` and those at or above `0x80` at `128k + 63`, so a single
+affine `(2x + 1) / 65535` with one rounding step would predict 8160 for `0x40`
+and 16384 for `0x80`, not 8128 and 16447. Since the unsigned control shows the *same* phase at twice the input, it
+is not part of the signed conversion. Which later stage produces it is not
+localised here; the calibration in section 1.1 already established about one LSB
+of uncertainty for a single 8-bit sample, and this data narrows the transfer
+function at the 10 sampled points without attributing the shape to a particular
+rounding stage.
+
+Every one of the twenty transitions was re-read on both sides after the bisection
+and reproduced, so the positions are stable within a run.
+
+Representative negatives all read back `0x00`: `0x8000` (-32768), `0x8001`
+(-32767), `0xc000` (-16384), `0xff00` (-256), `0xfffe` (-2) and `0xffff` (-1).
+The coarse scan across the positive half is in the log; `0x4000` (16384) reads
+back `0x7f`, the code below the one level that sits at 0.5.
 
 ## 2. Input/output masks (`0x120`)
 

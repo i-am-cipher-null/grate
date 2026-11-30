@@ -1,4 +1,4 @@
-# idx-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T20:39:00Z
+# idx-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T20:40:49Z
 Hardware	: Toshiba AC100 / Dynabook AZ
 ii  nvidia-tegra                          16.3-0ubuntu2                              armhf        NVIDIA binary Xorg driver for Tegra2 (ventana) GPUs.
 === stock
@@ -201,6 +201,58 @@ meas sshort-norm/0000-0001-7fff: mode=00001047 in=00000100ff7fff7f words=8192 ->
 meas sshort-norm/8000-ffff-4000: mode=00001047 in=0080ffff0040ff7f words=8192 -> ff7f0000 (r=00 g=00 b=7f a=ff) uniform
 meas sshort-norm/c000-1000-2000: mode=00001047 in=00c000100020ff7f words=8192 -> ff402000 (r=00 g=20 b=40 a=ff) uniform
 summary: 1 checks, 0 failed
+=== sshort-norm-transitions
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas sshort-norm-transitions/coarse-0000: in=0000 (0) -> out=00
+meas sshort-norm-transitions/coarse-0040: in=0040 (64) -> out=01
+meas sshort-norm-transitions/coarse-0080: in=0080 (128) -> out=01
+meas sshort-norm-transitions/coarse-0100: in=0100 (256) -> out=02
+meas sshort-norm-transitions/coarse-0200: in=0200 (512) -> out=04
+meas sshort-norm-transitions/coarse-0400: in=0400 (1024) -> out=08
+meas sshort-norm-transitions/coarse-0800: in=0800 (2048) -> out=10
+meas sshort-norm-transitions/coarse-1000: in=1000 (4096) -> out=20
+meas sshort-norm-transitions/coarse-2000: in=2000 (8192) -> out=40
+meas sshort-norm-transitions/coarse-4000: in=4000 (16384) -> out=7f
+meas sshort-norm-transitions/coarse-6000: in=6000 (24576) -> out=bf
+meas sshort-norm-transitions/coarse-7fff: in=7fff (32767) -> out=ff
+ok sshort-norm-transitions/sshort-k1: transition at 0040 (64): 00 -> 01, repeated yes
+ok sshort-norm-transitions/sshort-k32: transition at 0fc0 (4032): 1f -> 20, repeated yes
+ok sshort-norm-transitions/sshort-k64: transition at 1fc0 (8128): 3f -> 40, repeated yes
+ok sshort-norm-transitions/sshort-k96: transition at 2fbf (12223): 5f -> 60, repeated yes
+ok sshort-norm-transitions/sshort-k127: transition at 3f3f (16191): 7e -> 7f, repeated yes
+ok sshort-norm-transitions/sshort-k128: transition at 403f (16447): 7f -> 80, repeated yes
+ok sshort-norm-transitions/sshort-k160: transition at 503f (20543): 9f -> a0, repeated yes
+ok sshort-norm-transitions/sshort-k192: transition at 603f (24639): bf -> c0, repeated yes
+ok sshort-norm-transitions/sshort-k224: transition at 703e (28734): df -> e0, repeated yes
+ok sshort-norm-transitions/sshort-k255: transition at 7fbe (32702): fe -> ff, repeated yes
+meas sshort-norm-transitions/neg-8000: in=8000 (-32768) -> out=00
+meas sshort-norm-transitions/neg-8001: in=8001 (-32767) -> out=00
+meas sshort-norm-transitions/neg-c000: in=c000 (-16384) -> out=00
+meas sshort-norm-transitions/neg-ff00: in=ff00 (-256) -> out=00
+meas sshort-norm-transitions/neg-fffe: in=fffe (-2) -> out=00
+meas sshort-norm-transitions/neg-ffff: in=ffff (-1) -> out=00
+summary: 11 checks, 0 failed
+=== ushort-norm-transitions
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+ok ushort-norm-transitions/ushort-k1: transition at 0080 (128): 00 -> 01, repeated yes
+ok ushort-norm-transitions/ushort-k32: transition at 1f80 (8064): 1f -> 20, repeated yes
+ok ushort-norm-transitions/ushort-k64: transition at 3f80 (16256): 3f -> 40, repeated yes
+ok ushort-norm-transitions/ushort-k96: transition at 5f7f (24447): 5f -> 60, repeated yes
+ok ushort-norm-transitions/ushort-k127: transition at 7e7f (32383): 7e -> 7f, repeated yes
+ok ushort-norm-transitions/ushort-k128: transition at 807e (32894): 7f -> 80, repeated yes
+ok ushort-norm-transitions/ushort-k160: transition at a07e (41086): 9f -> a0, repeated yes
+ok ushort-norm-transitions/ushort-k192: transition at c07e (49278): bf -> c0, repeated yes
+ok ushort-norm-transitions/ushort-k224: transition at e07d (57469): df -> e0, repeated yes
+ok ushort-norm-transitions/ushort-k255: transition at ff7d (65405): fe -> ff, repeated yes
+summary: 11 checks, 0 failed
 === uint
 Looking for Tegra DRM interface...not found
 Looking for L4T interface...found

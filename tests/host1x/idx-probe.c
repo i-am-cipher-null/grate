@@ -957,6 +957,131 @@ static void test_comp_u8n(void)
 	comp_cases(0x1, 1, pack8, cases, ARRAY_SIZE(cases));
 }
 
+/* ------------------------------------------------------------------ */
+/* sshort-norm transition sweep                                        */
+/* ------------------------------------------------------------------ */
+
+/* Component 4 stays at 1.0; components 2 and 3 stay at zero. */
+static unsigned norm_out(unsigned code, unsigned value)
+{
+	uint8_t colour[16];
+	struct scan_result s;
+
+	pack16(colour, value, 0, 0, 0x7fff);
+
+	if (draw_once(MODE(code, 4, 16), colour, &s) < 0)
+		return 0x100;
+
+	return s.dominant & 0xff;
+}
+
+/* Smallest input in [lo, hi] whose output is at least target, or -1. */
+static long find_transition(unsigned code, unsigned target, unsigned lo,
+			    unsigned hi)
+{
+	if (norm_out(code, hi) < target)
+		return -1;
+
+	while (lo < hi) {
+		unsigned mid = lo + (hi - lo) / 2;
+
+		if (norm_out(code, mid) >= target)
+			hi = mid;
+		else
+			lo = mid + 1;
+	}
+
+	return lo;
+}
+
+/*
+ * Transition sweep over the nonnegative half of a 16-bit normalized input.
+ * The same targets are swept on sshort-norm and on ushort-norm: for the same
+ * converted value the signed input should sit at 2x + 1 of the unsigned one,
+ * because sshort-norm converts as (2x + 1) / 65535 and ushort-norm as
+ * y / 65535. Running both is what separates the fetch conversion from the
+ * shared interpolation and render-target stages.
+ */
+static void transitions(unsigned code, const char *label,
+			const unsigned *targets, unsigned ntargets,
+			unsigned hi, int signed_in)
+{
+	unsigned i;
+
+	for (i = 0; i < ntargets; i++) {
+		long at = find_transition(code, targets[i], 0, hi);
+		char name[24];		snprintf(name, sizeof(name), "%s-k%u", label, targets[i]);
+		current_case = name;
+
+		if (at < 0) {
+			check(0, "output never reaches %u", targets[i]);
+			continue;
+		}
+
+		{
+			unsigned lo = norm_out(code, at);
+			unsigned prev = at ? norm_out(code, at - 1) : 0;
+			unsigned again = norm_out(code, at);
+
+			check(lo == targets[i] &&
+			      (at == 0 || prev == targets[i] - 1),
+			      "transition at %04x (%d): %02x -> %02x, "
+			      "repeated %s", (unsigned) at,
+			      signed_in ? (int16_t) at : (int) at, prev, lo,
+			      again == lo ? "yes" : "NO");
+		}
+	}
+}
+
+static void test_sshort_transitions(void)
+{
+	static const unsigned coarse[] = {
+		0x0000, 0x0040, 0x0080, 0x0100, 0x0200, 0x0400,
+		0x0800, 0x1000, 0x2000, 0x4000, 0x6000, 0x7fff,
+	};
+	static const unsigned targets[] = {
+		1, 32, 64, 96, 127, 128, 160, 192, 224, 255,
+	};
+	static const unsigned negatives[] = {
+		0x8000, 0x8001, 0xc000, 0xff00, 0xfffe, 0xffff,
+	};
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(coarse); i++) {
+		char name[24];
+
+		snprintf(name, sizeof(name), "coarse-%04x", coarse[i]);
+		current_case = name;
+		MEAS("in=%04x (%d) -> out=%02x", coarse[i], (int16_t) coarse[i],
+		     norm_out(0x7, coarse[i]));
+	}
+
+	transitions(0x7, "sshort", targets, ARRAY_SIZE(targets), 0x7fff, 1);
+
+	for (i = 0; i < ARRAY_SIZE(negatives); i++) {
+		char name[24];
+
+		snprintf(name, sizeof(name), "neg-%04x", negatives[i]);
+		current_case = name;
+		MEAS("in=%04x (%d) -> out=%02x", negatives[i],
+		     (int16_t) negatives[i], norm_out(0x7, negatives[i]));
+	}
+}
+
+/*
+ * Control for the sweep above: ushort-norm converts y / 65535, so the same
+ * converted value sits at y = 2x + 1 for an sshort-norm input x. Identical
+ * transition positions (after that mapping) mean the phase of the staircase
+ * comes from the stages after the fetch, not from the signed conversion.
+ */
+static void test_ushort_transitions(void)
+{
+	static const unsigned targets[] = {
+		1, 32, 64, 96, 127, 128, 160, 192, 224, 255,
+	};
+
+	transitions(0x5, "ushort", targets, ARRAY_SIZE(targets), 0xffff, 0);
+}
 /*
  * The known-good triangle: three different vertex colours through the same
  * job, float32 colour attribute. This must reproduce the picture that
@@ -1082,6 +1207,8 @@ static const struct test tests[] = {
 	{ "sbyte", test_sbyte },
 	{ "sbyte-norm", test_sbyte_norm },
 	{ "sbyte-norm-sweep", test_sbyte_norm_sweep },
+	{ "sshort-norm-transitions", test_sshort_transitions },
+	{ "ushort-norm-transitions", test_ushort_transitions },
 	{ "ubyte-norm-sweep", test_ubyte_norm_sweep },
 	{ "ushort", test_ushort },
 	{ "ushort-norm", test_ushort_norm },

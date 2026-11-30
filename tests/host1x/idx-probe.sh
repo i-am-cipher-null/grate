@@ -104,6 +104,7 @@ run()
 		       ubyte ubyte-norm ubyte-norm-sweep \
 		       sbyte sbyte-norm sbyte-norm-sweep \
 		       ushort ushort-norm sshort sshort-norm \
+		       sshort-norm-transitions ushort-norm-transitions \
 		       uint uint-norm sint sint-norm \
 		       fixed16 float32 float16
 		recorded=1
