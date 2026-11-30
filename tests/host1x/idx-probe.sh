@@ -105,9 +105,10 @@ run()
 		       sbyte sbyte-norm sbyte-norm-sweep \
 		       ushort ushort-norm sshort sshort-norm \
 		       sshort-norm-transitions ushort-norm-transitions \
-		       uint uint-norm sint sint-norm \
-		       fixed16 float32 float16
-		recorded=1
+		       uint uint-norm sint sint-norm \		       fixed16 float32 float16 \
+		       sample fill-position fill-formats \
+		       stride offset first align interleave
+	recorded=1
 	else
 		recorded=0
 	fi

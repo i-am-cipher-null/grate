@@ -69,6 +69,14 @@
 /* DRAW_PRIMITIVES: element count - 1 in bits 20..31, first element in 0..19. */
 #define COUNT_WORD(n)	((uint32_t) ((n) - 1) << 20)
 
+/*
+ * ATTRIB_MODE: type in bits 0..3, component count in 4..7, stride in bytes in
+ * 8..31. Only the type field is measured throughout; the count and stride
+ * fields are what the addressing experiments below vary.
+ */
+#define MODE(type, components, stride) \
+	(((type) & 0xf) | (((components) & 0xf) << 4) | ((stride) << 8))
+
 #define TARGET_WIDTH	256
 #define TARGET_HEIGHT	256
 
@@ -198,13 +206,40 @@ static void write_attributes(const uint8_t colour[16])
 /* The job                                                             */
 /* ------------------------------------------------------------------ */
 
+/* The known-good vertex program: o0 = a[0] (position), o7 = a[1] (colour). */
+static const uint32_t vs_passthrough[8] = {
+	0x401f9c6c, 0x0040000d, 0x8106c083, 0x6041ff80,
+	0x401f9c6c, 0x0040010d, 0x8106c083, 0x6041ff9d,
+};
+
+/*
+ * The same two instructions with both exports reading attribute 1, so the
+ * attribute under test becomes the position. Only the low byte of the second
+ * word differs, which is the attribute index.
+ */
+static const uint32_t vs_attr1_to_position[8] = {
+	0x401f9c6c, 0x0040010d, 0x8106c083, 0x6041ff80,
+	0x401f9c6c, 0x0040010d, 0x8106c083, 0x6041ff9d,
+};
+
+struct draw_cfg {
+	unsigned pos_off;
+	uint32_t pos_mode;
+	unsigned col_off;
+	uint32_t col_mode;
+	uint32_t draw_params;
+	unsigned count;
+	const uint32_t *vs;
+	struct host1x_bo *pos_bo;
+	struct host1x_bo *col_bo;
+};
+
 /*
  * Everything up to and including the fragment program is the known-good
  * stream, word for word, from host1x_gr3d_triangle(). The IDX block at the end
- * takes the colour format and pointer offset as parameters; the position
- * attribute and the draw configuration stay fixed.
+ * is taken from cfg, so an experiment changes exactly the field it is testing.
  */
-static void build_job(uint32_t colour_mode, unsigned colour_off)
+static void build_job_cfg(const struct draw_cfg *cfg)
 {
 	unsigned syncpt_id = gr3d->client->syncpts[0].id;
 	unsigned i;
@@ -299,14 +334,8 @@ static void build_job(uint32_t colour_mode, unsigned colour_off)
 	 */
 	push_imm(0x205, 0x00);
 	push(HOST1X_OPCODE_NONINCR(0x206, 0x08));
-	push(0x401f9c6c);
-	push(0x0040000d);
-	push(0x8106c083);
-	push(0x6041ff80);
-	push(0x401f9c6c);
-	push(0x0040010d);
-	push(0x8106c083);
-	push(0x6041ff9d);
+	for (i = 0; i < 8; i++)
+		push(cfg->vs[i]);
 
 	push_incr(0x343, 1);
 	push(0xb8e00000);
@@ -384,21 +413,21 @@ static void build_job(uint32_t colour_mode, unsigned colour_off)
 	push_incr(0xe01, 1);
 	push_reloc(target->bo, 0);
 
-	/* Vertex position attribute, unchanged. */
+	/* Vertex position attribute. */
 	push_incr(0x100, 2);
-	push_reloc(gr3d->attributes, POS_OFF);
-	push(POS_MODE);
+	push_reloc(cfg->pos_bo, cfg->pos_off);
+	push(cfg->pos_mode);
 
 	/* Vertex colour attribute under test. */
 	push_incr(0x102, 2);
-	push_reloc(gr3d->attributes, colour_off);
-	push(colour_mode);
+	push_reloc(cfg->col_bo, cfg->col_off);
+	push(cfg->col_mode);
 
 	/* Index buffer, draw configuration and element count. */
 	push_incr(0x121, 3);
 	push_reloc(gr3d->attributes, INDEX_OFF);
-	push(DRAW_PARAMS);
-	push(COUNT_WORD(3));
+	push(cfg->draw_params);
+	push(COUNT_WORD(cfg->count));
 
 	push_imm(0xe27, 0x02);
 
@@ -408,19 +437,28 @@ static void build_job(uint32_t colour_mode, unsigned colour_off)
 	push((0x001 << 8) | syncpt_id);
 }
 
-static int run_job(uint32_t colour_mode, unsigned colour_off,
-		   const uint8_t colour[16], uint32_t timeout)
+/* The known-good configuration: everything an experiment does not change. */
+static void known_good_cfg(struct draw_cfg *cfg)
+{
+	memset(cfg, 0, sizeof(*cfg));
+	cfg->pos_off = POS_OFF;
+	cfg->pos_mode = POS_MODE;
+	cfg->col_off = COLOUR_OFF;
+	cfg->col_mode = MODE(0xd, 4, 16);
+	cfg->draw_params = DRAW_PARAMS;
+	cfg->count = 3;
+	cfg->vs = vs_passthrough;
+	cfg->pos_bo = gr3d->attributes;
+	cfg->col_bo = gr3d->attributes;
+}
+
+/* Submits the job for cfg; the attribute buffers must already be written. */
+static int submit_cfg(const struct draw_cfg *cfg, uint32_t timeout)
 {
 	struct host1x_syncpt *syncpt = &gr3d->client->syncpts[0];
 	struct host1x_job *job;
 	uint32_t fence;
 	int err;
-
-	write_attributes(colour);
-
-	err = HOST1X_BO_FLUSH(gr3d->attributes, gr3d->attributes->offset, 112);
-	if (err < 0)
-		return err;
 
 	/* The known-good job counts nine syncpoint increments. */
 	job = HOST1X_JOB_CREATE(syncpt->id, 9);
@@ -433,7 +471,7 @@ static int run_job(uint32_t colour_mode, unsigned colour_off,
 		return -ENOMEM;
 	}
 
-	build_job(colour_mode, colour_off);
+	build_job_cfg(cfg);
 
 	err = HOST1X_CLIENT_SUBMIT(gr3d->client, job);
 	host1x_job_free(job);
@@ -455,6 +493,36 @@ static int run_job(uint32_t colour_mode, unsigned colour_off,
 	}
 
 	return err;
+}
+
+/* The known-good job, for the tests that submit it themselves. */
+static void build_job(uint32_t colour_mode, unsigned colour_off)
+{
+	struct draw_cfg cfg;
+
+	known_good_cfg(&cfg);
+	cfg.col_mode = colour_mode;
+	cfg.col_off = colour_off;
+	build_job_cfg(&cfg);
+}
+
+static int run_job(uint32_t colour_mode, unsigned colour_off,
+		   const uint8_t colour[16], uint32_t timeout)
+{
+	struct draw_cfg cfg;
+	int err;
+
+	write_attributes(colour);
+
+	err = HOST1X_BO_FLUSH(gr3d->attributes, gr3d->attributes->offset, 112);
+	if (err < 0)
+		return err;
+
+	known_good_cfg(&cfg);
+	cfg.col_mode = colour_mode;
+	cfg.col_off = colour_off;
+
+	return submit_cfg(&cfg, timeout);
 }
 
 /* ------------------------------------------------------------------ */
@@ -635,9 +703,6 @@ static int measure(uint32_t colour_mode, unsigned colour_off,
 /* ------------------------------------------------------------------ */
 /* Format helpers                                                      */
 /* ------------------------------------------------------------------ */
-
-#define MODE(type, components, stride) \
-	(((type) & 0xf) | (((components) & 0xf) << 4) | ((stride) << 8))
 
 static void pack8(uint8_t out[16], unsigned a, unsigned b, unsigned c,
 		  unsigned d)
@@ -1082,6 +1147,629 @@ static void test_ushort_transitions(void)
 
 	transitions(0x5, "ushort", targets, ARRAY_SIZE(targets), 0xffff, 0);
 }
+
+/* ------------------------------------------------------------------ */
+/* Addressing experiments                                              */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Records for the addressing tests live at ATTR_BASE, far enough from the
+ * position and index data that a wrong stride or offset reads a sentinel
+ * rather than a neighbouring record. Every channel of the sentinel reads back
+ * 0x10 (0.0625), while no record component is below 0x20, so a fetched
+ * sentinel is unmistakable in the output.
+ */
+#define ATTR_BASE	0x400u
+#define SENTINEL_F32	0x3d800000u
+
+/* 0.125/0.25/0.375/1, 0.5/0.625/0.75/1, 0.875/0.875/1/1, 1/1/1/1 */
+static const uint32_t records[4][4] = {
+	{ 0x3e000000, 0x3e800000, 0x3ec00000, 0x3f800000 },
+	{ 0x3f000000, 0x3f200000, 0x3f400000, 0x3f800000 },
+	{ 0x3f600000, 0x3f600000, 0x3f800000, 0x3f800000 },
+	{ 0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000 },
+};
+
+/*
+ * Records whose colours name themselves whatever the interpolation does to
+ * them: red, green, blue at tightly packed 16-byte spacing. A fetch through a
+ * programmed stride reaches the sentinel or a neighbour instead.
+ */
+static const uint32_t records_packed[3][4] = {
+	{ 0x3f800000, 0x00000000, 0x00000000, 0x3f800000 },
+	{ 0x00000000, 0x3f800000, 0x00000000, 0x3f800000 },
+	{ 0x00000000, 0x00000000, 0x3f800000, 0x3f800000 },
+};
+
+/* A second attribute buffer, for the separate-layout comparison. */
+static struct host1x_bo *separate;
+
+/*
+ * Pixel address in a 16x16 tiled surface: row-major tiles of 1024 bytes, and a
+ * tile made of sixteen 4x4 blocks. The blocks run down the tile first and then
+ * across, and inside a block the pixels are row-major. Established by
+ * test_sample, which decodes the known-good triangle with several candidate
+ * orders: only this one gives a triangle with no background pixel inside a
+ * scanline, every other order leaves several hundred holes.
+ */
+static uint32_t pixel_at(unsigned x, unsigned y)
+{
+	uint8_t *base = (uint8_t *) (target->bo->ptr + target->bo->offset);
+	unsigned tiles_per_row = target->width / 16;
+	unsigned px = x % 16, py = y % 16;
+	unsigned long off;
+
+	off = (unsigned long) ((y / 16) * tiles_per_row + x / 16) * 1024;
+	off += (unsigned long) (px / 4) * 256 + (py / 4) * 64;
+	off += (unsigned long) (py % 4) * 16 + (px % 4) * 4;
+
+	return *(uint32_t *) (base + off);
+}
+
+/*
+ * The known-good triangle: vertex 0 (0, 0.5) is the bottom apex at about
+ * (128, 172), vertex 1 (-0.5, -0.5) the top-left corner near (64, 48) and
+ * vertex 2 (0.5, -0.5) the top-right corner near (191, 48). NDC +y points down
+ * the surface here. The sample points sit a few pixels inside each corner, so
+ * the interpolation has moved a few percent from the vertex value; that is far
+ * less than the spacing between the records used below.
+ */
+static void sample_vertices(uint32_t out[3])
+{
+	static const unsigned xs[3] = { 128, 66, 189 };
+	static const unsigned ys[3] = { 174, 49, 49 };
+	unsigned i;
+
+	for (i = 0; i < 3; i++)
+		out[i] = pixel_at(xs[i], ys[i]);
+}
+
+struct bbox {
+	unsigned minx, maxx, miny, maxy;
+	unsigned count;
+};
+
+static void surface_bbox(struct bbox *b)
+{
+	unsigned x, y;
+
+	b->minx = 1u << 30;
+	b->miny = 1u << 30;
+	b->maxx = 0;
+	b->maxy = 0;
+	b->count = 0;
+
+	for (y = 0; y < target->height; y++) {
+		for (x = 0; x < target->width; x++) {
+			if (pixel_at(x, y) == background)
+				continue;
+
+			if (x < b->minx)
+				b->minx = x;
+			if (x > b->maxx)
+				b->maxx = x;
+			if (y < b->miny)
+				b->miny = y;
+			if (y > b->maxy)
+				b->maxy = y;
+			b->count++;
+		}
+	}
+}
+
+static void fill_bo(struct host1x_bo *bo, uint32_t word)
+{
+	uint32_t *w = bo->ptr;
+	size_t i;
+
+	for (i = 0; i < bo->size / 4; i++)
+		w[i] = word;
+}
+
+static void fill_bo_bytes(struct host1x_bo *bo, uint8_t byte)
+{
+	memset(bo->ptr, byte, bo->size);
+}
+
+static void write_positions(void)
+{
+	memcpy((uint8_t *) gr3d->attributes->ptr + POS_OFF, positions,
+	       sizeof(positions));
+}
+
+static void write_index(void)
+{
+	uint16_t *idx = (uint16_t *) ((uint8_t *) gr3d->attributes->ptr +
+				      INDEX_OFF);
+
+	idx[0] = 0;
+	idx[1] = 1;
+	idx[2] = 2;
+}
+
+static int run_draw(const struct draw_cfg *cfg, uint32_t timeout)
+{
+	int err;
+
+	err = HOST1X_BO_FLUSH(cfg->pos_bo, cfg->pos_bo->offset, cfg->pos_bo->size);
+	if (err < 0)
+		return err;
+
+	if (cfg->col_bo != cfg->pos_bo) {
+		err = HOST1X_BO_FLUSH(cfg->col_bo, cfg->col_bo->offset,
+				      cfg->col_bo->size);
+		if (err < 0)
+			return err;
+	}
+
+	return submit_cfg(cfg, timeout);
+}
+
+static int addressing_draw(const struct draw_cfg *cfg, struct scan_result *s,
+			   uint32_t v[3], const char *what)
+{
+	int err;
+
+	fill_target();
+
+	err = run_draw(cfg, 5000);
+	if (err < 0) {
+		check(0, "%s: submit failed %d", what, err);
+		return err;
+	}
+
+	scan(s);
+	sample_vertices(v);
+
+	return 0;
+}
+
+/*
+ * Calibration of the per-vertex sampling: the known-good triangle, whose three
+ * vertex colours are known, must read back at the three sample points. Nothing
+ * in the addressing tests is interpreted until this passes.
+ */
+static void test_sample(void)
+{
+	static const uint32_t rgb[3][4] = {
+		{ 0x3f800000, 0x00000000, 0x00000000, 0x3f800000 },
+		{ 0x00000000, 0x3f800000, 0x00000000, 0x3f800000 },
+		{ 0x00000000, 0x00000000, 0x3f800000, 0x3f800000 },
+	};
+	struct draw_cfg cfg;
+	struct scan_result s;
+	struct bbox b;
+	uint32_t v[3];
+	unsigned i;
+
+	known_good_cfg(&cfg);
+
+	fill_bo(gr3d->attributes, SENTINEL_F32);
+	for (i = 0; i < 3; i++)
+		memcpy((uint8_t *) gr3d->attributes->ptr + COLOUR_OFF + i * 16,
+		       rgb[i], 16);
+	write_positions();
+	write_index();
+
+	current_case = "draw";
+	if (addressing_draw(&cfg, &s, v, "sample") < 0)
+		return;
+
+	check(s.drawn > 4000, "drawn=%u", s.drawn);
+
+	surface_bbox(&b);
+	current_case = "bbox";
+	MEAS("x %u..%u y %u..%u count=%u", b.minx, b.maxx, b.miny, b.maxy,
+	     b.count);
+
+	current_case = "vertices";
+	check((v[0] & 0xff) > ((v[0] >> 8) & 0xff) &&
+	      (v[0] & 0xff) > ((v[0] >> 16) & 0xff) &&
+	      ((v[1] >> 8) & 0xff) > (v[1] & 0xff) &&
+	      ((v[1] >> 8) & 0xff) > ((v[1] >> 16) & 0xff) &&
+	      ((v[2] >> 16) & 0xff) > (v[2] & 0xff) &&
+	      ((v[2] >> 16) & 0xff) > ((v[2] >> 8) & 0xff),
+	      "v0=%08x v1=%08x v2=%08x", v[0], v[1], v[2]);
+}
+
+/*
+ * Follow-up A: does the missing-component fill reach the position export?
+ *
+ * Attribute 1 carries the 2D position with component count 2, so z and w must
+ * come from the fill. The words after the supplied ones are set to z = 1.0 and
+ * w = 0.0, which would make every vertex degenerate if they were fetched. The
+ * size-4 case with the same bytes is the control: there the bad w does
+ * suppress the draw, which proves the bytes are where components 3 and 4 would
+ * be read from.
+ */
+static void test_fill_position(void)
+{
+	static const struct {
+		unsigned size;
+		uint32_t w[3][4];
+		const char *label;
+	} cases[] = {
+		{ 2, { { 0x00000000, 0x3f000000, 0x3f800000, 0x00000000 },
+		       { 0xbf000000, 0xbf000000, 0x3f800000, 0x00000000 },
+		       { 0x3f000000, 0xbf000000, 0x3f800000, 0x00000000 } },
+		  "size2-badzw" },
+		{ 4, { { 0x00000000, 0x3f000000, 0x00000000, 0x3f800000 },
+		       { 0xbf000000, 0xbf000000, 0x00000000, 0x3f800000 },
+		       { 0x3f000000, 0xbf000000, 0x00000000, 0x3f800000 } },
+		  "size4-goodzw" },
+		{ 4, { { 0x00000000, 0x3f000000, 0x3f800000, 0x00000000 },
+		       { 0xbf000000, 0xbf000000, 0x3f800000, 0x00000000 },
+		       { 0x3f000000, 0xbf000000, 0x3f800000, 0x00000000 } },
+		  "size4-badzw" },
+	};
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		struct draw_cfg cfg;
+		struct scan_result s;
+		struct bbox b;
+		uint32_t v[3];
+		unsigned j;
+
+		current_case = cases[i].label;
+		known_good_cfg(&cfg);
+		cfg.vs = vs_attr1_to_position;
+		cfg.col_off = ATTR_BASE;
+		cfg.col_mode = MODE(0xd, cases[i].size, 16);
+
+		fill_bo(gr3d->attributes, SENTINEL_F32);
+		for (j = 0; j < 3; j++)
+			memcpy((uint8_t *) gr3d->attributes->ptr + ATTR_BASE +
+			       j * 16, cases[i].w[j], 16);
+		write_positions();
+		write_index();
+
+		if (addressing_draw(&cfg, &s, v, cases[i].label) < 0)
+			continue;
+
+		surface_bbox(&b);
+		check(1, "mode=%08x drawn=%u bbox x %u..%u y %u..%u",
+		      cfg.col_mode, b.count, b.minx, b.maxx, b.miny, b.maxy);
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Follow-up B: the fill across conversion families                    */
+/* ------------------------------------------------------------------ */
+
+static void comp_run(const char *name, unsigned type, unsigned bytes,
+		     void (*pack)(uint8_t [16], unsigned, unsigned,
+				  unsigned, unsigned),
+		     unsigned size, char set, const unsigned v[4])
+{
+	struct scan_result s;
+	uint8_t colour[16];
+	char case_name[40];
+
+	snprintf(case_name, sizeof(case_name), "%s-size%u-%c", name, size, set);
+	current_case = case_name;
+
+	pack(colour, v[0], v[1], v[2], v[3]);
+	measure(MODE(type, size, 16), COLOUR_OFF, colour, bytes, &s);
+}
+
+static void test_fill_formats(void)
+{
+	/*
+	 * Unnormalised uint passes the integer through as a float, so only 0 and
+	 * 1 land inside the 0..1 output range. That is still enough to show the
+	 * fill: set b puts 1 in the second and third components, which would
+	 * read back 0xff if the count-1 attribute fetched them.
+	 */
+	static const unsigned ua[4] = { 1, 0, 0, 0 };
+	static const unsigned ub[4] = { 1, 1, 1, 0 };
+	static const unsigned u8a[4] = { 0x40, 0x80, 0xc0, 0x20 };
+	static const unsigned u8b[4] = { 0x40, 0xe0, 0xa0, 0x60 };
+	static const unsigned s8a[4] = { 0x20, 0x40, 0x60, 0x10 };
+	static const unsigned s8b[4] = { 0x20, 0x50, 0x70, 0x30 };
+	static const unsigned f16a[4] = { 0x00004000, 0x00008000, 0x0000c000,
+					  0x00001000 };
+	static const unsigned f16b[4] = { 0x00004000, 0x0000a000, 0x00008000,
+					  0x00002000 };
+	static const unsigned fp16a[4] = { 0x3400, 0x3800, 0x3a00, 0x3000 };
+	static const unsigned fp16b[4] = { 0x3400, 0x3980, 0x3800, 0x3400 };
+
+	comp_run("ubyte", 0x1, 1, pack8, 1, 'a', u8a);
+	comp_run("ubyte", 0x1, 1, pack8, 1, 'b', u8b);
+	comp_run("ubyte", 0x1, 1, pack8, 3, 'a', u8a);
+	comp_run("ubyte", 0x1, 1, pack8, 3, 'b', u8b);
+	comp_run("ubyte", 0x1, 1, pack8, 4, 'a', u8a);
+	comp_run("ubyte", 0x1, 1, pack8, 4, 'b', u8b);
+
+	comp_run("sbyte-norm", 0x3, 1, pack8, 1, 'a', s8a);
+	comp_run("sbyte-norm", 0x3, 1, pack8, 1, 'b', s8b);
+	comp_run("sbyte-norm", 0x3, 1, pack8, 3, 'a', s8a);
+	comp_run("sbyte-norm", 0x3, 1, pack8, 3, 'b', s8b);
+	comp_run("sbyte-norm", 0x3, 1, pack8, 4, 'a', s8a);
+	comp_run("sbyte-norm", 0x3, 1, pack8, 4, 'b', s8b);
+
+	comp_run("fixed16", 0xc, 4, pack32, 1, 'a', f16a);
+	comp_run("fixed16", 0xc, 4, pack32, 1, 'b', f16b);
+	comp_run("fixed16", 0xc, 4, pack32, 3, 'a', f16a);
+	comp_run("fixed16", 0xc, 4, pack32, 3, 'b', f16b);
+	comp_run("fixed16", 0xc, 4, pack32, 4, 'a', f16a);
+	comp_run("fixed16", 0xc, 4, pack32, 4, 'b', f16b);
+
+	comp_run("float16", 0xe, 2, pack16, 1, 'a', fp16a);
+	comp_run("float16", 0xe, 2, pack16, 1, 'b', fp16b);
+	comp_run("float16", 0xe, 2, pack16, 3, 'a', fp16a);
+	comp_run("float16", 0xe, 2, pack16, 3, 'b', fp16b);
+	comp_run("float16", 0xe, 2, pack16, 4, 'a', fp16a);
+	comp_run("float16", 0xe, 2, pack16, 4, 'b', fp16b);
+
+	comp_run("uint", 0x8, 4, pack32, 1, 'a', ua);
+	comp_run("uint", 0x8, 4, pack32, 1, 'b', ub);
+	comp_run("uint", 0x8, 4, pack32, 3, 'a', ua);
+	comp_run("uint", 0x8, 4, pack32, 3, 'b', ub);
+	comp_run("uint", 0x8, 4, pack32, 4, 'a', ua);
+	comp_run("uint", 0x8, 4, pack32, 4, 'b', ub);
+}
+
+/* ------------------------------------------------------------------ */
+/* Phase 3A: stride                                                    */
+/* ------------------------------------------------------------------ */
+
+static void stride_case(unsigned stride)
+{
+	struct draw_cfg cfg;
+	struct scan_result s;
+	uint32_t v[3];
+	char name[32];
+	unsigned i;
+
+	current_case = name;
+	snprintf(name, sizeof(name), "stride%u", stride);
+
+	known_good_cfg(&cfg);
+	cfg.col_off = ATTR_BASE;
+	cfg.col_mode = MODE(0xd, 4, stride);
+
+	fill_bo(gr3d->attributes, SENTINEL_F32);
+
+	/*
+	 * Only the packed records are written, so the observation says which
+	 * address vertex 1 and 2 read: the next packed record at 0x410 and
+	 * 0x420, the record at the programmed stride, or the sentinel between
+	 * them.
+	 */
+	for (i = 0; i < 3; i++)
+		memcpy((uint8_t *) gr3d->attributes->ptr + ATTR_BASE + i * 16,
+		       records_packed[i], 16);
+
+	write_positions();
+	write_index();
+
+	if (addressing_draw(&cfg, &s, v, name) < 0)
+		return;
+
+	MEAS("stride=%u mode=%08x packed@%03x,%03x,%03x strided@%03x,%03x,%03x "
+	     "v0=%08x v1=%08x v2=%08x drawn=%u", stride, cfg.col_mode, ATTR_BASE,
+	     ATTR_BASE + 16, ATTR_BASE + 32, ATTR_BASE, ATTR_BASE + stride,
+	     ATTR_BASE + 2 * stride, v[0], v[1], v[2], s.drawn);
+}
+
+static void test_stride(void)
+{
+	static const unsigned strides[] = { 0, 4, 8, 12, 16, 20, 32, 64, 0x100 };
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(strides); i++)
+		stride_case(strides[i]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Phase 3B: pointer offsets and the first-vertex field                */
+/* ------------------------------------------------------------------ */
+
+static void write_records16(void)
+{
+	unsigned i;
+
+	for (i = 0; i < 4; i++)
+		memcpy((uint8_t *) gr3d->attributes->ptr + ATTR_BASE + i * 16,
+		       records[i], 16);
+}
+
+static void offset_case(unsigned delta)
+{
+	struct draw_cfg cfg;
+	struct scan_result s;
+	uint32_t v[3];
+	char name[32];
+
+	snprintf(name, sizeof(name), "off%+d", (int) delta);
+	current_case = name;
+
+	known_good_cfg(&cfg);
+	cfg.col_off = ATTR_BASE + delta;
+	cfg.col_mode = MODE(0xd, 4, 16);
+
+	fill_bo(gr3d->attributes, SENTINEL_F32);
+	write_records16();
+	write_positions();
+	write_index();
+
+	if (addressing_draw(&cfg, &s, v, name) < 0)
+		return;
+
+	MEAS("ptr=%03x mode=%08x v0=%08x v1=%08x v2=%08x drawn=%u",
+	     cfg.col_off, cfg.col_mode, v[0], v[1], v[2], s.drawn);
+}
+
+static void test_offset(void)
+{
+	static const unsigned deltas[] = { 0, 4, 8, 12, 16, 20 };
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(deltas); i++)
+		offset_case(deltas[i]);
+}
+
+static void first_case(unsigned first, unsigned delta)
+{
+	struct draw_cfg cfg;
+	struct scan_result s;
+	uint32_t v[3];
+	char name[40];
+
+	snprintf(name, sizeof(name), "first%u-off%u", first, delta);
+	current_case = name;
+
+	known_good_cfg(&cfg);
+	cfg.col_off = ATTR_BASE + delta;
+	cfg.col_mode = MODE(0xd, 4, 16);
+	cfg.draw_params = (DRAW_PARAMS & 0xff000000u) | (first & 0x00ffffffu);
+
+	fill_bo(gr3d->attributes, SENTINEL_F32);
+	write_records16();
+	write_positions();
+	write_index();
+
+	if (addressing_draw(&cfg, &s, v, name) < 0)
+		return;
+
+	MEAS("params=%08x ptr=%03x v0=%08x v1=%08x v2=%08x drawn=%u",
+	     cfg.draw_params, cfg.col_off, v[0], v[1], v[2], s.drawn);
+}
+
+static void test_first(void)
+{
+	first_case(0, 0);
+	first_case(1, 0);
+	first_case(2, 0);
+	first_case(1, 16);
+	first_case(0, 32);
+}
+
+/* ------------------------------------------------------------------ */
+/* Phase 3C: alignment                                                 */
+/* ------------------------------------------------------------------ */
+
+static void align_case(const char *name, unsigned type,
+		       uint8_t fill, unsigned delta, const uint8_t *rec,
+		       unsigned reclen)
+{
+	struct draw_cfg cfg;
+	struct scan_result s;
+	uint32_t v[3];
+	char case_name[48];
+	unsigned i;
+
+	snprintf(case_name, sizeof(case_name), "%s-off%u", name, delta);
+	current_case = case_name;
+
+	known_good_cfg(&cfg);
+	cfg.col_off = ATTR_BASE + delta;
+	cfg.col_mode = MODE(type, 4, 16);
+
+	fill_bo_bytes(gr3d->attributes, fill);
+	for (i = 0; i < 3; i++)
+		memcpy((uint8_t *) gr3d->attributes->ptr + ATTR_BASE + i * 16,
+		       rec + i * reclen, reclen);
+	write_positions();
+	write_index();
+
+	if (addressing_draw(&cfg, &s, v, case_name) < 0)
+		return;
+
+	MEAS("ptr=%03x mode=%08x v0=%08x v1=%08x v2=%08x drawn=%u",
+	     cfg.col_off, cfg.col_mode, v[0], v[1], v[2], s.drawn);
+}
+
+static void test_align(void)
+{
+	/* Four bytes per record; the bytes after them stay at the fill value. */
+	static const uint8_t u8[3 * 4] = {
+		0x10, 0x20, 0x30, 0xff,
+		0x40, 0x50, 0x60, 0xff,
+		0x70, 0x80, 0x90, 0xff,
+	};
+	static const uint16_t u16[3 * 4] = {
+		0x7f7f, 0x8080, 0xc0c0, 0xffff,
+		0x4040, 0x5050, 0x6060, 0xffff,
+		0x7070, 0x8080, 0x9090, 0xffff,
+	};
+	unsigned i;
+
+	for (i = 0; i < 4; i++)
+		align_case("ubyte", 0x1, 0x5a, i, u8, 4);
+
+	for (i = 0; i < 3; i++)
+		align_case("ushort", 0x5, 0x5a, i, (const uint8_t *) u16, 8);
+
+	for (i = 0; i < 5; i++)
+		align_case("float32", 0xd, 0x5a, i, (const uint8_t *) records,
+			   16);
+}
+
+/* ------------------------------------------------------------------ */
+/* Phase 3D: interleaved and separate layouts                          */
+/* ------------------------------------------------------------------ */
+
+static void interleave_case(const char *label, int interleaved, unsigned type,
+			    uint8_t fill)
+{
+	struct draw_cfg cfg;
+	struct scan_result s;
+	struct bbox b;
+	uint32_t v[3];
+	unsigned i;
+
+	current_case = label;
+	known_good_cfg(&cfg);
+
+	fill_bo_bytes(gr3d->attributes, fill);
+	fill_bo_bytes(separate, fill);
+
+	if (interleaved) {
+		/* 32-byte records: position at +0, colour at +16. */
+		for (i = 0; i < 3; i++) {
+			memcpy((uint8_t *) gr3d->attributes->ptr + ATTR_BASE +
+			       i * 32, &positions[i * 4], 16);
+			memcpy((uint8_t *) gr3d->attributes->ptr + ATTR_BASE +
+			       i * 32 + 16, records[i], 16);
+		}
+		cfg.pos_off = ATTR_BASE;
+		cfg.pos_mode = MODE(0xd, 4, 32);
+		cfg.col_off = ATTR_BASE + 16;
+		cfg.col_mode = MODE(type, 4, 32);
+	} else {
+		/* Same data, position in its own buffer at offset 0. */
+		memcpy(separate->ptr, positions, sizeof(positions));
+		memcpy((uint8_t *) gr3d->attributes->ptr + ATTR_BASE, records,
+		       3 * 16);
+		cfg.pos_bo = separate;
+		cfg.pos_off = 0;
+		cfg.pos_mode = MODE(0xd, 4, 16);
+		cfg.col_off = ATTR_BASE;
+		cfg.col_mode = MODE(type, 4, 16);
+	}
+
+	write_index();
+
+	if (addressing_draw(&cfg, &s, v, label) < 0)
+		return;
+
+	surface_bbox(&b);
+	MEAS("pos=%03x/%08x col=%03x/%08x v0=%08x v1=%08x v2=%08x "
+	     "bbox x %u..%u y %u..%u count=%u", cfg.pos_off, cfg.pos_mode,
+	     cfg.col_off, cfg.col_mode, v[0], v[1], v[2], b.minx, b.maxx, b.miny,
+	     b.maxy, b.count);
+}
+
+static void test_interleave(void)
+{
+	interleave_case("interleaved-f32", 1, 0xd, 0x5a);
+	interleave_case("separate-f32", 0, 0xd, 0x5a);
+	interleave_case("interleaved-mixed", 1, 0x1, 0x5a);
+	interleave_case("separate-mixed", 0, 0x1, 0x5a);
+}
+
 /*
  * The known-good triangle: three different vertex colours through the same
  * job, float32 colour attribute. This must reproduce the picture that
@@ -1199,6 +1887,14 @@ struct test {
 static const struct test tests[] = {
 	{ "stock", test_stock },
 	{ "baseline", test_baseline },
+	{ "sample", test_sample },
+	{ "fill-position", test_fill_position },
+	{ "fill-formats", test_fill_formats },
+	{ "stride", test_stride },
+	{ "offset", test_offset },
+	{ "first", test_first },
+	{ "align", test_align },
+	{ "interleave", test_interleave },
 	{ "calibration", test_calibration },
 	{ "comp-f32", test_comp_f32 },
 	{ "comp-u8n", test_comp_u8n },
@@ -1267,6 +1963,20 @@ int main(int argc, char *argv[])
 					   PIX_BUF_LAYOUT_TILED_16x16);
 	if (!target) {
 		fprintf(stderr, "pixelbuffer_create failed\n");
+		host1x_close(host1x);
+		return 2;
+	}
+
+	/* A second attribute buffer, for the separate-layout comparison. */
+	separate = host1x_bo_create(host1x, 4096, NVHOST_BO_FLAG_ATTRIBUTES);
+	if (!separate) {
+		fprintf(stderr, "bo_create failed\n");
+		host1x_close(host1x);
+		return 2;
+	}
+
+	if (HOST1X_BO_MMAP(separate, NULL) < 0) {
+		fprintf(stderr, "bo_mmap failed\n");
 		host1x_close(host1x);
 		return 2;
 	}
