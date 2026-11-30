@@ -45,7 +45,6 @@ import csv
 import json
 import pathlib
 
-from asm_syntax import pseq_instruction
 
 TEMPLATE = "tests/grate/asm/pseq_addr.in"
 OUT = "tests/grate/asm_characterize.pseq_addr.json"
@@ -92,16 +91,16 @@ B_NOPS = [f"\t\tALU{n}:\tNOP" for n in range(4)]
 
 # source -> (batch-0 store, fetch word, environment)
 SOURCES = {
-    "rt1": ("store rt1, r0, r1", 0x00810008, {}),
-    "rt3": ("store rt3, r0, r1", 0x00830008, {"GRATE_COVERAGE": "1"}),
-    "rt3tiled": ("store rt3, r0, r1", 0x00830008,
+    "rt1": ("store rt1, r0, r1", "fetch rt1, r0, r1", {}),
+    "rt3": ("store rt3, r0, r1", "fetch rt3, r0, r1", {"GRATE_COVERAGE": "1"}),
+    "rt3tiled": ("store rt3, r0, r1", "fetch rt3, r0, r1",
                  {"GRATE_COVERAGE": "1", "GRATE_COVERAGE_TILED": "1"}),
-    "rt5": ("store rt5, r0, r1", 0x00850008, {"GRATE_RT5": "1"}),
-    "rt5rgb565": ("store rt5, r0, r1", 0x00850008,
+    "rt5": ("store rt5, r0, r1", "fetch rt5, r0, r1", {"GRATE_RT5": "1"}),
+    "rt5rgb565": ("store rt5, r0, r1", "fetch rt5, r0, r1",
                   {"GRATE_RT5": "1", "GRATE_RT5_FMT": "rgb565"}),
-    "rt5a8": ("store rt5, r0, r1", 0x00850008,
+    "rt5a8": ("store rt5, r0, r1", "fetch rt5, r0, r1",
               {"GRATE_RT5": "1", "GRATE_RT5_FMT": "a8"}),
-    "rt5l8": ("store rt5, r0, r1", 0x00850008,
+    "rt5l8": ("store rt5, r0, r1", "fetch rt5, r0, r1",
               {"GRATE_RT5": "1", "GRATE_RT5_FMT": "l8"}),
 }
 
@@ -127,7 +126,7 @@ def variant(name, *, enc=TAG, b_pattern=True, pseq=None, source="rt5",
                 "B1_SLOT": blines[1],
                 "B2_SLOT": blines[2],
                 "B3_SLOT": blines[3],
-                "PSEQ_SLOT": NOP if pseq is None else pseq_instruction(pseq),
+                "PSEQ_SLOT": NOP if pseq is None else pseq,
                 "STORE_C_SLOT": store_c,
                 "STORE3_SLOT": store3,
             },
@@ -160,7 +159,7 @@ def variants():
                 store_c="store rt5, r2, r3"),
 
         # Destination pair: the fetch lands in r2/r3, and r0/r1 keep B.
-        variant("pair-23", pseq=fetch_rt5 | 0x2, store3=STORE23),
+        variant("pair-23", pseq="fetch rt5, r2, r3", store3=STORE23),
 
         # Source surfaces: framebuffer (tiled), coverage linear and tiled,
         # then rt5 in its four formats.

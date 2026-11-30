@@ -53,11 +53,12 @@ STORE = "store rt1, r2, r3"
 STORE01 = "store rt1, r0, r1"
 
 # TEX word: sampler 0, destination pair r2/r3, enable.
-TEX = 0x00000420
+TEX = "tex r2, r3, tex0, r0, r1, r2"
+TEX01 = "tex r0, r1, tex0, r0, r1, r2"
 # Bit 12: the register is a LOD bias.
-TXB = 0x00001420
+TXB = "txb r2, r3, tex0, r0, r1, r2, r3"
 # Bit 13: the register is an absolute LOD.
-TXL = 0x00002420
+TXL = "txl r2, r3, tex0, r0, r1, r2, r3"
 
 
 def tag(value):
@@ -119,11 +120,11 @@ def variants():
         out.append(probe(f"chan-{name}-23", s=s, t="0.125", tex=TEX,
                          env=channels))
         out.append(probe(f"chan-{name}-01", s=s, t="0.125",
-                         tex=TEX & ~0x20, store=STORE01, env=channels))
+                         tex=TEX01, store=STORE01, env=channels))
     out.append(probe("chan-mix-23", s="0.125", t="0.375", tex=TEX,
                      env=channels))
     out.append(probe("chan-mix-01", s="0.125", t="0.375",
-                     tex=TEX & ~0x20, store=STORE01, env=channels))
+                     tex=TEX01, store=STORE01, env=channels))
 
     # Magnification along s on the two-tone surface: black in texels 0 and 1,
     # white in 2 and 3. A solid texel reads the same through both filters, the

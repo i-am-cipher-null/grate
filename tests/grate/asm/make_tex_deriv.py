@@ -56,8 +56,8 @@ LNK = "tests/grate/asm/linker_texcoord.txt"
 VS_MOV = "tests/grate/asm/vs_mov.txt"
 LNK_VS = "tests/grate/asm/linker_vs_tests.txt"
 
-TEX = 0x00000420
-TXL = 0x00002420
+TEX = "tex r2, r3, tex0, r0, r1, r2"
+TXL = "txl r2, r3, tex0, r0, r1, r2, r3"
 STORE = "store rt4, r2, r3"
 
 NEAREST_MIP = "nearest-mipmap-nearest"

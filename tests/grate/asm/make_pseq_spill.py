@@ -55,14 +55,14 @@ LNK = "tests/grate/asm/linker_vs_tests.txt"
 NOP = "NOP"
 STORE01 = "store rt1, r0, r1"
 STORE23 = "store rt1, r2, r3"
-FETCH_RT4 = 0x00840008
+FETCH_RT4 = "fetch rt4, r0, r1"
 
 VARIANTS = [
-    ("rt4-fetch", 0x00840008, STORE01, NOP,
+    ("rt4-fetch", "fetch rt4, r0, r1", STORE01, NOP,
      "the render-target form for index 4: the tag must land in r0/r1"),
     ("nofetch", NOP, STORE01, NOP,
      "no fetch: the r0/r1 pattern is what the store sees"),
-    ("rt4-index0", 0x00800008, STORE01, NOP,
+    ("rt4-index0", "fetch rt0, r0, r1", STORE01, NOP,
      "index 0 with the same enables, on a target nothing wrote"),
     ("spill-24", 0x01000008, STORE01, NOP,
      "bit 24 with the low enable bit only"),

@@ -74,9 +74,9 @@ def variants():
         # Destination pair. With bit 1 set the fetch lands in r2/r3, so the
         # r2/r3 store reads A and the r0/r1 store still reads B. Without the
         # bit the r2/r3 store reads C.
-        variant("pair-23", f"0x{FETCH_RT1 | 0x2:08X}", dw3=STORE23),
-        variant("pair-23-no23", f"0x{FETCH_RT1 | 0x2:08X}"),
-        variant("pair-01-store23", f"0x{FETCH_RT1:08X}", dw3=STORE23),
+        variant("pair-23", "fetch rt1, r2, r3", dw3=STORE23),
+        variant("pair-23-no23", "fetch rt1, r2, r3"),
+        variant("pair-01-store23", "fetch rt1, r0, r1", dw3=STORE23),
 
         # Index and target class. rt1 is the colour target the program itself
         # stores to; rt3, rt4 and rt5 exist only when the harness binds them.
@@ -84,25 +84,25 @@ def variants():
         # nothing bound there the fetch returns different words on different
         # runs (0x7030FF00 against 0x703000FF for index 0), so they are
         # recorded in the notes as an undefined target, not pinned.
-        variant("idx-3-coverage", "0x00830008",
+        variant("idx-3-coverage", "fetch rt3, r0, r1",
                 dw0="store rt3, r0, r1", env={"GRATE_COVERAGE": "1"}),
-        variant("idx-4-rt4", "0x00840008",
+        variant("idx-4-rt4", "fetch rt4, r0, r1",
                 dw0="store rt4, r0, r1", env={"GRATE_RT4": "1"}),
-        variant("idx-5-rt5", "0x00850008",
+        variant("idx-5-rt5", "fetch rt5, r0, r1",
                 dw0="store rt5, r0, r1", env={"GRATE_RT5": "1"}),
 
         # Render target formats at rt5. The surface is one byte per pixel for
         # a8 and l8 and two for rgb565, so the fetched word names what the
         # fetch does with a narrow surface.
-        variant("fmt-rgba8888", f"0x{A8_WORD:08X}",
+        variant("fmt-rgba8888", "fetch rt5, r0, r1",
                 dw0="store rt5, r0, r1", env={"GRATE_RT5": "1"}),
-        variant("fmt-a8", f"0x{A8_WORD:08X}",
+        variant("fmt-a8", "fetch rt5, r0, r1",
                 dw0="store rt5, r0, r1",
                 env={"GRATE_RT5": "1", "GRATE_RT5_FMT": "a8"}),
-        variant("fmt-l8", f"0x{A8_WORD:08X}",
+        variant("fmt-l8", "fetch rt5, r0, r1",
                 dw0="store rt5, r0, r1",
                 env={"GRATE_RT5": "1", "GRATE_RT5_FMT": "l8"}),
-        variant("fmt-rgb565", f"0x{A8_WORD:08X}",
+        variant("fmt-rgb565", "fetch rt5, r0, r1",
                 dw0="store rt5, r0, r1",
                 env={"GRATE_RT5": "1", "GRATE_RT5_FMT": "rgb565"}),
 

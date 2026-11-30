@@ -52,17 +52,19 @@ STORE = "store rt1, r2, r3"
 NOP = "NOP"
 
 # SAMPLE, coordinates r0..r3, destination r2/r3, enable + bias.
-SAMPLE_BIAS = 0x00001420          # bit 12
-SAMPLE_LOD = 0x00002420           # bit 13 only
-SAMPLE_BOTH = 0x00003420          # bits 12 and 13
-SAMPLE_PLAIN = 0x00000420         # no LOD control
+SAMPLE_BIAS = "txb r2, r3, tex0, r0, r1, r2, r3"
+SAMPLE_BIAS_WORD = 0x00001420     # bit-field base for unknown-bit probes
+SAMPLE_LOD = "txl r2, r3, tex0, r0, r1, r2, r3"
+SAMPLE_LOD_WORD = 0x00002420      # bit-field base for unknown-bit probes
+SAMPLE_BOTH = 0x00003420          # both bits set: keep this raw
+SAMPLE_PLAIN = "tex r2, r3, tex0, r0, r1, r2"
 
 ROW0 = "0x000000FF"
 ROW1 = "0x0000FF00"
 
 
 def variant(name, s="0.5", t="0.5", r="0.0", lod="0.0",
-            tex0="0x00001420", tex1=NOP, alu=None, store=STORE,
+            tex0=SAMPLE_BIAS, tex1=NOP, alu=None, store=STORE,
             args=None, env=None):
     replace = {
         "S_CONST": s, "T_CONST": t, "R_CONST": r, "L_CONST": lod,
@@ -128,11 +130,11 @@ def variants():
         # an explicit-LOD fetch (a bit that changes the level changes 0).
     ]
     for bit in (6, 7, 8, 9, 11):
-        out.append(variant(f"bit{bit}-idx1", tex0=f"0x{SAMPLE_BIAS | 1 | (1 << bit):08X}",
+        out.append(variant(f"bit{bit}-idx1", tex0=f"0x{SAMPLE_BIAS_WORD | 1 | (1 << bit):08X}",
                            env={"GRATE_TEX2": "1"}))
     for bit in (6, 7, 8, 9, 11):
         out.append(variant(f"bit{bit}-lod1", lod="1.0", args=["--mipmap"],
-                           tex0=f"0x{SAMPLE_LOD | (1 << bit):08X}"))
+                           tex0=f"0x{SAMPLE_LOD_WORD | (1 << bit):08X}"))
 
     out += [
         # Coordinates outside [0, 1]. Repeat and clamp give different texels
@@ -148,7 +150,7 @@ def variants():
         # Dimension and pitch. A pitch the sampler does not know about
         # shears or wraps rows; GRATE_TEX_PITCH changes the allocation only.
         variant("size8-l0", env={"GRATE_TEX_SIZE": "8x8"}),
-        variant("size8-lod1", lod="1.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("size8-lod1", lod="1.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"], env={"GRATE_TEX_SIZE": "8x8"}),
         variant("size64-l0", env={"GRATE_TEX_SIZE": "64x64"}),
         variant("pitch64", s="0.5", t="0.375",
@@ -178,40 +180,40 @@ def variants():
 
         # Explicit LOD on the 4x4 chain: level 0 and 1 are white at the
         # centre, level 2 is black and level 3 the flat mip.
-        variant("lod0", lod="0.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("lod0", lod="0.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"]),
-        variant("lod1", lod="1.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("lod1", lod="1.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"]),
-        variant("lod2", lod="2.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("lod2", lod="2.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"]),
-        variant("lod3", lod="3.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("lod3", lod="3.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"]),
-        variant("lod-half", lod="1.5", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("lod-half", lod="1.5", tex0=SAMPLE_LOD,
                 args=["--mipmap"]),
-        variant("lod9", lod="9.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("lod9", lod="9.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"]),
-        variant("lod-neg", lod="-1.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("lod-neg", lod="-1.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"]),
-        variant("lod-est", lod="2.0", tex0=f"0x{SAMPLE_PLAIN:08X}",
+        variant("lod-est", lod="2.0", tex0=SAMPLE_PLAIN,
                 args=["--mipmap"]),
 
         # Bias (bit 12) against explicit (bit 13) with the same register, at
         # 4x4 and 16x16. At 16x16 they return different mips, which is what
         # shows the two bits are not interchangeable; the estimate itself is
         # not fitted from three points.
-        variant("bias3-4", lod="3.0", tex0=f"0x{SAMPLE_BIAS:08X}",
+        variant("bias3-4", lod="3.0", tex0=SAMPLE_BIAS,
                 args=["--mipmap"]),
-        variant("expl3-4", lod="3.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("expl3-4", lod="3.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"]),
-        variant("bias3-16", lod="3.0", tex0=f"0x{SAMPLE_BIAS:08X}",
+        variant("bias3-16", lod="3.0", tex0=SAMPLE_BIAS,
                 args=["--mipmap"], env={"GRATE_TEX_SIZE": "16x16"}),
-        variant("expl3-16", lod="3.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("expl3-16", lod="3.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"], env={"GRATE_TEX_SIZE": "16x16"}),
         variant("both3-16", lod="3.0", tex0=f"0x{SAMPLE_BOTH:08X}",
                 args=["--mipmap"], env={"GRATE_TEX_SIZE": "16x16"}),
-        variant("bias0-16", lod="0.0", tex0=f"0x{SAMPLE_BIAS:08X}",
+        variant("bias0-16", lod="0.0", tex0=SAMPLE_BIAS,
                 args=["--mipmap"], env={"GRATE_TEX_SIZE": "16x16"}),
-        variant("expl0-16", lod="0.0", tex0=f"0x{SAMPLE_LOD:08X}",
+        variant("expl0-16", lod="0.0", tex0=SAMPLE_LOD,
                 args=["--mipmap"], env={"GRATE_TEX_SIZE": "16x16"}),
     ]
     return out

@@ -62,8 +62,8 @@ STORE = "store rt1, r2, r3"
 STORE4 = "store rt4, r2, r3"
 STORE01_4 = "store rt4, r0, r1"
 
-TEX = 0x00000420
-TXL = 0x00002420
+TEX = "tex r2, r3, tex0, r0, r1, r2"
+TXL = "txl r2, r3, tex0, r0, r1, r2, r3"
 
 NEAREST_MIP = "nearest-mipmap-nearest"
 LINEAR_MIP = "nearest-mipmap-linear"

@@ -58,7 +58,6 @@ import csv
 import json
 import pathlib
 
-from asm_syntax import pseq_instruction
 
 TEMPLATE_A = "tests/grate/asm/pseq_split_a.in"
 TEMPLATE_B = "tests/grate/asm/pseq_split_b.in"
@@ -93,8 +92,8 @@ PATTERN_B = [
     "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
 ]
 
-FETCH_RT3 = 0x00830008
-FETCH_RT5 = 0x00850008
+FETCH_RT3 = "fetch rt3, r0, r1"
+FETCH_RT5 = "fetch rt5, r0, r1"
 
 
 def substitute(path, mapping):
@@ -118,7 +117,7 @@ def draw_b(fetch, store=STORE4):
     return substitute(TEMPLATE_B, {
         "B0_SLOT": PATTERN_B[0], "B1_SLOT": PATTERN_B[1],
         "B2_SLOT": PATTERN_B[2], "B3_SLOT": PATTERN_B[3],
-        "FETCH_WORD": pseq_instruction(fetch),
+        "FETCH_WORD": fetch,
         "STORE_B_SLOT": store,
     })
 

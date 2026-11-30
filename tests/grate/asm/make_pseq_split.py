@@ -65,7 +65,6 @@ import csv
 import json
 import pathlib
 
-from asm_syntax import pseq_instruction
 
 TEMPLATE_A = "tests/grate/asm/pseq_split_a.in"
 TEMPLATE_B = "tests/grate/asm/pseq_split_b.in"
@@ -101,9 +100,9 @@ PATTERN_B = [
     "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
 ]
 
-FETCH_RT1 = 0x00810008
-FETCH_RT3 = 0x00830008
-FETCH_RT5 = 0x00850008
+FETCH_RT1 = "fetch rt1, r0, r1"
+FETCH_RT3 = "fetch rt3, r0, r1"
+FETCH_RT5 = "fetch rt5, r0, r1"
 
 
 def substitute(path, mapping):
@@ -127,7 +126,7 @@ def draw_b(fetch, store):
     return substitute(TEMPLATE_B, {
         "B0_SLOT": PATTERN_B[0], "B1_SLOT": PATTERN_B[1],
         "B2_SLOT": PATTERN_B[2], "B3_SLOT": PATTERN_B[3],
-        "FETCH_WORD": pseq_instruction(fetch),
+        "FETCH_WORD": fetch,
         "STORE_B_SLOT": store,
     })
 
@@ -143,7 +142,7 @@ def same_draw_replacement(fetch, store):
         "STORE0_SLOT": "store rt5, r0, r1",
         "B0_SLOT": PATTERN_B[0], "B1_SLOT": PATTERN_B[1],
         "B2_SLOT": PATTERN_B[2], "B3_SLOT": PATTERN_B[3],
-        "PSEQ_SLOT": pseq_instruction(fetch),
+        "PSEQ_SLOT": fetch,
         "STORE_C_SLOT": NOP,
         "STORE3_SLOT": store,
     }
@@ -159,7 +158,7 @@ EXTRAS = {
     "b-rt1.in": (TEMPLATE_B, lambda: draw_b(FETCH_RT1, STORE4)),
     "b-rt3.in": (TEMPLATE_B, lambda: draw_b(FETCH_RT3, STORE4)),
     "b-rt5.in": (TEMPLATE_B, lambda: draw_b(FETCH_RT5, STORE4)),
-    "b-rt5-pair23.in": (TEMPLATE_B, lambda: draw_b(FETCH_RT5 | 0x2, STORE23)),
+    "b-rt5-pair23.in": (TEMPLATE_B, lambda: draw_b("fetch rt5, r2, r3", STORE23)),
     "b-rt5-nofetch.in": (TEMPLATE_B, lambda: draw_b(NOP, STORE4)),
     "c-rt5.in": (TEMPLATE_C, draw_c),
 }

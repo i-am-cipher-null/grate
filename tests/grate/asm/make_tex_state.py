@@ -42,7 +42,7 @@ FS = "tests/grate/asm/tex_probe.in"
 VS = "tests/grate/asm/vs_mov.txt"
 LNK = "tests/grate/asm/linker_vs_tests.txt"
 
-TXL = 0x00002420
+TXL = "txl r2, r3, tex0, r0, r1, r2, r3"
 
 NEAREST_MIP = "nearest-mipmap-nearest"
 LINEAR_MIP = "nearest-mipmap-linear"
