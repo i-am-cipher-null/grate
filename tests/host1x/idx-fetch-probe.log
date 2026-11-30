@@ -1,0 +1,77 @@
+# idx-fetch session on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T22:01:33Z
+# baseline gate first, then the sweep; one process per test
+=== index-base
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas index-base/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas index-base/u16-012: u16-012: mode=ec000000 dp=00200000 ptr_off=8200 gpu=00008200 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+summary: 1 checks, 0 failed
+=== index
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas index/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+ok index/?: allocation 49152 bytes
+ok index/?: region size 16416
+meas index/u16-012: u16-012: mode=ec000000 dp=00200000 ptr_off=8200 gpu=00008200 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-201: u16-201: mode=ec000000 dp=00200000 ptr_off=8210 gpu=00008210 idx=020000 000100 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-120: u16-120: mode=ec000000 dp=00200000 ptr_off=8218 gpu=00008218 idx=010002 000000 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-rep0: u16-rep0: mode=ec000000 dp=00200000 ptr_off=8228 gpu=00008228 idx=000000 000000 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-rep2: u16-rep2: mode=ec000000 dp=00200000 ptr_off=8230 gpu=00008230 idx=020000 000200 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-shared: u16-shared: mode=ec000000 dp=00500000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=13675 bbox x 64..191 y 48..175 A=ff85f87a B=ff04f903 C=fff90403 D=ff16f4e9 E=fffff400 r=788 g=6826 b=6046
+meas index/u8-012: u8-012: mode=dc000000 dp=00200000 ptr_off=8220 gpu=00008220 idx=000102 000000 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-bswap: u16-bswap: mode=ec000000 dp=00200000 ptr_off=8240 gpu=00008240 idx=000000 010002 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-ptr+1: u16-ptr+1: mode=ec000000 dp=00200000 ptr_off=8260 gpu=00008260 idx=000001 000200 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-ptr+2: u16-ptr+2: mode=ec000000 dp=00200000 ptr_off=8280 gpu=00008280 idx=000001 000200 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-off1: u16-off1: mode=ec000000 dp=00200001 ptr_off=82a0 gpu=000082a0 idx=ee0101 020103 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-off2: u16-off2: mode=ec000000 dp=00200002 ptr_off=82c0 gpu=000082c0 idx=eeee01 010201 drawn=2080 bbox x 128..191 y 48..174 A=ff7f7f7f B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-count2: u16-count2: mode=ec000000 dp=00100000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-count3: u16-count3: mode=ec000000 dp=00200000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-count4: u16-count4: mode=ec000000 dp=00300000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-count5: u16-count5: mode=ec000000 dp=00400000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-count6: u16-count6: mode=ec000000 dp=00500000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=13675 bbox x 64..191 y 48..175 A=ff85f87a B=ff04f903 C=fff90403 D=ff16f4e9 E=fffff400 r=788 g=6826 b=6046
+summary: 3 checks, 0 failed
+=== done
+# idx-fetch session 2 (record 257 collinear, colour-swap control)
+=== index-base
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas index-base/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas index-base/u16-012: u16-012: mode=ec000000 dp=00200000 ptr_off=8200 gpu=00008200 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+summary: 1 checks, 0 failed
+=== index
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas index/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+ok index/?: allocation 49152 bytes
+ok index/?: region size 16416
+meas index/u16-012: u16-012: mode=ec000000 dp=00200000 ptr_off=8200 gpu=00008200 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-201: u16-201: mode=ec000000 dp=00200000 ptr_off=8210 gpu=00008210 idx=020000 000100 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-120: u16-120: mode=ec000000 dp=00200000 ptr_off=8218 gpu=00008218 idx=010002 000000 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-rep0: u16-rep0: mode=ec000000 dp=00200000 ptr_off=8228 gpu=00008228 idx=000000 000000 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-rep2: u16-rep2: mode=ec000000 dp=00200000 ptr_off=8230 gpu=00008230 idx=020000 000200 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-shared: u16-shared: mode=ec000000 dp=00500000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=13675 bbox x 64..191 y 48..175 A=ff85f87a B=ff04f903 C=fff90403 D=ff16f4e9 E=fffff400 r=788 g=6826 b=6046
+meas index/u8-012: u8-012: mode=dc000000 dp=00200000 ptr_off=8220 gpu=00008220 idx=000102 000000 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-bswap: u16-bswap: mode=ec000000 dp=00200000 ptr_off=8240 gpu=00008240 idx=000000 010002 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-ptr+1: u16-ptr+1: mode=ec000000 dp=00200000 ptr_off=8260 gpu=00008260 idx=000001 000200 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-ptr+2: u16-ptr+2: mode=ec000000 dp=00200000 ptr_off=8280 gpu=00008280 idx=000001 000200 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-off1: u16-off1: mode=ec000000 dp=00200001 ptr_off=82a0 gpu=000082a0 idx=ee0101 020103 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-off2: u16-off2: mode=ec000000 dp=00200002 ptr_off=82c0 gpu=000082c0 idx=eeee01 010201 drawn=2080 bbox x 128..191 y 48..174 A=ff7f7f7f B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-count2: u16-count2: mode=ec000000 dp=00100000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0
+meas index/u16-count3: u16-count3: mode=ec000000 dp=00200000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-count4: u16-count4: mode=ec000000 dp=00300000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-count5: u16-count5: mode=ec000000 dp=00400000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730
+meas index/u16-count6: u16-count6: mode=ec000000 dp=00500000 ptr_off=82e0 gpu=000082e0 idx=000001 000200 drawn=13675 bbox x 64..191 y 48..175 A=ff85f87a B=ff04f903 C=fff90403 D=ff16f4e9 E=fffff400 r=788 g=6826 b=6046
+meas index/ctl-swap: ctl-swap: mode=ec000000 dp=00200000 ptr_off=8200 gpu=00008200 idx=000001 000200 drawn=8192 bbox x 64..191 y 48..174 A=ff05f803 B=ff0403f9 C=fff90304 D=11111111 E=11111111 r=2730 g=2710 b=2730
+summary: 3 checks, 0 failed

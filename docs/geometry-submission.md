@@ -426,6 +426,94 @@ corresponding fetches and stores.
 |-----:|:--|
 | 0..31 | memory base address of the index buffer |
 
+## 3.1 Index fetch (measured, partially unresolved)
+
+The index buffer is read through the byte address in `0x121`. One draw had to
+reproduce the known-good triangle before anything else was read, and it did:
+`drawn=8192`, bbox x 64..191 y 48..174, corner samples `f8`/`f9`, channel counts
+r=2710 g=2730 b=2730. The tests use one partitioned allocation, so no index can
+fetch unallocated data:
+
+| Region | Offset | Size |
+|:--|--:|--:|
+| position records, 1026 x 16 bytes | `0x0000` | `0x4020` |
+| colour records, 1026 x 16 bytes | `0x4100` | `0x4020` |
+| index data | `0x8200` | `0x0100` |
+
+**U8 and U16 both decode, and U8 is byte-based.** `DRAW_PARAMS 0xec000000`
+(index mode 2) and `0xdc000000` (mode 1) with the same `[0,1,2]` triangle give
+identical readback - 8192 pixels, same bbox, same corners. Mode 1 reads the
+bytes `00 01 02` as three indices.
+
+**An index selects the attribute record of that number.** With indices
+`[0,1,2]`, corner samples name records 0, 1 and 2; exchanging the *colours* of
+records 0 and 1 and re-drawing the same indices moves the corners with the data
+(apex `f803` green, top-left `f903` red), so the corner samples are reading the
+fetched records rather than anything the harness assumes. The index value is
+therefore the `v` of the measured address formula
+`base[n] + offset + v * stride[n]`.
+
+**The index set matters; the index order did not change the result.** The cyclic
+permutations `[2,0,1]` and `[1,2,0]` read back *bit-identically* to `[0,1,2]`,
+where the corner colours should have rotated. This is measured, repeated in two
+sessions, and not explained: the colour-swap control above rules out the
+readback being insensitive to the fetched data, so the insensitivity is in the
+fetch or the pipeline, not in the observation. What selects which record lands
+on which vertex slot is therefore **not established**, and no vertex-order rule
+is documented here. The next experiment is a *set* change rather than a
+permutation - for example `[0,1,3]`, where record 3's position is different.
+
+**Repeated indices.** `[0,0,0]` and `[2,0,2]` are degenerate and draw nothing;
+an expected geometric result, not a failure. The shared-vertex sequence
+`[0,1,2,2,3,4]` draws 13675 pixels over both triangles, and the shared corner
+sample reads `fffff400`, the same record-2 blue as the first triangle, so one
+index value selects one record in both primitives that use it.
+
+**Index count.** With `[0,1,2,2,3,4]` at `0x82e0` the count field gives:
+
+| `DRAW_PRIMITIVES` | elements | drawn |
+|:--|--:|--:|
+| `0x00100000` | 2 | 0 |
+| `0x00200000` | 3 | 8192 |
+| `0x00300000` | 4 | 8192 |
+| `0x00400000` | 5 | 8192 |
+| `0x00500000` | 6 | 13675 |
+
+Two elements are an incomplete triangle and draw nothing; four and five add no
+pixels over three, so trailing incomplete vertices are ignored; six draw the
+second triangle as well. The count is in elements.
+
+**Index pointer alignment.** Pointing `0x121` at `0x8260` with the same six
+bytes written at `0x8261`, and at `0x8280` with them at `0x8282`, drew nothing
+in both cases, so an odd index address does not decode to the same three
+indices. What the misaligned read returned is not isolated.
+
+**Byte order is little-endian, weakly.** The payload `00 00 00 01 00 02` at
+`0x8240` drew nothing. Little-endian that is `[0,256,512]`, three collinear
+points on one screen row, so nothing rasterizes; big-endian it is `[0,1,2]`,
+which would have drawn the 8192-pixel triangle. Consistent with little-endian,
+but the evidence is the absence of a triangle.
+
+**`DRAW_PRIMITIVES` bits 0..19 remain unresolved.** Two discriminators were run
+with the full draw word programmed and the index pointer at the start of each
+region:
+
+| pointer | word | observed |
+|:--|:--|:--|
+| `0x82a0` | `0x00200001` | nothing drawn |
+| `0x82c0` | `0x00200002` | 2080 pixels, bbox x 128..191 y 48..174, apex `7f7f7f` |
+
+Record 257 was placed on record 258's position so the byte candidates are
+collinear: for offset 1 the byte reading yields `[494,513,769]` (nothing) and the
+element reading `[513,769,1025]` (a full triangle), and 0 pixels is consistent
+with the byte reading. For offset 2 the byte reading yields `[257,258,259]`
+(nothing, by the same collinearity) and the element reading `[258,259,260]` (a
+full 8192-pixel triangle); the observed 2080 pixels with record 260's grey at
+the apex matches neither - the apex colour says record 260 was used, the pixel
+count and right-half bbox say the geometry was not that triangle. So the offset
+is not simply "1 byte" or "1 element", and its unit stays **unknown**. It
+reproduces exactly, so it is a real property of the path and not readback noise.
+
 ## 4. Drawing configuration (`0x122`)
 
 How the VPE interprets the input vertices: primitive type and whether an index
