@@ -101,9 +101,16 @@ The fragment assembler is defined by the fragment program parameters, the unifor
 
 #### Parameters
 
-Fragment program parameters must precede the .constants and .asm sections, they are:
-- alu_buffer_size = N, where N is 1..4 - somewhat defines the number of pixel packets (row registers r[i].xyzw) kept in the ALU buffer.
-- pseq_to_dw_exec_nb = N, where N is 0..? - the number of PSEQ instructions executed before the non-NOP DW operation.
+Fragment program parameters must precede the .constants and .asm sections:
+
+- `alu_buffer_size = N`, where N is 1..4, sets the number of consecutive
+  execution batches in an ALU/DW buffer group. It is not the number of ALU
+  packets in a batch. The group behavior and start-word count are described
+  in the [fragment shader ISA](fragment-shader-isa.md#dw-execution-and-batching).
+- `pseq_to_dw_exec_nb = N`, where N is 0..?, records the number of PSEQ
+  instructions executed before the non-NOP DW operation. This is fragment
+  program metadata used by the runtime, not a field in an individual PSEQ
+  instruction.
 
 #### Constants
 
@@ -141,7 +148,12 @@ Here 3 uniforms will be available for a lookup to a shader user:
 
 #### Instructions
 
-The .asm section code section defines the actual fragment program instructions. The instruction starts with the "EXEC" preamble, consists of 5 sub-instructions, each representing the respective stage of the fragment processor pipeline, and ends with the termination semicolon.
+The .asm section defines the fragment program's execution batches. Each
+batch starts with `EXEC` and ends with a semicolon. It contains one PSEQ
+entry, up to three MFU instruction words, one TEX entry, up to three ALU
+packets, and one DW entry. The optional `ALU_COMPLEMENT` value is a separate
+32-bit word associated with the batch. The assembler builds the MFU and ALU
+schedule streams from the number and order of the corresponding entries.
 
 Fragment instruction takes the following form:
 
@@ -176,9 +188,17 @@ Example:
 
 Here all sub-instructions are NOP's.
 
-The instruction schedule allows up to 3 MFU and 3 ALU sub-instructions to be executed in series, as well as skipping them.
+A batch can schedule at most three MFU words and three ALU packets. An MFU
+entry is one 64-bit instruction word. An ALU entry is one four-slot packet;
+each slot is written as `ALU0:` through `ALU3:`. The fourth slot can contain
+embedded constants instead of an ALU operation. Repeating `MFU:` or
+`ALU:` appends another word or packet to that batch. The assembler assigns
+the stream addresses and writes the schedule words; the source syntax does
+not expose independent schedule-address fields.
 
-To execute more than one MFU and/or ALU instruction in series, additional sub-instruction simply should be appended to the respective stage.
+The assembler accepts at most 64 execution batches, 64 MFU words and 64 ALU
+packets in total. These are assembler limits, not a complete statement of
+hardware program-size limits.
 
 Example:
 
@@ -230,24 +250,45 @@ Example:
 
 Here PSEQ/TEX/DW are NOP's, one MFU sub-instruction is scheduled and ALU stage is skipped.
 
-Since not all sub-instructions are known yet, the "OPCODE operands" could be replaced with a raw hex value. The number of the hex words depends on the size of the sub-instruction; for example MFU instruction is 64bit sized, so two hex words, separated by a comma, will be necessary for it.
+A stage entry can be supplied as raw hexadecimal when its structured syntax
+does not expose the required fields. PSEQ, TEX and DW raw entries are one
+32-bit word. MFU and ALU raw entries are 64-bit words written as two
+32-bit values, high word first and low word second. `ALU_COMPLEMENT` takes
+one raw 32-bit value per batch.
 
 Example:
 
 	EXEC
 		MFU:	0x00000000, 0x12345678
+		ALU:
+			ALU0:	0x00000000, 0x12345678
+		ALU_COMPLEMENT: 0x00000000
+		TEX:	0x00000000
+		DW:	0x00000000
 	;
 
-Here the MFU sub-instruction is represented in raw by a two hex values, 0x00000000 is a high 64bit halve and 0x12345678 is low.
+Raw words are passed through without symbolic decoding or field validation.
 
 #### PSEQ sub-instruction
 
-Opcodes are unknown, available only in a hex form.
+The assembler has no structured PSEQ mnemonic. Use a raw 32-bit word or
+`NOP`. The common render-target fetch form documented for AR20 is:
+
+```
+word = 0x00800008 | (N << 16) | (pair << 1)
+```
+
+Here `N` is the render-target index and `pair` is 0 for r0/r1 or 1 for
+r2/r3. For example, `0x00820008` fetches RT2 into r0/r1, while
+`0x0082000a` selects RT2 and r2/r3. This is the observed ordinary-fetch
+form; use raw words for other PSEQ modes. See
+[PSEQ instruction word encoding](fragment-shader-isa.md#pseq-instruction-word-encoding)
+for the fetch-enable, partial-write and addressing behavior.
 
 Example:
 
 	EXEC
-		PSEQ:	0x00000000
+		PSEQ:	0x00820008
 	;
 
 #### MFU sub-instruction
@@ -267,8 +308,17 @@ The special function:
 
 	sfu: OPCODE operand
 
-- OPCODE is one of the MFU special function unit operations. See fragment ISA wiki page for the list of opcodes.
-- operand is a "pixel packet" row register in fp20 format to which the operation will be applied.
+- `OPCODE` is one of the MFU special-function operations listed in the
+  [fragment shader ISA](fragment-shader-isa.md#mfu-instruction-word-encoding).
+- The `rN` operand encodes the six-bit SFU operand selector; it is not always
+  an ordinary row-register reference. Selectors 0..3 address row registers
+  r0..r3 for ordinary row operands. RCP selectors 4..15 include the
+  perspective-denominator and normalization paths described in the ISA
+  reference. For example, `sfu: rcp r4` selects the perspective-denominator
+  input, and `sfu: rcp r10` selects the major-axis normalization operation.
+- PREEX2/EX2, PRESIN/SIN and PRECOS/COS must use the same selector for both
+  steps. The PRE/second-step scheduling and operand-liveness rules are
+  described in the MFU section of the ISA reference.
 
 Multipliers:
 
@@ -283,18 +333,25 @@ Multipliers are evaluated simultaneously: dst0 = srcA * srcB, dst1 = srcC * srcD
 	- dstN - raw destination register value, N  is 0..7
 
 - source registers:
-	- barN - barycentric coefficient, N is 0..1
-	- sfu - result of the SFU operation
-	- rN - current row register, N is 0..3
-	- srcN - raw source register value, N  is 0..7
-	- #1 - constant 1.0
+	- `bar0`, `bar1` - first and second barycentric coefficients
+	- `sfu` - result of the SFU operation
+	- `rN` - current row register, N is 0..3 (FP20)
+	- `srcN` - raw four-bit source selector
+	- `#1` - constant 1.0
+
+The multiplier source selectors are independent of the SFU operand selector.
+In particular, multiplier source `src4` is not SFU operand selector 4,
+and multiplier source `sfu` selects the SFU result.
 
 The fetch and interpolate:
 
 	ipl: mod(tN.fmt), mod(tN.fmt), mod(tN.fmt), mod(tN.fmt)
 
 - tN.fmt - TRAM row N will be read in as one fp20 or two fx10 (fmt), or could be a NOP to skip the read of a row component. The first tN.fmt operand is the TRAM's row "x" component and so on.
-- an optional sat(tN.fmt) saturate modifier could be applied to the operand
+- An optional `sat(tN.fmt)` modifier saturates the fetched value. The
+  parser also accepts `sat(NOP)`: plain `NOP` leaves the corresponding row
+  unchanged, while `sat(NOP)` writes zero, as described in the MFU section
+  of the [fragment shader ISA](fragment-shader-isa.md#mfu-instruction-word-encoding).
 
 Example:
 
@@ -321,17 +378,27 @@ Here a reciprocal operation is applied to the register r1, r1 = 1.0 / r1. Multip
 
 #### TEX sub-instruction
 
-Performs texture sampling, takes the following form:
+The structured syntax supports implicit-LOD sampling and LOD-bias sampling:
 
 	EXEC
-		TEX:	OPCODE rg, ba, texID, s, t, r, lod_bias
+		TEX:	tex rg, ba, texID, s, t, r
+		TEX:	txb rg, ba, texID, s, t, r, lod_bias
 	;
 
-Destination and source registers are current row registers r0-r3. Destination registers "rg" and "ba" receive sampled texture RGBA data in fx10 format, there are two possible variants: "r0, r1" or "r2, r3". Opcodes are TEX or TXB. Sources vary with the opcode, they are: texture sampler ID, texture S, T, R coordinates and LOD bias; there are two possible variants of s,t,r,lod sources: "r0, r1, r2, r3" or "r2, r3, r0, r1".
+Destination and source registers are the row registers r0..r3. The destination
+pair must be either r0/r1 or r2/r3. The coordinates are read as FP20 in one
+of two orders: r0, r1, r2, r3 or r2, r3, r0, r1. The sampled RGBA result is
+written as FX10 halves to the selected destination pair.
 
-TEX opcode:
+The `tex` form leaves both LOD-control bits clear. The texture unit therefore
+uses its derivative-based LOD estimate; no LOD source operand is supplied.
+The `txb` form sets the LOD-bias bit and takes the bias from the fourth
+coordinate-group register.
 
-LOD bias source register must be omitted, as LOD biasing is disabled.
+The structured grammar does not expose the explicit-LOD bit (TEX bit 13).
+Use a raw 32-bit TEX word when explicit LOD or another unexposed TEX field is
+required. Sampler wrapping, filtering and mip state are configured separately
+from the instruction word.
 
 Example:
 
@@ -341,17 +408,16 @@ Example:
 
 Here texture data is sampled into r2,r3 row registers from texture unit #14, "s t r" coordinates are passed via r0,r1,r2 row registers. In result, r2.fx10_low contains red; r2.fx10_high green; r3.fx10_low blue and r3.fx10_high alpha channel components.
 
-TXB opcode:
-
-LOD bias source register must be provided, as LOD biasing is enabled.
-
 Example:
 
 	EXEC
 		TEX:	txb r0, r1, tex3, r0, r1, r2, r3
 	;
 
-Here texture data is sampled into r0,r1 row registers from texture unit #3, "s t r" coordinates are passed via r0,r1,r2 row registers, LOD bias is enabled and passed via row register r3. In result, r2.fx10_low contains red; r2.fx10_high green; r3.fx10_low blue and r3.fx10_high alpha channel components.
+Here texture data is sampled into r0,r1 row registers from texture unit #3.
+The S, T and R coordinates are passed in r0, r1 and r2, and the LOD bias
+is passed in r3. The result is stored in r0.fx10_low (red),
+r0.fx10_high (green), r1.fx10_low (blue) and r1.fx10_high (alpha).
 
 #### ALU sub-instruction
 
@@ -373,8 +439,10 @@ ALU instruction takes the following form:
 	- decrement by 1.0, rX - 1; only affects the fx10 typed rX
 	- negate modifier, -rX (not applicable to rD)
 - optional instruction modifiers are given in parens after the operands:
-	- this - Sets "accumulate this" ALU bit.
-	- other - Sets "accumulate other" ALU bit.
+	- `this` - Sets ALU bit 60 (`recv`): this slot adds the preceding slot's
+  raw result to its accumulator.
+	- `other` - Sets ALU bit 61 (`send`): this slot sends its raw result to
+  the destination slot's accumulator.
 	- eq - rDst result "equal to 0" ? 1.0 : 0.0.
 	- gt - rDst result "greater than 0" ? 1.0 : 0.0.
 	- ge - rDst result "greater or equal to 0" ? 1.0 : 0.0.
@@ -383,10 +451,16 @@ ALU instruction takes the following form:
 	- /2 - rDst result divided by 2.
 	- sat - rDst result is clamped to 0..1.
 
+These modifiers select the packet-local `recv`/`send` accumulation paths;
+they do not select the group-scoped `alu0..alu3` result-forwarding latches.
+See [Result accumulation](fragment-shader-isa.md#result-accumulation).
+
 ALU registers:
 - rN - ALU buffer row register, N is 0..15 (4 registers per row)
-- gN - General purpose register, N is 0..8
-- aluN - ALUN result register, N is 0..3
+- `gN` - General-purpose register, N is 0..7
+- `aluN` - ALU result register, N is 0..3; this is a slot-result
+  forwarding path, not a general-purpose storage register. See
+  [ALU result registers](fragment-shader-isa.md#result-accumulation).
 - immN - ALU3 immediate constant, N is 0..2
 - lp - Low precision register, the "lp" form is used only for the destination register, while source registers uses "#0" or "#1" form. When rD is set to #1, it's enable bit is unset, making rD 1.0 effectively.
 - uN - Uniform register, N is 0..31
@@ -425,13 +499,26 @@ Example:
 
 #### DW sub-instruction
 
-Performs data store to a specified render target. There is only one STORE opcode which takes the following form:
+The structured syntax supports ordinary render-target writes and the stencil
+write form:
 
 	EXEC
 		DW:	store rtX, rA, rB
+		DW:	store stencil
 	;
 
-The content of the source registers rA-rB will be stored to the render target X. The registers values are interpreted as four fx10, i.e. RGBA color. The "rA,rB" are either "r0,r1" or "r2,r3" row registers, render target X is 0-15.
+For an ordinary store, `rA,rB` must be either r0/r1 or r2/r3. The selected
+pair supplies four FX10 components in RGBA order. The structured ordinary
+store emits write mode 1 and render-target class 2; it does not expose the
+class field as a parameter. The stencil form selects RT2 and sets the stencil
+write bit.
+
+The ISA also documents write modes 0 (NOP), 2 (single-register spill) and 3
+(multi-register spill), plus other render-target classes. These forms are
+not available through structured DW syntax. Use `DW: 0x........` to encode
+them or to control other raw fields. See
+[DW instruction word encoding](fragment-shader-isa.md#dw-instruction-word-encoding)
+for the mode, class and batching behavior.
 
 Example:
 
@@ -462,17 +549,33 @@ There is only one LINK instruction, which takes the following form:
 	- fx10.l - 10bit fixed point float, the low halve of the TRAM component 
 	- fx10.h - 10bit fixed point float, the high halve of the TRAM component 
 	- NOP - the TRAM component is "skipped", i.e. unaffected by the LINK operation
-- mod - interpolation modifiers, given in parens:
-	- dis - interpolation disable
-- tramN.swizzle - the TRAM row N, where N is 0..15 and destination components swizzle is "xyzw"
-- exportM - the exported vertex register M, where M is 0..15
-- z - optional modifier, used to pass .z component to the fragment program (select VEC4.x = VEC4.z) 
+- mod - component modifiers, given in parentheses; modifiers can be combined:
+	- `cw` - component is constant across the rasterization width
+	- `cl` - component is constant across the rasterization length
+	- `dis` - disable interpolation for the component
+- `tramN.swizzle` - TRAM row N, where N is 0..15; the four swizzle
+  letters select the destination component for each source export component
+- `exportM` - the M-th enabled vertex export, not necessarily vertex
+  register M. If exports 0 and 7 are enabled, `export1` selects the
+  export sourced from vertex register 7.
+- `(z)` - selects the special VEC4.x = VEC4.z LINK mode. This is not the
+  ordinary path for fragment depth. To provide clip-space z and w for
+  `gl_FragCoord.z`, use the ordinary four-component position-export copy
+  (for example, four FP20 columns to `tramN.xyzw`) and fetch the resulting
+  components through IPL. See [Shader Linking](shader-linking.md).
+
+The structured LINK grammar exposes only the `cw`, `cl` and `dis`
+component modifiers. It has no raw-word form and does not expose the
+per-component across-point fields shown in [Shader Linking](shader-linking.md).
+A program that needs those fields requires an extension to the linker
+assembler or a separate LINK encoder. 
 
 Example:
 
 	LINK fp20, NOP, fp20 (dis), fx10.h, tram0.ywzx, export1
 
-Here the content of the VEC4 vertex export register 1 copied to the TRAM row 0, so that:
+Here `export1` means the second enabled export. Its four source components
+are mapped independently to the TRAM row 0 as follows:
 - export1.x => converted to fp20 => copied to the tram0.y
 - export1.y => skipped => the content of tram0.w is not altered
 - export1.z => converted to fp20 => copied to the tram0.z and interpolation parameter "interpolation disable" is set for the the tram0.z
