@@ -229,6 +229,9 @@ struct draw_cfg {
 	uint32_t col_mode;
 	uint32_t draw_params;
 	unsigned count;
+	unsigned index_off;      /* offset of the index buffer in the attributes BO */
+	uint32_t draw_word;      /* DRAW_PRIMITIVES, when draw_word_valid is set */
+	int draw_word_valid;
 	const uint32_t *vs;
 	struct host1x_bo *pos_bo;
 	struct host1x_bo *col_bo;
@@ -425,9 +428,10 @@ static void build_job_cfg(const struct draw_cfg *cfg)
 
 	/* Index buffer, draw configuration and element count. */
 	push_incr(0x121, 3);
-	push_reloc(gr3d->attributes, INDEX_OFF);
+	push_reloc(gr3d->attributes,
+		   cfg->index_off ? cfg->index_off : INDEX_OFF);
 	push(cfg->draw_params);
-	push(COUNT_WORD(cfg->count));
+	push(cfg->draw_word_valid ? cfg->draw_word : COUNT_WORD(cfg->count));
 
 	push_imm(0xe27, 0x02);
 
@@ -1884,6 +1888,312 @@ struct test {
 	void (*run)(void);
 };
 
+/*
+ * Indexed vertex fetch.
+ *
+ * One allocation, explicitly partitioned: position records at 0x0000, colour
+ * records at 0x4100 and index data at 0x8200, each region 0x4020 bytes for
+ * 1026 records of 16 bytes. Records 0..1025 are all initialised, so no index
+ * the tests use can fetch unallocated data, and the record for an index is
+ * whatever the index names.
+ */
+#define IPOS_OFF	0x0000
+#define ICOL_OFF	0x4100
+#define IIDX_OFF	0x8200
+#define IREC_SIZE	16
+#define IREC_COUNT	1026
+#define IREGION_SIZE	(IREC_COUNT * IREC_SIZE)
+#define IATTR_SIZE	0x9000
+
+/* Sample points inside the candidate corners, in the measured screen space. */
+#define SAMPLE_A_X	128
+#define SAMPLE_A_Y	172
+#define SAMPLE_B_X	66
+#define SAMPLE_B_Y	49
+#define SAMPLE_C_X	189
+#define SAMPLE_C_Y	49
+#define SAMPLE_D_X	186
+#define SAMPLE_D_Y	170
+#define SAMPLE_E_X	69
+#define SAMPLE_E_Y	170
+
+static void ipos(unsigned rec, float x, float y, float z, float w)
+{
+	float v[4] = { x, y, z, w };
+
+	if (rec >= IREC_COUNT ||
+	    IPOS_OFF + (rec + 1) * IREC_SIZE > ICOL_OFF) {
+		check(0, "position record %u out of range", rec);
+		return;
+	}
+	memcpy((uint8_t *) gr3d->attributes->ptr + IPOS_OFF + rec * IREC_SIZE,
+	       v, IREC_SIZE);
+}
+
+static void icol(unsigned rec, uint32_t r, uint32_t g, uint32_t b, uint32_t a)
+{
+	uint32_t v[4] = { r, g, b, a };
+
+	if (rec >= IREC_COUNT ||
+	    ICOL_OFF + (rec + 1) * IREC_SIZE > IIDX_OFF) {
+		check(0, "colour record %u out of range", rec);
+		return;
+	}
+	memcpy((uint8_t *) gr3d->attributes->ptr + ICOL_OFF + rec * IREC_SIZE,
+	       v, IREC_SIZE);
+}
+
+/* Saturated vertex colours, easy to name from a corner sample. */
+#define CRED	0x3f800000, 0x00000000, 0x00000000, 0x3f800000
+#define CGREEN	0x00000000, 0x3f800000, 0x00000000, 0x3f800000
+#define CBLUE	0x00000000, 0x00000000, 0x3f800000, 0x3f800000
+#define CYELLOW	0x3f800000, 0x3f800000, 0x00000000, 0x3f800000
+#define CCYAN	0x00000000, 0x3f800000, 0x3f800000, 0x3f800000
+#define CMAGENTA 0x3f800000, 0x00000000, 0x3f800000, 0x3f800000
+#define CORANGE	0x3f800000, 0x3f000000, 0x00000000, 0x3f800000
+#define CVIOLET	0x3f000000, 0x00000000, 0x3f800000, 0x3f800000
+#define CAZURE	0x00000000, 0x3f000000, 0x3f800000, 0x3f800000
+#define CGREY	0x3f000000, 0x3f000000, 0x3f000000, 0x3f800000
+
+/* 0.5,-0.5,0.5,-0.5 is the known-good triangle; the top half is the second. */
+static void write_index_records(void)
+{
+	unsigned i;
+
+	/* Every record starts as a copy of record 0, which is in bounds. */
+	for (i = 0; i < IREC_COUNT; i++) {
+		ipos(i, 0.0f, 0.5f, 0.0f, 1.0f);
+		icol(i, CRED);
+	}
+
+	/* Known-good triangle. */
+	ipos(0, 0.0f, 0.5f, 0.0f, 1.0f);
+	ipos(1, -0.5f, -0.5f, 0.0f, 1.0f);
+	ipos(2, 0.5f, -0.5f, 0.0f, 1.0f);
+	icol(0, CRED);
+	icol(1, CGREEN);
+	icol(2, CBLUE);
+
+	/* Second triangle sharing record 2: (0.5,-0.5), (0.5,0.5), (-0.5,0.5). */
+	ipos(3, 0.5f, 0.5f, 0.0f, 1.0f);
+	ipos(4, -0.5f, 0.5f, 0.0f, 1.0f);
+	icol(3, CYELLOW);
+	icol(4, CCYAN);
+
+	/* Byte-order discriminator: triangle (0, 256, 512). */
+	ipos(256, 0.5f, 0.5f, 0.0f, 1.0f);
+	icol(256, CMAGENTA);
+	ipos(512, -0.5f, 0.5f, 0.0f, 1.0f);
+	icol(512, CORANGE);
+
+	/* Byte-offset candidate: triangle (257, 258, 259), record 260 beside it. */
+	/*
+	 * Record 257 sits on record 258's position, so the byte-offset candidate
+	 * [257,258,259] of the offset-2 discriminator is collinear and draws
+	 * nothing, while the element candidate [258,259,260] is a full triangle.
+	 * The two readings then differ in pixel count, not only in colours.
+	 */
+	ipos(257, -0.5f, -0.5f, 0.0f, 1.0f);
+	ipos(258, -0.5f, -0.5f, 0.0f, 1.0f);
+	ipos(259, 0.5f, -0.5f, 0.0f, 1.0f);
+	ipos(260, 0.0f, 0.5f, 0.0f, 1.0f);
+	icol(257, CYELLOW);
+	icol(258, CCYAN);
+	icol(259, CMAGENTA);
+	icol(260, CGREY);
+
+	/* Element-offset candidate: triangle (513, 769, 1025). */
+	ipos(513, 0.0f, 0.5f, 0.0f, 1.0f);
+	ipos(769, -0.5f, -0.5f, 0.0f, 1.0f);
+	ipos(1025, 0.5f, -0.5f, 0.0f, 1.0f);
+	icol(513, CORANGE);
+	icol(769, CVIOLET);
+	icol(1025, CAZURE);
+}
+
+static void iwrite(unsigned rel, const unsigned char *bytes, unsigned n,
+		   const char *what)
+{
+	if (IIDX_OFF + rel + n > IATTR_SIZE || n > 0x100) {
+		check(0, "%s outside the index area", what);
+		return;
+	}
+
+	memcpy((uint8_t *) gr3d->attributes->ptr + IIDX_OFF + rel, bytes, n);
+}
+
+/* The five sample points: the known-good corners plus the lower two. */
+static void sample5(uint32_t out[5])
+{
+	out[0] = pixel_at(SAMPLE_A_X, SAMPLE_A_Y);
+	out[1] = pixel_at(SAMPLE_B_X, SAMPLE_B_Y);
+	out[2] = pixel_at(SAMPLE_C_X, SAMPLE_C_Y);
+	out[3] = pixel_at(SAMPLE_D_X, SAMPLE_D_Y);
+	out[4] = pixel_at(SAMPLE_E_X, SAMPLE_E_Y);
+}
+
+static void index_draw(const char *label, unsigned ptr_rel,
+		       uint32_t draw_params,
+		       uint32_t draw_word, const unsigned char *index)
+{
+	struct draw_cfg cfg;
+	struct scan_result s;
+	struct bbox b;
+	uint32_t v[5];
+	unsigned long addr;
+
+	current_case = label;
+
+	known_good_cfg(&cfg);
+	cfg.pos_off = IPOS_OFF;
+	cfg.pos_mode = MODE(0xd, 4, IREC_SIZE);
+	cfg.col_off = ICOL_OFF;
+	cfg.col_mode = MODE(0xd, 4, IREC_SIZE);
+	cfg.index_off = IIDX_OFF + ptr_rel;
+	cfg.draw_params = draw_params;
+	cfg.draw_word = draw_word;
+	cfg.draw_word_valid = 1;
+	cfg.count = (draw_word >> 20) + 1;
+
+	/*
+	 * Health check and submission through the established path. The index
+	 * pointer is a raw relocation at the region's own offset, so nothing
+	 * in this measurement goes through the driver's index setup.
+	 */
+	if (addressing_draw(&cfg, &s, v, label) < 0)
+		return;
+
+	sample5(v);
+	surface_bbox(&b);
+	addr = gr3d->attributes->offset + cfg.index_off;
+	MEAS("%s: mode=%08x dp=%08x ptr_off=%03x gpu=%08lx idx=%02x%02x%02x "
+	     "%02x%02x%02x drawn=%u bbox x %u..%u y %u..%u A=%08x B=%08x "
+	     "C=%08x D=%08x E=%08x r=%u g=%u b=%u", label, cfg.draw_params,
+	     cfg.draw_word, cfg.index_off, addr, index[0], index[1],
+	     index[2], index[3], index[4], index[5], s.drawn, b.minx,
+	     b.maxx, b.miny, b.maxy, v[0], v[1], v[2], v[3], v[4], s.red,
+	     s.green, s.blue);
+}
+
+/* Index areas, per the assignment's byte layout. */
+static const unsigned char idx_u16_base[6] = { 0x00, 0x00, 0x01, 0x00,
+					       0x02, 0x00 };
+static const unsigned char idx_u8_base[3] = { 0x00, 0x01, 0x02 };
+static const unsigned char idx_bswap[6] = { 0x00, 0x00, 0x00, 0x01,
+					    0x00, 0x02 };
+/* [257, 258, 259] if OFFSET is bytes, [513, 769, 1025] if elements. */
+static const unsigned char idx_off1[8] = { 0xee, 0x01, 0x01, 0x02,
+					   0x01, 0x03, 0x01, 0x04 };
+/* [257, 258, 259] in bytes, [258, 259, 260] in elements. */
+static const unsigned char idx_off2[10] = { 0xee, 0xee, 0x01, 0x01, 0x02,
+					    0x01, 0x03, 0x01, 0x04, 0x01 };
+static const unsigned char idx_count[12] = { 0x00, 0x00, 0x01, 0x00, 0x02, 0x00,
+					     0x02, 0x00, 0x03, 0x00, 0x04, 0x00 };
+static const unsigned char idx_perm_a[6] = { 0x02, 0x00, 0x00, 0x00,
+					     0x01, 0x00 };
+static const unsigned char idx_perm_b[6] = { 0x01, 0x00, 0x02, 0x00,
+					     0x00, 0x00 };
+static const unsigned char idx_rep0[6] = { 0x00, 0x00, 0x00, 0x00,
+					   0x00, 0x00 };
+static const unsigned char idx_rep2[6] = { 0x02, 0x00, 0x00, 0x00,
+					   0x02, 0x00 };
+
+#define U16PARAMS	0xec000000
+#define U8PARAMS	0xdc000000
+#define DP3		0x00200000
+
+/* The baseline gate on its own: layout, records and the U16 [0,1,2] draw. */
+static void test_index_base(void)
+{
+	uint8_t *attr = gr3d->attributes->ptr;
+	unsigned i;
+
+	MEAS("layout: bo=%u bytes pos=%04x..%04x col=%04x..%04x idx=%04x..%04x "
+	     "records=%u", (unsigned) gr3d->attributes->size, IPOS_OFF,
+	     IPOS_OFF + IREGION_SIZE - 1, ICOL_OFF, ICOL_OFF + IREGION_SIZE - 1,
+	     IIDX_OFF, IIDX_OFF + 0xff, IREC_COUNT);
+
+	if (gr3d->attributes->size < IATTR_SIZE || IREGION_SIZE != 0x4020) {
+		check(0, "layout %u bytes, region %u",
+		      (unsigned) gr3d->attributes->size, IREGION_SIZE);
+		return;
+	}
+
+	fill_bo(gr3d->attributes, SENTINEL_F32);
+	write_index_records();
+	for (i = 0; i < 0x100; i++)
+		attr[IIDX_OFF + i] = 0x00;
+	iwrite(0x00, idx_u16_base, sizeof(idx_u16_base), "u16 baseline");
+
+	index_draw("u16-012", 0x00, U16PARAMS, DP3, idx_u16_base);
+}
+
+static void test_index(void)
+{
+	uint8_t *attr = gr3d->attributes->ptr;
+	unsigned i;
+
+	/* Layout, logged once so the log carries the addresses used. */
+	MEAS("layout: bo=%u bytes pos=%04x..%04x col=%04x..%04x idx=%04x..%04x "
+	     "records=%u", (unsigned) gr3d->attributes->size, IPOS_OFF,
+	     IPOS_OFF + IREGION_SIZE - 1, ICOL_OFF, ICOL_OFF + IREGION_SIZE - 1,
+	     IIDX_OFF, IIDX_OFF + 0xff, IREC_COUNT);
+
+	check(gr3d->attributes->size >= IATTR_SIZE, "allocation %u bytes",
+	      (unsigned) gr3d->attributes->size);
+	check(IREGION_SIZE == 0x4020, "region size %u", IREGION_SIZE);
+	if (gr3d->attributes->size < IATTR_SIZE || IREGION_SIZE != 0x4020)
+		return;
+
+	fill_bo(gr3d->attributes, SENTINEL_F32);
+	write_index_records();
+
+	/* Unused index bytes decode as index 0, never as an out-of-range value. */
+	for (i = 0; i < 0x100; i++)
+		attr[IIDX_OFF + i] = 0x00;
+
+	iwrite(0x00, idx_u16_base, sizeof(idx_u16_base), "u16 baseline");
+	iwrite(0x20, idx_u8_base, sizeof(idx_u8_base), "u8 baseline");
+	iwrite(0x40, idx_bswap, sizeof(idx_bswap), "u16 byte order");
+	iwrite(0x61, idx_u16_base, sizeof(idx_u16_base), "u16 ptr+1");
+	iwrite(0x82, idx_u16_base, sizeof(idx_u16_base), "u16 ptr+2");
+	iwrite(0xa0, idx_off1, sizeof(idx_off1), "draw offset 1");
+	iwrite(0xc0, idx_off2, sizeof(idx_off2), "draw offset 2");
+	iwrite(0xe0, idx_count, sizeof(idx_count), "count sequence");
+	iwrite(0x10, idx_perm_a, sizeof(idx_perm_a), "permutation a");
+	iwrite(0x18, idx_perm_b, sizeof(idx_perm_b), "permutation b");
+	iwrite(0x28, idx_rep0, sizeof(idx_rep0), "repeat zero");
+	iwrite(0x30, idx_rep2, sizeof(idx_rep2), "repeat two");
+
+	index_draw("u16-012", 0x00, U16PARAMS, DP3, idx_u16_base);
+	index_draw("u16-201", 0x10, U16PARAMS, DP3, idx_perm_a);
+	index_draw("u16-120", 0x18, U16PARAMS, DP3, idx_perm_b);
+	index_draw("u16-rep0", 0x28, U16PARAMS, DP3, idx_rep0);
+	index_draw("u16-rep2", 0x30, U16PARAMS, DP3, idx_rep2);
+	index_draw("u16-shared", 0xe0, U16PARAMS, 0x00500000, idx_count);
+	index_draw("u8-012", 0x20, U8PARAMS, DP3, idx_u8_base);
+	index_draw("u16-bswap", 0x40, U16PARAMS, DP3, idx_bswap);
+	index_draw("u16-ptr+1", 0x60, U16PARAMS, DP3, idx_u16_base);
+	index_draw("u16-ptr+2", 0x80, U16PARAMS, DP3, idx_u16_base);
+	index_draw("u16-off1", 0xa0, U16PARAMS, 0x00200001, idx_off1);
+	index_draw("u16-off2", 0xc0, U16PARAMS, 0x00200002, idx_off2);
+	index_draw("u16-count2", 0xe0, U16PARAMS, 0x00100000, idx_count);
+	index_draw("u16-count3", 0xe0, U16PARAMS, 0x00200000, idx_count);
+	index_draw("u16-count4", 0xe0, U16PARAMS, 0x00300000, idx_count);
+	index_draw("u16-count5", 0xe0, U16PARAMS, 0x00400000, idx_count);
+	index_draw("u16-count6", 0xe0, U16PARAMS, 0x00500000, idx_count);
+
+	/*
+	 * Control for the permutation result: the same indices with the colours of
+	 * records 0 and 1 exchanged. If the corner samples move here, the sampling
+	 * does see the fetched records, so a permutation that does not move them
+	 * says something about index order rather than about the readback.
+	 */
+	icol(0, CGREEN);
+	icol(1, CRED);
+	index_draw("ctl-swap", 0x00, U16PARAMS, DP3, idx_u16_base);
+}
+
 static const struct test tests[] = {
 	{ "stock", test_stock },
 	{ "baseline", test_baseline },
@@ -1895,6 +2205,8 @@ static const struct test tests[] = {
 	{ "first", test_first },
 	{ "align", test_align },
 	{ "interleave", test_interleave },
+	{ "index-base", test_index_base },
+	{ "index", test_index },
 	{ "calibration", test_calibration },
 	{ "comp-f32", test_comp_f32 },
 	{ "comp-u8n", test_comp_u8n },
