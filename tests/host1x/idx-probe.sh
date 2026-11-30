@@ -14,6 +14,12 @@
 # Usage:
 #   sh tests/host1x/idx-probe.sh build
 #   sh tests/host1x/idx-probe.sh run [test ...]      (default: every test)
+#   sh tests/host1x/idx-probe.sh run nonindexed      (non-indexed session)
+#
+# `run nonindexed` is the recorded non-indexed vertex-selection session: its
+# gate runs first and stops the session if the non-indexed FIRST=0 draw does
+# not reproduce the indexed REF0, and it writes tests/host1x/nonindexed-probe.log
+# instead of idx-probe.log. The earlier logs are never rewritten.
 #
 # `run` with no arguments is the recorded session: it writes
 # tests/host1x/idx-probe.log and exits nonzero if a check failed. Each test
@@ -90,6 +96,13 @@ PY
 
 run()
 {
+	session=idx
+	gate=
+	if [ "${1:-}" = nonindexed ]; then
+		session=nonindexed
+		shift
+	fi
+
 	if [ ! -x "$probe" ]; then
 		echo "missing $probe; run: sh $0 build" >&2
 		exit 1
@@ -99,15 +112,26 @@ run()
 		# The library's own job and the harness baseline come first:
 		# they establish that this submission path still reproduces the
 		# known-good picture before any format result is recorded.
-		set -- stock baseline calibration \
-		       comp-f32 comp-u8n \
-		       ubyte ubyte-norm ubyte-norm-sweep \
-		       sbyte sbyte-norm sbyte-norm-sweep \
-		       ushort ushort-norm sshort sshort-norm \
-		       sshort-norm-transitions ushort-norm-transitions \
-		       uint uint-norm sint sint-norm \		       fixed16 float32 float16 \
-		       sample fill-position fill-formats \
-		       stride offset first align interleave
+		if [ "$session" = nonindexed ]; then
+			log="$here/nonindexed-probe.log"
+			gate=nonindexed-base
+			set -- nonindexed-refs nonindexed-base \
+			       nonindexed-first nonindexed-offset \
+			       nonindexed-combo nonindexed-ptrs \
+			       nonindexed-count nonindexed-idxptr
+		else
+			log="$here/idx-probe.log"
+			set -- stock baseline calibration \
+			       comp-f32 comp-u8n \
+			       ubyte ubyte-norm ubyte-norm-sweep \
+			       sbyte sbyte-norm sbyte-norm-sweep \
+			       ushort ushort-norm sshort sshort-norm \
+			       sshort-norm-transitions ushort-norm-transitions \
+			       uint uint-norm sint sint-norm \
+			       fixed16 float32 float16 \
+			       sample fill-position fill-formats \
+			       stride offset first align interleave
+		fi
 	recorded=1
 	else
 		recorded=0
@@ -142,6 +166,10 @@ run()
 		*)
 			echo "FAIL $test: probe exited $rc"
 			status=1
+			if [ -n "$gate" ] && [ "$test" = "$gate" ]; then
+				echo "FAIL $test: gate failed, stopping the session"
+				break
+			fi
 			;;
 		esac
 	done

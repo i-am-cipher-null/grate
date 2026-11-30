@@ -1196,9 +1196,8 @@ static struct host1x_bo *separate;
  * orders: only this one gives a triangle with no background pixel inside a
  * scanline, every other order leaves several hundred holes.
  */
-static uint32_t pixel_at(unsigned x, unsigned y)
+static uint32_t pixel_in(const uint8_t *base, unsigned x, unsigned y)
 {
-	uint8_t *base = (uint8_t *) (target->bo->ptr + target->bo->offset);
 	unsigned tiles_per_row = target->width / 16;
 	unsigned px = x % 16, py = y % 16;
 	unsigned long off;
@@ -1208,6 +1207,12 @@ static uint32_t pixel_at(unsigned x, unsigned y)
 	off += (unsigned long) (py % 4) * 16 + (px % 4) * 4;
 
 	return *(uint32_t *) (base + off);
+}
+
+static uint32_t pixel_at(unsigned x, unsigned y)
+{
+	return pixel_in((uint8_t *) (target->bo->ptr + target->bo->offset),
+			x, y);
 }
 
 /*
@@ -2433,6 +2438,755 @@ static void test_idx_offset(void)
 	index_draw("D6-u8-off2", 0x20, U8PARAMS, 0x00200002, idx_c_u8);
 }
 
+/* ------------------------------------------------------------------ */
+/* Non-indexed vertex selection                                        */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Non-indexed draws keep the known-good attribute configuration and change
+ * only DRAW_PARAMS.INDEX_MODE (bits 28..29) to 0. Every other high bit is the
+ * one the indexed baseline measured.
+ */
+#define NONIDXPARAMS	0xcc000000
+
+#define INDEX_MODE_OF(w)	(((w) >> 28) & 3u)
+#define FIRST_OF(w)		((w) & 0x00ffffffu)
+#define OFFSET_OF(w)		((w) & 0x000fffffu)
+#define COUNT_OF(w)		(((w) >> 20) + 1u)
+
+/*
+ * The assignment's record table. Records 0..2 are the known-good baseline
+ * records (write_index_records writes them unchanged), records 3..6 make the
+ * five consecutive three-vertex sequences non-degenerate, and 256..258 repeat
+ * the positions of 0..2 with different colours so FIRST = 256 stays
+ * recognisable as geometry as well as as colour.
+ */
+static void write_nonindexed_records(void)
+{
+	write_index_records();
+
+	ipos(3, 0.78f, -0.70f, 0.0f, 1.0f);
+	ipos(4, 0.92f, 0.55f, 0.0f, 1.0f);
+	ipos(5, 0.72f, 0.90f, 0.0f, 1.0f);
+	ipos(6, 0.35f, 0.20f, 0.0f, 1.0f);
+	/* Distinct saturated colours, none of them the colour of 0..2. */
+	 icol(3, CYELLOW);
+	 icol(4, CCYAN);
+	 icol(5, CMAGENTA);
+	 icol(6, CORANGE);
+
+	/* Same positions as records 0..2, different colours. */
+	ipos(256, 0.0f, 0.5f, 0.0f, 1.0f);
+	ipos(257, -0.5f, -0.5f, 0.0f, 1.0f);
+	ipos(258, 0.5f, -0.5f, 0.0f, 1.0f);
+	 icol(256, CVIOLET);
+	 icol(257, CAZURE);
+	 icol(258, CGREY);
+}
+
+static const uint16_t nidx_012[3] = { 0, 1, 2 };
+static const uint16_t nidx_123[3] = { 1, 2, 3 };
+static const uint16_t nidx_234[3] = { 2, 3, 4 };
+static const uint16_t nidx_345[3] = { 3, 4, 5 };
+static const uint16_t nidx_456[3] = { 4, 5, 6 };
+static const uint16_t nidx_hi[3] = { 256, 257, 258 };
+static const uint16_t nidx_desc[3] = { 5, 4, 3 };
+static const uint16_t nidx_six[6] = { 0, 1, 2, 3, 4, 5 };
+
+/* Little-endian U16 index payload, at rel bytes into the index area. */
+static void iwrite_u16(unsigned rel, const uint16_t *idx, unsigned n,
+		       const char *what)
+{
+	unsigned char buf[16];
+	unsigned i;
+
+	if (n > ARRAY_SIZE(buf) / 2) {
+		check(0, "%s: %u indices do not fit", what, n);
+		return;
+	}
+
+	for (i = 0; i < n; i++) {
+		buf[2 * i] = idx[i] & 0xff;
+		buf[2 * i + 1] = idx[i] >> 8;
+	}
+	iwrite(rel, buf, 2 * n, what);
+}
+
+/* Fixed index slots, so every non-indexed case keeps the same pointer. */
+#define NI_REF0	0x00
+#define NI_REF1	0x10
+#define NI_REF2	0x20
+#define NI_REF3	0x30
+#define NI_REF4	0x40
+#define NI_REF256 0x50
+#define NI_REF543 0x60
+#define NI_REF6	0x70
+
+/*
+ * The records every case below can select, as the raw words the fetch reads.
+ * Logged once per process so the log carries the input data, not only the
+ * offsets that name it.
+ */
+static void dump_nonindexed_records(void)
+{
+	static const unsigned recs[] = { 0, 1, 2, 3, 4, 5, 6, 256, 257, 258 };
+	const uint8_t *pos = (const uint8_t *) gr3d->attributes->ptr + IPOS_OFF;
+	const uint8_t *col = (const uint8_t *) gr3d->attributes->ptr + ICOL_OFF;
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(recs); i++) {
+		const uint32_t *p = (const uint32_t *)
+			(pos + (unsigned long) recs[i] * IREC_SIZE);
+		const uint32_t *c = (const uint32_t *)
+			(col + (unsigned long) recs[i] * IREC_SIZE);
+
+		MEAS("record %u: pos=%08x %08x %08x %08x "
+		     "col=%08x %08x %08x %08x", recs[i], p[0], p[1], p[2],
+		     p[3], c[0], c[1], c[2], c[3]);
+	}
+}
+
+static int nonindexed_setup(void)
+{
+	if (!index_ready())
+		return 0;
+
+	write_nonindexed_records();
+	dump_nonindexed_records();
+	iwrite_u16(NI_REF0, nidx_012, 3, "REF0");
+	iwrite_u16(NI_REF1, nidx_123, 3, "REF1");
+	iwrite_u16(NI_REF2, nidx_234, 3, "REF2");
+	iwrite_u16(NI_REF3, nidx_345, 3, "REF3");
+	iwrite_u16(NI_REF4, nidx_456, 3, "REF4");
+	iwrite_u16(NI_REF256, nidx_hi, 3, "REF256");
+	iwrite_u16(NI_REF543, nidx_desc, 3, "REF543");
+	iwrite_u16(NI_REF6, nidx_six, 6, "REF6");
+
+	return 1;
+}
+
+struct vsig {
+	unsigned drawn;
+	struct bbox b;
+	uint32_t v[5];
+	uint64_t hash;
+};
+
+#define MAX_REFS	8
+static struct {
+	const char *name;
+	struct vsig sig;
+} refs[MAX_REFS];
+static unsigned ref_count;
+static unsigned submissions;
+
+static void ref_clear(void)
+{
+	ref_count = 0;
+}
+
+/*
+ * The whole readback as one 64-bit FNV-1a value. Two draws that match here,
+ * in pixel count and in bounding box, have produced the same surface; the
+ * index-pointer experiment additionally memcmps the saved bytes.
+ */
+static uint64_t surface_hash(void)
+{
+	const uint8_t *p = target->bo->ptr + target->bo->offset;
+	size_t n = (size_t) target->pitch * target->height;
+	uint64_t h = 1469598103934665603ull;
+	size_t i;
+
+	HOST1X_BO_INVALIDATE(target->bo, target->bo->offset, n);
+
+	for (i = 0; i < n; i++) {
+		h ^= p[i];
+		h *= 1099511628211ull;
+	}
+
+	return h;
+}
+
+static uint8_t surface_snap[TARGET_WIDTH * TARGET_HEIGHT * 4];
+
+static size_t surface_bytes(void)
+{
+	return (size_t) target->pitch * target->height;
+}
+
+static void surface_save(void)
+{
+	size_t n = surface_bytes();
+
+	if (n != sizeof(surface_snap)) {
+		check(0, "surface %u bytes, snapshot %u", (unsigned) n,
+		      (unsigned) sizeof(surface_snap));
+		return;
+	}
+
+	HOST1X_BO_INVALIDATE(target->bo, target->bo->offset, n);
+	memcpy(surface_snap, target->bo->ptr + target->bo->offset, n);
+}
+
+static int surface_same(void)
+{
+	size_t n = surface_bytes();
+
+	if (n != sizeof(surface_snap))
+		return 0;
+
+	HOST1X_BO_INVALIDATE(target->bo, target->bo->offset, n);
+
+	return !memcmp(surface_snap, target->bo->ptr + target->bo->offset, n);
+}
+
+/*
+ * Lists the pixels in which the current surface differs from the saved one, so
+ * that a same-count, same-bbox but different-hash result is a located set of
+ * pixels rather than an unexplained digest.
+ */
+static void surface_diff(const char *label)
+{
+	unsigned x, y, n = 0;
+
+	for (y = 0; y < target->height; y++) {
+		for (x = 0; x < target->width; x++) {
+			uint32_t got = pixel_at(x, y);
+			uint32_t want = pixel_in(surface_snap, x, y);
+
+			if (got == want)
+				continue;
+
+			if (n < 8)
+				MEAS("%s: pixel %u,%u got %08x want %08x",
+				     label, x, y, got, want);
+			n++;
+		}
+	}
+
+	MEAS("%s: %u of %u pixels differ", label, n,
+	     target->width * target->height);
+}
+
+/*
+ * One submission through the established path. pos_delta and col_delta are
+ * byte adjustments to the two attribute pointers; index_rel and idx only
+ * describe the index buffer, which stays populated in non-indexed mode so the
+ * experiment can show whether it is read at all.
+ */
+static int vsig_draw(const char *label, uint32_t params, uint32_t draw_word,
+		     unsigned index_rel, int pos_delta, int col_delta,
+		     const uint16_t *idx, unsigned nidx, struct vsig *out)
+{
+	struct draw_cfg cfg;
+	struct scan_result s;
+	unsigned long addr;
+	uint8_t pb[8];
+	char idxbuf[80];
+	unsigned used = 0, i;
+
+	current_case = label;
+
+	known_good_cfg(&cfg);
+	cfg.pos_off = IPOS_OFF + pos_delta;
+	cfg.pos_mode = MODE(0xd, 4, IREC_SIZE);
+	cfg.col_off = ICOL_OFF + col_delta;
+	cfg.col_mode = MODE(0xd, 4, IREC_SIZE);
+	cfg.index_off = IIDX_OFF + index_rel;
+	cfg.draw_params = params;
+	cfg.draw_word = draw_word;
+	cfg.draw_word_valid = 1;
+	cfg.count = COUNT_OF(draw_word);
+
+	for (i = 0; i < 5; i++)
+		out->v[i] = 0;
+	memset(&out->b, 0, sizeof(out->b));
+	out->drawn = 0;
+	out->hash = 0;
+
+	if (addressing_draw(&cfg, &s, out->v, label) < 0)
+		return -1;
+
+	submissions++;
+	sample5(out->v);
+	surface_bbox(&out->b);
+	out->drawn = s.drawn;
+	out->hash = surface_hash();
+
+	addr = gr3d->attributes->offset + cfg.index_off;
+	memcpy(pb, (uint8_t *) gr3d->attributes->ptr + cfg.index_off, 8);
+
+	idxbuf[0] = '\0';
+	for (i = 0; i < nidx; i++)
+		used += snprintf(idxbuf + used, sizeof(idxbuf) - used, "%s%u",
+				 i ? "," : "", idx[i]);
+
+	MEAS("mode=%08x im=%u first=%u dp=%08x count=%u off=%u "
+	     "pos=%04x:%08x col=%04x:%08x idxptr=%04x gpu=%08lx "
+	     "pb=%02x%02x%02x%02x%02x%02x%02x%02x idx=[%s] "
+	     "drawn=%u bbox x %u..%u y %u..%u A=%08x B=%08x C=%08x "
+	     "D=%08x E=%08x r=%u g=%u b=%u hash=%016llx",
+	     params, INDEX_MODE_OF(params), FIRST_OF(params), draw_word,
+	     COUNT_OF(draw_word), OFFSET_OF(draw_word), cfg.pos_off,
+	     cfg.pos_mode, cfg.col_off, cfg.col_mode, cfg.index_off, addr,
+	     pb[0], pb[1], pb[2], pb[3], pb[4], pb[5], pb[6], pb[7],
+	     idxbuf, out->drawn, out->b.minx, out->b.maxx, out->b.miny,
+	     out->b.maxy, out->v[0], out->v[1], out->v[2], out->v[3], out->v[4],
+	     s.red, s.green, s.blue, (unsigned long long) out->hash);
+
+	return 0;
+}
+
+static int sig_same(const struct vsig *a, const struct vsig *b)
+{
+	return a->hash == b->hash && a->drawn == b->drawn &&
+	       a->b.minx == b->b.minx && a->b.maxx == b->b.maxx &&
+	       a->b.miny == b->b.miny && a->b.maxy == b->b.maxy;
+}
+
+static int ref_keep(const char *name, const struct vsig *out)
+{
+	if (ref_count >= MAX_REFS) {
+		check(0, "reference table full at %s", name);
+		return -1;
+	}
+
+	refs[ref_count].name = name;
+	refs[ref_count].sig = *out;
+	ref_count++;
+
+	return 0;
+}
+
+/* Draws an indexed control and keeps its signature for the comparisons. */
+static int ref_draw(const char *name, uint32_t params, unsigned rel,
+		    int pos_delta, int col_delta, const uint16_t *idx,
+		    unsigned n, struct vsig *out)
+{
+	if (vsig_draw(name, params, DP3, rel, pos_delta, col_delta, idx, n,
+		      out) < 0)
+		return -1;
+
+	return ref_keep(name, out);
+}
+
+/* Same, for a control whose draw word is not the three-vertex DP3. */
+static int ref_draw_word(const char *name, uint32_t params,
+			 uint32_t draw_word, unsigned rel, const uint16_t *idx,
+			 unsigned n, struct vsig *out)
+{
+	if (vsig_draw(name, params, draw_word, rel, 0, 0, idx, n, out) < 0)
+		return -1;
+
+	return ref_keep(name, out);
+}
+
+/* Names of the references this result reproduced, in reference order. */
+static void matched_names(const struct vsig *got, char *buf, size_t len)
+{
+	unsigned i, used = 0;
+
+	buf[0] = '\0';
+	for (i = 0; i < ref_count; i++) {
+		if (sig_same(got, &refs[i].sig))
+			used += snprintf(buf + used, len - used, "%s%s",
+					 used ? "," : "", refs[i].name);
+	}
+
+	if (!used)
+		snprintf(buf, len, "none");
+}
+
+/*
+ * Prints this case against every reference drawn in this process. Which
+ * candidate a configuration selected is the measurement, so a difference from
+ * the expected one is recorded, not failed: only the gate and the setup
+ * invariants are checks. A reference is listed as matching only when pixels,
+ * bounding box and the whole-surface hash all agree.
+ */
+static void compare(const char *label, const struct vsig *got,
+		    const char *expected, const char *note)
+{
+	char buf[240], names[80];
+	unsigned used = 0, i;
+
+	buf[0] = '\0';
+	for (i = 0; i < ref_count; i++) {
+		used += snprintf(buf + used, sizeof(buf) - used, "%s%s:%s",
+				 i ? " " : "", refs[i].name,
+				 sig_same(got, &refs[i].sig) ? "match" : "differ");
+	}
+
+	matched_names(got, names, sizeof(names));
+
+	MEAS("%s: cmp expected=%s %s matched=%s%s%s", label,
+	     expected ? expected : "-", buf, names, note ? " note=" : "",
+	     note ? note : "");
+}
+
+/* Assignment §3: the indexed reference signatures. */
+static void test_nonindexed_refs(void)
+{
+	static const struct {
+		const char *name;
+		unsigned rel;
+		const uint16_t *idx;
+	} ctl[] = {
+		{ "REF0", NI_REF0, nidx_012 },
+		{ "REF1", NI_REF1, nidx_123 },
+		{ "REF2", NI_REF2, nidx_234 },
+		{ "REF3", NI_REF3, nidx_345 },
+		{ "REF4", NI_REF4, nidx_456 },
+		{ "REF256", NI_REF256, nidx_hi },
+	};
+	struct vsig s;
+	unsigned i, j;
+	int distinct = 1;
+
+	if (!nonindexed_setup())
+		return;
+
+	ref_clear();
+	for (i = 0; i < ARRAY_SIZE(ctl); i++) {
+		if (ref_draw(ctl[i].name, U16PARAMS, ctl[i].rel, 0, 0,
+			     ctl[i].idx, 3, &s) < 0)
+			return;
+
+		check(s.drawn > 0, "%s drew %u pixels, bbox x %u..%u y %u..%u",
+		      ctl[i].name, s.drawn, s.b.minx, s.b.maxx, s.b.miny,
+		      s.b.maxy);
+	}
+
+	for (i = 0; i < ref_count; i++) {
+		for (j = i + 1; j < ref_count; j++) {
+			if (sig_same(&refs[i].sig, &refs[j].sig)) {
+				MEAS("reference collision %s == %s",
+				     refs[i].name, refs[j].name);
+				distinct = 0;
+			}
+		}
+	}
+
+	check(distinct, "the %u references are mutually distinct", ref_count);
+	MEAS("health=ok submissions=%u refs=%u", submissions, ref_count);
+}
+
+/*
+ * §4 and §5: the non-indexed baseline gate, then FIRST. FIRST is varied alone,
+ * with the draw offset at zero and the attribute pointers unchanged, and each
+ * result is compared against the indexed control for the records the additive
+ * rule would select.
+ */
+static void test_nonindexed_base(void)
+{
+	struct vsig ref, got;
+	int gate;
+
+	if (!nonindexed_setup())
+		return;
+
+	ref_clear();
+	if (ref_draw("REF0", U16PARAMS, NI_REF0, 0, 0, nidx_012, 3, &ref) < 0)
+		return;
+	surface_save();
+
+	if (vsig_draw("NI-first0", NONIDXPARAMS, DP3, NI_REF0, 0, 0,
+		      nidx_012, 3, &got) < 0)
+		return;
+
+	gate = sig_same(&got, &ref) && surface_same();
+	compare("NI-first0", &got, "REF0", "gate");
+
+	check(gate, "FIRST=0 OFFSET=0 in non-indexed mode reproduces REF0 "
+	      "byte for byte (hash %016llx vs %016llx)",
+	      (unsigned long long) got.hash, (unsigned long long) ref.hash);
+
+	MEAS("health=ok submissions=%u gate=%s", submissions,
+	     gate ? "pass" : "fail");
+}
+
+static void test_nonindexed_first(void)
+{
+	static const struct {
+		const char *name;
+		uint32_t params;
+		const char *ref;
+		unsigned rel;
+		const uint16_t *idx;
+	} cases[] = {
+		{ "FIRST0", 0xcc000000, "REF0", NI_REF0, nidx_012 },
+		{ "FIRST1", 0xcc000001, "REF1", NI_REF1, nidx_123 },
+		{ "FIRST2", 0xcc000002, "REF2", NI_REF2, nidx_234 },
+		{ "FIRST3", 0xcc000003, "REF3", NI_REF3, nidx_345 },
+		{ "FIRST256", 0xcc000100, "REF256", NI_REF256, nidx_hi },
+	};
+	struct vsig s, got;
+	unsigned i;
+
+	if (!nonindexed_setup())
+		return;
+
+	ref_clear();
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		if (ref_draw(cases[i].ref, U16PARAMS, cases[i].rel, 0, 0,
+			     cases[i].idx, 3, &s) < 0)
+			return;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		char names[80];
+
+		if (vsig_draw(cases[i].name, cases[i].params, DP3, NI_REF0, 0, 0,
+			      nidx_012, 3, &got) < 0)
+			return;
+
+		compare(cases[i].name, &got, cases[i].ref, NULL);
+		matched_names(&got, names, sizeof(names));
+		MEAS("FIRST %u -> %s", FIRST_OF(cases[i].params), names);
+	}
+
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §6: DRAW_PRIMITIVES.OFFSET with FIRST held at zero. */
+static void test_nonindexed_offset(void)
+{
+	static const struct {
+		const char *name;
+		uint32_t draw_word;
+		const char *ref;
+		unsigned rel;
+		const uint16_t *idx;
+	} cases[] = {
+		{ "OFFSET0", 0x00200000, "REF0", NI_REF0, nidx_012 },
+		{ "OFFSET1", 0x00200001, "REF1", NI_REF1, nidx_123 },
+		{ "OFFSET2", 0x00200002, "REF2", NI_REF2, nidx_234 },
+	};
+	struct vsig s, got;
+	unsigned i;
+
+	if (!nonindexed_setup())
+		return;
+
+	ref_clear();
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		if (ref_draw(cases[i].ref, U16PARAMS, cases[i].rel, 0, 0,
+			     cases[i].idx, 3, &s) < 0)
+			return;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		char names[80];
+
+		if (vsig_draw(cases[i].name, NONIDXPARAMS, cases[i].draw_word,
+			      NI_REF0, 0, 0, nidx_012, 3, &got) < 0)
+			return;
+
+		compare(cases[i].name, &got, cases[i].ref, NULL);
+		matched_names(&got, names, sizeof(names));
+		MEAS("OFFSET %u -> %s", OFFSET_OF(cases[i].draw_word), names);
+	}
+
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §7: FIRST and OFFSET together. */
+static void test_nonindexed_combo(void)
+{
+	static const struct {
+		const char *name;
+		uint32_t params;
+		uint32_t draw_word;
+		const char *ref;
+		unsigned rel;
+		const uint16_t *idx;
+	} cases[] = {
+		{ "COMBO11", 0xcc000001, 0x00200001, "REF2", NI_REF2, nidx_234 },
+		{ "COMBO21", 0xcc000002, 0x00200001, "REF3", NI_REF3, nidx_345 },
+		{ "COMBO12", 0xcc000001, 0x00200002, "REF3", NI_REF3, nidx_345 },
+	};
+	struct vsig s, got;
+	unsigned i;
+
+	if (!nonindexed_setup())
+		return;
+
+	/*
+	 * REF1..REF4, not only the three candidate references: the measured
+	 * FIRST=0 result makes [1,2,3] a candidate for COMBO11 as well, and a
+	 * table that cannot express it would log a match as "none".
+	 */
+	ref_clear();
+	if (ref_draw("REF1", U16PARAMS, NI_REF1, 0, 0, nidx_123, 3, &s) < 0 ||
+	    ref_draw("REF2", U16PARAMS, NI_REF2, 0, 0, nidx_234, 3, &s) < 0 ||
+	    ref_draw("REF3", U16PARAMS, NI_REF3, 0, 0, nidx_345, 3, &s) < 0 ||
+	    ref_draw("REF4", U16PARAMS, NI_REF4, 0, 0, nidx_456, 3, &s) < 0)
+		return;
+
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		char names[80];
+
+		if (vsig_draw(cases[i].name, cases[i].params, cases[i].draw_word,
+			      NI_REF0, 0, 0, nidx_012, 3, &got) < 0)
+			return;
+
+		compare(cases[i].name, &got, cases[i].ref, NULL);
+		matched_names(&got, names, sizeof(names));
+		MEAS("first=%u offset=%u -> %s", FIRST_OF(cases[i].params),
+		     OFFSET_OF(cases[i].draw_word), names);
+	}
+
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/*
+ * §8: FIRST against the byte-granular attribute pointer adjustments. The
+ * asymmetric case is the one that separates a vertex number shared by both
+ * attributes from a position-only adjustment.
+ */
+static void test_nonindexed_ptrs(void)
+{
+	struct vsig ref0, ref1, ref2, ref0c, base, first, shift, combined, asym;
+
+	if (!nonindexed_setup())
+		return;
+
+	/*
+	 * REF0C is the indexed control for the asymmetric case: records 0,1,2
+	 * for position, with the colour pointer one record further on, so that
+	 * positions come from 0,1,2 and colours from 1,2,3.
+	 */
+	ref_clear();
+	if (ref_draw("REF0", U16PARAMS, NI_REF0, 0, 0, nidx_012, 3, &ref0) < 0 ||
+	    ref_draw("REF1", U16PARAMS, NI_REF1, 0, 0, nidx_123, 3, &ref1) < 0 ||
+	    ref_draw("REF2", U16PARAMS, NI_REF2, 0, 0, nidx_234, 3, &ref2) < 0 ||
+	    ref_draw("REF0C", U16PARAMS, NI_REF0, 0, 16, nidx_012, 3,
+		     &ref0c) < 0)
+		return;
+
+	if (vsig_draw("PTR_BASE", NONIDXPARAMS, DP3, NI_REF0, 0, 0,
+		      nidx_012, 3, &base) < 0 ||
+	    vsig_draw("PTR_FIRST", 0xcc000001, DP3, NI_REF0, 0, 0,
+		      nidx_012, 3, &first) < 0 ||
+	    vsig_draw("PTR_SHIFT", NONIDXPARAMS, DP3, NI_REF0, 16, 16,
+		      nidx_012, 3, &shift) < 0 ||
+	    vsig_draw("PTR_COMBINED", 0xcc000001, DP3, NI_REF0, 16, 16,
+		      nidx_012, 3, &combined) < 0 ||
+	    vsig_draw("PTR_ASYM", 0xcc000001, DP3, NI_REF0, 0, 16,
+		      nidx_012, 3, &asym) < 0)
+		return;
+
+	compare("PTR_BASE", &base, "REF0", NULL);
+	compare("PTR_FIRST", &first, "REF1", NULL);
+	compare("PTR_SHIFT", &shift, "REF1", NULL);
+	compare("PTR_COMBINED", &combined, "REF2", NULL);
+	compare("PTR_ASYM", &asym, "REF0C",
+		"REF0 would mean the colour pointer offset did not apply");
+
+	MEAS("PTR_FIRST vs PTR_SHIFT: %s (hash %016llx vs %016llx)",
+	     sig_same(&first, &shift) ? "identical" : "different",
+	     (unsigned long long) first.hash, (unsigned long long) shift.hash);
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §9: draw counts one through six, with FIRST and OFFSET at zero. */
+static void test_nonindexed_count(void)
+{
+	static const struct {
+		const char *name;
+		unsigned count;
+		uint32_t draw_word;
+		const char *ref;
+	} cases[] = {
+		{ "COUNT1", 1, 0x00000000, NULL },
+		{ "COUNT2", 2, 0x00100000, NULL },
+		{ "COUNT3", 3, 0x00200000, "REF0" },
+		{ "COUNT4", 4, 0x00300000, "REF0" },
+		{ "COUNT5", 5, 0x00400000, "REF0" },
+		{ "COUNT6", 6, 0x00500000, "REF6" },
+	};
+	struct vsig ref0, ref6, cnt[6];
+	unsigned i;
+
+	if (!nonindexed_setup())
+		return;
+
+	ref_clear();
+	if (ref_draw("REF0", U16PARAMS, NI_REF0, 0, 0, nidx_012, 3, &ref0) < 0)
+		return;
+	if (ref_draw_word("REF6", U16PARAMS, 0x00500000, NI_REF6, nidx_six, 6,
+			  &ref6) < 0)
+		return;
+	surface_save();
+
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		char names[80];
+
+		if (vsig_draw(cases[i].name, NONIDXPARAMS,
+			      cases[i].draw_word, NI_REF0, 0, 0, nidx_012, 3,
+			      &cnt[i]) < 0)
+			return;
+
+		compare(cases[i].name, &cnt[i], cases[i].ref, NULL);
+		matched_names(&cnt[i], names, sizeof(names));
+		MEAS("count %u -> %s", cases[i].count, names);
+	}
+
+	if (!sig_same(&cnt[5], &ref6))
+		surface_diff("COUNT6-vs-REF6");
+
+	/* Counts 1 and 2 cannot complete a triangle. */
+	for (i = 0; i < 2; i++)
+		MEAS("COUNT%u: drawn=%u bbox x %u..%u y %u..%u %s", i + 1,
+		     cnt[i].drawn, cnt[i].b.minx, cnt[i].b.maxx, cnt[i].b.miny,
+		     cnt[i].b.maxy, cnt[i].drawn ? "non-empty" : "empty");
+
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §10: the index buffer must not select the non-indexed vertices. */
+static void test_nonindexed_idxptr(void)
+{
+	struct vsig ref0, ref543, a, b;
+	int same;
+
+	if (!nonindexed_setup())
+		return;
+
+	ref_clear();
+	if (ref_draw("REF0", U16PARAMS, NI_REF0, 0, 0, nidx_012, 3, &ref0) < 0)
+		return;
+	if (ref_draw("REF543", U16PARAMS, NI_REF543, 0, 0, nidx_desc, 3,
+		     &ref543) < 0)
+		return;
+
+	if (vsig_draw("NI-ptr-012", NONIDXPARAMS, DP3, NI_REF0, 0, 0,
+		      nidx_012, 3, &a) < 0)
+		return;
+	surface_save();
+
+	if (vsig_draw("NI-ptr-543", NONIDXPARAMS, DP3, NI_REF543, 0, 0,
+		      nidx_desc, 3, &b) < 0)
+		return;
+
+	same = surface_same();
+
+	compare("NI-ptr-012", &a, "REF0", NULL);
+	compare("NI-ptr-543", &b, "REF0",
+		"the index pointer moved but the same records must be used");
+	MEAS("NI-ptr-012 vs NI-ptr-543: %s (memcmp %s, hash %016llx vs %016llx)",
+	     sig_same(&a, &b) ? "identical" : "different",
+	     same ? "equal" : "unequal", (unsigned long long) a.hash,
+	     (unsigned long long) b.hash);
+
+	check(sig_same(&a, &b) && same,
+	      "the two index buffers produce the same non-indexed surface");
+	check(!sig_same(&b, &ref543),
+	      "the [5,4,3] index buffer did not select REF543");
+
+	MEAS("health=ok submissions=%u", submissions);
+}
+
 static const struct test tests[] = {
 	{ "stock", test_stock },
 	{ "baseline", test_baseline },
@@ -2447,6 +3201,14 @@ static const struct test tests[] = {
 	{ "idx-align", test_idx_align },
 	{ "idx-byteorder", test_idx_order },
 	{ "idx-offset", test_idx_offset },
+	{ "nonindexed-refs", test_nonindexed_refs },
+	{ "nonindexed-base", test_nonindexed_base },
+	{ "nonindexed-first", test_nonindexed_first },
+	{ "nonindexed-offset", test_nonindexed_offset },
+	{ "nonindexed-combo", test_nonindexed_combo },
+	{ "nonindexed-ptrs", test_nonindexed_ptrs },
+	{ "nonindexed-count", test_nonindexed_count },
+	{ "nonindexed-idxptr", test_nonindexed_idxptr },
 	{ "index-base", test_index_base },
 	{ "index", test_index },
 	{ "calibration", test_calibration },
