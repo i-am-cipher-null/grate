@@ -43,6 +43,8 @@ import csv
 import json
 import pathlib
 
+from asm_syntax import tex_instruction
+
 TEMPLATE = "tests/grate/asm/tex_probe.in"
 OUT = "tests/grate/asm_characterize.tex.json"
 
@@ -64,7 +66,7 @@ def variant(name, s="0.5", t="0.5", r="0.0", lod="0.0",
             args=None, env=None):
     replace = {
         "S_CONST": s, "T_CONST": t, "R_CONST": r, "L_CONST": lod,
-        "TEX0_SLOT": tex0, "TEX1_SLOT": tex1,
+        "TEX0_SLOT": tex_instruction(tex0), "TEX1_SLOT": tex_instruction(tex1),
         "STORE_SLOT": store,
     }
     for index in range(4):

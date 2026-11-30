@@ -33,7 +33,7 @@
 					"@DW1@": "store rt4, r0, r1",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt1, r0, r1"
+					"@FETCH@": "fetch rt1, r0, r1"
 				}
 			},
 			"environment": {
@@ -51,7 +51,7 @@
 					"@DW1@": "store rt4, r0, r1",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt4, r0, r1"
+					"@FETCH@": "fetch rt4, r0, r1"
 				}
 			},
 			"environment": {
@@ -69,7 +69,7 @@
 					"@DW1@": "store rt1, r0, r1",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt1, r0, r1"
+					"@FETCH@": "fetch rt1, r0, r1"
 				}
 			},
 			"environment": {
@@ -87,7 +87,7 @@
 					"@DW1@": "store rt1, r0, r1",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt4, r0, r1"
+					"@FETCH@": "fetch rt4, r0, r1"
 				}
 			},
 			"environment": {
@@ -105,7 +105,7 @@
 					"@DW1@": "store rt1, r0, r1",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt1, r0, r1"
+					"@FETCH@": "fetch rt1, r0, r1"
 				}
 			},
 			"environment": {
@@ -123,7 +123,7 @@
 					"@DW1@": "store rt1, r0, r1",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt4, r0, r1"
+					"@FETCH@": "fetch rt4, r0, r1"
 				}
 			},
 			"environment": {
@@ -141,7 +141,7 @@
 					"@DW1@": "NOP",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt1, r0, r1"
+					"@FETCH@": "fetch rt1, r0, r1"
 				}
 			},
 			"environment": {
@@ -159,7 +159,7 @@
 					"@DW1@": "NOP",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt4, r0, r1"
+					"@FETCH@": "fetch rt4, r0, r1"
 				}
 			},
 			"environment": {
@@ -177,7 +177,7 @@
 					"@DW1@": "NOP",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt4, r0, r1"
+					"@FETCH@": "fetch rt4, r0, r1"
 				}
 			},
 			"environment": {
@@ -195,7 +195,7 @@
 					"@DW1@": "NOP",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt1, r0, r1"
+					"@FETCH@": "fetch rt1, r0, r1"
 				}
 			},
 			"environment": {
@@ -213,7 +213,7 @@
 					"@DW1@": "store rt1, r0, r1",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt1, r0, r1"
+					"@FETCH@": "fetch rt1, r0, r1"
 				}
 			},
 			"environment": {
@@ -231,7 +231,7 @@
 					"@DW1@": "store rt4, r0, r1",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt4, r0, r1"
+					"@FETCH@": "fetch rt4, r0, r1"
 				}
 			},
 			"environment": {
@@ -249,7 +249,7 @@
 					"@DW1@": "NOP",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt1, r0, r1"
+					"@FETCH@": "fetch rt1, r0, r1"
 				}
 			},
 			"environment": {
@@ -267,7 +267,7 @@
 					"@DW1@": "NOP",
 					"@DW2@": "store rt1, r0, r1",
 					"@DW3@": "NOP",
-					"@FETCH@": "load rt4, r0, r1"
+					"@FETCH@": "fetch rt4, r0, r1"
 				}
 			},
 			"environment": {

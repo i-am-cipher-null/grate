@@ -34,7 +34,7 @@ EXEC
 	DW:	NOP
 ;
 EXEC
-	PSEQ:	0x00830008
+	PSEQ:	fetch rt3, r0, r1
 	DW:	NOP
 ;
 EXEC

@@ -74,7 +74,7 @@ STORE_PAIR = {
     5: "store rt5, r2, r3",
 }
 DEPTH = "store rt0, r0, r1 class 1"
-FETCH = {target: f"load rt{target}, r0, r1" for target in (1, 4, 5)}
+FETCH = {target: f"fetch rt{target}, r0, r1" for target in (1, 4, 5)}
 READBACK = "store rt1, r0, r1"
 
 ENVIRONMENT = {

@@ -29,7 +29,7 @@
 			"fs": "tests/grate/asm/pseq_spill.in",
 			"replace": {
 				"fs": {
-					"FETCH_WORD": "0x00840008",
+					"FETCH_WORD": "fetch rt4, r0, r1",
 					"FINAL_WORD": "NOP",
 					"STORE_WORD": "store rt1, r0, r1"
 				}
@@ -61,7 +61,7 @@
 			"fs": "tests/grate/asm/pseq_spill.in",
 			"replace": {
 				"fs": {
-					"FETCH_WORD": "0x00800008",
+					"FETCH_WORD": "fetch rt0, r0, r1",
 					"FINAL_WORD": "NOP",
 					"STORE_WORD": "store rt1, r0, r1"
 				}
@@ -302,7 +302,7 @@
 			"replace": {
 				"fs": {
 					"FETCH_WORD": "0x01000008",
-					"FINAL_WORD": "0x00840008",
+					"FINAL_WORD": "fetch rt4, r0, r1",
 					"STORE_WORD": "store rt1, r0, r1"
 				}
 			},
@@ -318,7 +318,7 @@
 			"replace": {
 				"fs": {
 					"FETCH_WORD": "0x01800008",
-					"FINAL_WORD": "0x00840008",
+					"FINAL_WORD": "fetch rt4, r0, r1",
 					"STORE_WORD": "store rt1, r0, r1"
 				}
 			},
@@ -334,7 +334,7 @@
 			"replace": {
 				"fs": {
 					"FETCH_WORD": "NOP",
-					"FINAL_WORD": "0x00840008",
+					"FINAL_WORD": "fetch rt4, r0, r1",
 					"STORE_WORD": "store rt1, r0, r1"
 				}
 			},

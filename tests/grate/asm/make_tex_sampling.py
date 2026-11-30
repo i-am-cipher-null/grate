@@ -40,6 +40,8 @@ import csv
 import json
 import pathlib
 
+from asm_syntax import tex_instruction
+
 OUT = "tests/grate/asm_characterize.tex_sampling.json"
 
 VS_MOV = "tests/grate/asm/vs_mov.txt"
@@ -75,7 +77,7 @@ def probe(name, *, s, t, r="0.0", lod="0.0", tex=TEX, store=STORE,
                 "T_CONST": t,
                 "R_CONST": r,
                 "L_CONST": lod,
-                "TEX0_SLOT": f"0x{tex:08X}",
+                "TEX0_SLOT": tex_instruction(tex),
                 "TEX1_SLOT": NOP,
                 "X0_SLOT": NOP,
                 "X1_SLOT": NOP,

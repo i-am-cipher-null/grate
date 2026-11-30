@@ -122,7 +122,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -151,7 +151,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -180,7 +180,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "store rt5, r2, r3",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -209,7 +209,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x0085000A",
+					"PSEQ_SLOT": "fetch rt5, r2, r3",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r2, r3"
 				}
@@ -238,7 +238,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00810008",
+					"PSEQ_SLOT": "fetch rt1, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -266,7 +266,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00830008",
+					"PSEQ_SLOT": "fetch rt3, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -295,7 +295,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00830008",
+					"PSEQ_SLOT": "fetch rt3, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -325,7 +325,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00830008",
+					"PSEQ_SLOT": "fetch rt3, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -355,7 +355,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -385,7 +385,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -415,7 +415,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -445,7 +445,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -475,7 +475,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -505,7 +505,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}
@@ -534,7 +534,7 @@
 					"B1_SLOT": "\t\tALU1:\tMAD  r0.*h,  u1,  #1,  #0",
 					"B2_SLOT": "\t\tALU2:\tMAD  r1.l*,  u2,  #1,  #0",
 					"B3_SLOT": "\t\tALU3:\tMAD  r1.*h,  u3,  #1,  #0",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"STORE_C_SLOT": "NOP",
 					"STORE3_SLOT": "store rt4, r0, r1"
 				}

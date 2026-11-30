@@ -59,6 +59,8 @@ import csv
 import json
 import pathlib
 
+from asm_syntax import dw_instruction
+
 TEMPLATE = "tests/grate/asm/dw_fields.in"
 OUT = "tests/grate/asm_characterize.dw_fields.json"
 VS = "tests/grate/asm/vs_mov.txt"
@@ -76,7 +78,7 @@ def word(value):
 VARIANTS = [
     ("prefill-only", NOP,
      "batch 1 stores nothing: the prefill pattern 0x44332211 is what survives"),
-    ("all", word(BASE),
+    ("all", dw_instruction(BASE),
      "the plain store replaces all four bytes of the prefill"),
     ("group-6-9", word(BASE | 0x3C0),
      "bits 6..9 as a group of four"),

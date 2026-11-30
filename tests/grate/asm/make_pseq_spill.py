@@ -45,6 +45,8 @@ import csv
 import json
 import pathlib
 
+from asm_syntax import pseq_instruction
+
 TEMPLATE = "tests/grate/asm/pseq_spill.in"
 OUT = "tests/grate/asm_characterize.pseq_spill.json"
 VS = "tests/grate/asm/vs_mov.txt"
@@ -100,7 +102,7 @@ VARIANTS = [
 
 
 def word(value):
-    return f"0x{value:08X}"
+    return pseq_instruction(value)
 
 
 def variants():

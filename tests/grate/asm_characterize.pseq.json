@@ -49,7 +49,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt1, r0, r1",
-					"PSEQ_SLOT": "load rt1, r0, r1",
+					"PSEQ_SLOT": "fetch rt1, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}
@@ -61,7 +61,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt1, r0, r1",
-					"PSEQ_SLOT": "0x0081000A",
+					"PSEQ_SLOT": "fetch rt1, r2, r3",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "store rt1, r2, r3"
 				}
@@ -73,7 +73,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt1, r0, r1",
-					"PSEQ_SLOT": "0x0081000A",
+					"PSEQ_SLOT": "fetch rt1, r2, r3",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}
@@ -85,7 +85,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt1, r0, r1",
-					"PSEQ_SLOT": "0x00810008",
+					"PSEQ_SLOT": "fetch rt1, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "store rt1, r2, r3"
 				}
@@ -97,7 +97,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt3, r0, r1",
-					"PSEQ_SLOT": "0x00830008",
+					"PSEQ_SLOT": "fetch rt3, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}
@@ -112,7 +112,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt4, r0, r1",
-					"PSEQ_SLOT": "0x00840008",
+					"PSEQ_SLOT": "fetch rt4, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}
@@ -127,7 +127,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt5, r0, r1",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}
@@ -142,7 +142,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt5, r0, r1",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}
@@ -157,7 +157,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt5, r0, r1",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}
@@ -173,7 +173,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt5, r0, r1",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}
@@ -189,7 +189,7 @@
 			"replace": {
 				"fs": {
 					"DW0_SLOT": "store rt5, r0, r1",
-					"PSEQ_SLOT": "0x00850008",
+					"PSEQ_SLOT": "fetch rt5, r0, r1",
 					"DW2_SLOT": "store rt1, r0, r1",
 					"DW3_SLOT": "NOP"
 				}

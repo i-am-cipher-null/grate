@@ -65,6 +65,8 @@ import csv
 import json
 import pathlib
 
+from asm_syntax import pseq_instruction
+
 TEMPLATE_A = "tests/grate/asm/pseq_split_a.in"
 TEMPLATE_B = "tests/grate/asm/pseq_split_b.in"
 TEMPLATE_C = "tests/grate/asm/pseq_split_c.in"
@@ -125,7 +127,7 @@ def draw_b(fetch, store):
     return substitute(TEMPLATE_B, {
         "B0_SLOT": PATTERN_B[0], "B1_SLOT": PATTERN_B[1],
         "B2_SLOT": PATTERN_B[2], "B3_SLOT": PATTERN_B[3],
-        "FETCH_WORD": f"0x{fetch:08X}" if isinstance(fetch, int) else fetch,
+        "FETCH_WORD": pseq_instruction(fetch),
         "STORE_B_SLOT": store,
     })
 
@@ -141,7 +143,7 @@ def same_draw_replacement(fetch, store):
         "STORE0_SLOT": "store rt5, r0, r1",
         "B0_SLOT": PATTERN_B[0], "B1_SLOT": PATTERN_B[1],
         "B2_SLOT": PATTERN_B[2], "B3_SLOT": PATTERN_B[3],
-        "PSEQ_SLOT": f"0x{fetch:08X}",
+        "PSEQ_SLOT": pseq_instruction(fetch),
         "STORE_C_SLOT": NOP,
         "STORE3_SLOT": store,
     }

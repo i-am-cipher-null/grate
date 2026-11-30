@@ -46,6 +46,8 @@ import csv
 import json
 import pathlib
 
+from asm_syntax import tex_instruction
+
 OUT = "tests/grate/asm_characterize.tex_deriv.json"
 FS = "tests/grate/asm/tex_deriv.in"
 FS_CONST = "tests/grate/asm/tex_probe.in"
@@ -86,7 +88,7 @@ def probe(name, *, scale, size="64x64", env=None, note="", mipmap=True,
                 "P0A_SLOT": "NOP",
                 "P0B_SLOT": "NOP",
                 "LEVEL": "0.0",
-                "TEXWORD": f"0x{tex:08X}",
+                "TEXWORD": tex_instruction(tex),
                 "STORE": STORE,
             },
         },
@@ -114,7 +116,7 @@ def const_probe(name, *, s, t, lod, env, note=""):
                 "T_CONST": t,
                 "R_CONST": "0.0",
                 "L_CONST": lod,
-                "TEX0_SLOT": f"0x{TXL:08X}",
+                "TEX0_SLOT": tex_instruction(TXL),
                 "TEX1_SLOT": "NOP",
                 "X0_SLOT": "NOP",
                 "X1_SLOT": "NOP",

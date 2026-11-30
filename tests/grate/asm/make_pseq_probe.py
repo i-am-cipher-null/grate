@@ -36,6 +36,8 @@ import csv
 import json
 import pathlib
 
+from asm_syntax import pseq_instruction
+
 TEMPLATE = "tests/grate/asm/pseq_probe.in"
 OUT = "tests/grate/asm_characterize.pseq.json"
 
@@ -48,12 +50,12 @@ FETCH_RT1 = 0x00810008
 A8_WORD = 0x00850008
 
 
-def variant(name, pseq, dw0=STORE01, dw2=STORE01, dw3=NOP, env=None):
+def variant(name, pseq, dw0=STORE01, dw2=STORE01, dw3=NOP, env=None,\n            raw_pseq=False):
     entry = {
         "name": name,
         "replace": {"fs": {
             "DW0_SLOT": dw0,
-            "PSEQ_SLOT": pseq,
+            "PSEQ_SLOT": pseq_instruction(pseq, preserve_raw=raw_pseq),
             "DW2_SLOT": dw2,
             "DW3_SLOT": dw3,
         }},
@@ -66,8 +68,8 @@ def variant(name, pseq, dw0=STORE01, dw2=STORE01, dw3=NOP, env=None):
 def variants():
     out = [
         variant("ctl-nofetch", NOP),
-        variant("ctl-fetch", f"0x{FETCH_RT1:08X}"),
-        variant("ctl-mnemonic", "load rt1, r0, r1"),
+        variant("ctl-fetch", FETCH_RT1, raw_pseq=True),
+        variant("ctl-mnemonic", "fetch rt1, r0, r1"),
 
         # Destination pair. With bit 1 set the fetch lands in r2/r3, so the
         # r2/r3 store reads A and the r0/r1 store still reads B. Without the

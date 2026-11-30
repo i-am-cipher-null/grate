@@ -45,6 +45,8 @@ import csv
 import json
 import pathlib
 
+from asm_syntax import pseq_instruction
+
 TEMPLATE = "tests/grate/asm/pseq_addr.in"
 OUT = "tests/grate/asm_characterize.pseq_addr.json"
 VS = "tests/grate/asm/vs_scale_offset.txt"
@@ -125,7 +127,7 @@ def variant(name, *, enc=TAG, b_pattern=True, pseq=None, source="rt5",
                 "B1_SLOT": blines[1],
                 "B2_SLOT": blines[2],
                 "B3_SLOT": blines[3],
-                "PSEQ_SLOT": NOP if pseq is None else f"0x{pseq:08X}",
+                "PSEQ_SLOT": NOP if pseq is None else pseq_instruction(pseq),
                 "STORE_C_SLOT": store_c,
                 "STORE3_SLOT": store3,
             },

@@ -34,7 +34,7 @@ EXEC
 	DW:	NOP
 ;
 EXEC
-	PSEQ:	0x0085000A
+	PSEQ:	fetch rt5, r2, r3
 	DW:	NOP
 ;
 EXEC

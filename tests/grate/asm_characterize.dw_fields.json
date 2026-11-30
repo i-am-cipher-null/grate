@@ -40,7 +40,7 @@
 			"fs": "tests/grate/asm/dw_fields.in",
 			"replace": {
 				"fs": {
-					"TEST_WORD": "0x00028005"
+					"TEST_WORD": "store rt1, r2, r3"
 				}
 			},
 			"expected_note": "the plain store replaces all four bytes of the prefill",
