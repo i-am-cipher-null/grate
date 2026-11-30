@@ -1,0 +1,330 @@
+# gr2d-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T17:02:20Z
+Hardware	: Toshiba AC100 / Dynabook AZ
+ii  nvidia-tegra                          16.3-0ubuntu2                              armhf        NVIDIA binary Xorg driver for Tegra2 (ventana) GPUs.
+=== control
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   control/control/library-clear: -> 11223344 (want 11223344)
+summary: 1 checks, 0 failed
+=== control-rect
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   control-rect/control-rect/library: 7x4@5,3 inside=aabbccdd outside=deadbeef; 0 bad, first 0,0=00000000 want 00000000
+summary: 1 checks, 0 failed
+=== raw
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+dump raw/lib: 8x2 at 0,0 layout=0 pitch=32
+dump raw/lib: y= 0 11223344 11223344 11223344 11223344 11223344 11223344 11223344 11223344
+dump raw/lib: y= 1 11223344 11223344 11223344 11223344 11223344 11223344 11223344 11223344
+raw/lib-bytes: bo_size=32832 bo_offset=16384 pitch=32 handle=3449117216
+raw/lib-word[0] = 11223344
+raw/lib-word[1] = 11223344
+raw/lib-word[2] = 11223344
+raw/lib-word[3] = 11223344
+raw/lib-word[4] = 11223344
+raw/lib-word[5] = 11223344
+raw/lib-word[6] = 11223344
+raw/lib-word[7] = 11223344
+raw/lib-word[8] = 11223344
+raw/lib-word[9] = 11223344
+raw/guard-head: f5132803 f5132804 f5132805 f5132806
+raw/guard-tail: f5132803 f5132804
+raw/prefill: deadbeef deadbeef
+raw/read-direct: 01020304 01020304
+raw/read-after-flush: 01020304 01020304
+raw/read-after-invalidate: 01020304 01020304
+dump raw/dst: 4x2 at 0,0 layout=0 pitch=32
+dump raw/dst: y= 0 01020304 01020304 01020304 01020304
+dump raw/dst: y= 1 01020304 01020304 01020304 01020304
+summary: 0 checks, 0 failed
+=== geom
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas geom/geom/32x16: w=32 h=16 at 0,0 controlmain=0x00020000 -> 512 px, bbox 0..31 x 0..15
+meas geom/geom/1x1: w=1 h=1 at 0,0 controlmain=0x00020000 -> 1 px, bbox 0..0 x 0..0
+meas geom/geom/2x1: w=2 h=1 at 0,0 controlmain=0x00020000 -> 2 px, bbox 0..1 x 0..0
+meas geom/geom/3x1: w=3 h=1 at 0,0 controlmain=0x00020000 -> 3 px, bbox 0..2 x 0..0
+meas geom/geom/4x1: w=4 h=1 at 0,0 controlmain=0x00020000 -> 4 px, bbox 0..3 x 0..0
+meas geom/geom/5x1: w=5 h=1 at 0,0 controlmain=0x00020000 -> 5 px, bbox 0..4 x 0..0
+meas geom/geom/8x1: w=8 h=1 at 0,0 controlmain=0x00020000 -> 8 px, bbox 0..7 x 0..0
+meas geom/geom/16x1: w=16 h=1 at 0,0 controlmain=0x00020000 -> 16 px, bbox 0..15 x 0..0
+meas geom/geom/32x1: w=32 h=1 at 0,0 controlmain=0x00020000 -> 32 px, bbox 0..31 x 0..0
+meas geom/geom/8x2: w=8 h=2 at 0,0 controlmain=0x00020000 -> 16 px, bbox 0..7 x 0..1
+meas geom/geom/8x4: w=8 h=4 at 0,0 controlmain=0x00020000 -> 32 px, bbox 0..7 x 0..3
+meas geom/geom/8x8: w=8 h=8 at 0,0 controlmain=0x00020000 -> 64 px, bbox 0..7 x 0..7
+meas geom/geom/8x16: w=8 h=16 at 0,0 controlmain=0x00020000 -> 128 px, bbox 0..7 x 0..15
+meas geom/geom/7x4@5,3: w=7 h=4 at 5,3 controlmain=0x00020000 -> 28 px, bbox 5..11 x 3..6
+meas geom/geom/7x4@0,0: w=7 h=4 at 0,0 controlmain=0x00020000 -> 28 px, bbox 0..6 x 0..3
+meas geom/geom/4x4@3,2: w=4 h=4 at 3,2 controlmain=0x00020000 -> 16 px, bbox 3..6 x 2..5
+meas geom/geom/8x2@1,1: w=8 h=2 at 1,1 controlmain=0x00020000 -> 16 px, bbox 1..8 x 1..2
+meas geom/geom/8x2@0,1: w=8 h=2 at 0,1 controlmain=0x00020000 -> 16 px, bbox 0..7 x 1..2
+meas geom/geom/8x2@1,0: w=8 h=2 at 1,0 controlmain=0x00020000 -> 16 px, bbox 1..8 x 0..1
+meas geom/geom/7x4@5,3-nosrcsld: w=7 h=4 at 5,3 controlmain=0x00020000 -> nothing written
+meas geom/geom/8x2-noturbo: w=8 h=2 at 0,0 controlmain=0x00020040 -> 16 px, bbox 0..7 x 0..1
+meas geom/geom/8x2-nosrcsld: w=8 h=2 at 0,0 controlmain=0x00020004 -> 2 px, bbox 7..7 x 0..1
+summary: 0 checks, 0 failed
+=== fill-basic
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   fill-basic/fill-basic/full: 32x16@0,0 colour=0x11223344 -> 11223344
+ok   fill-basic/fill-basic/rect: 7x4@5,3 inside=aabbccdd outside=deadbeef; 0 bad, first 0,0=00000000 want 00000000
+ok   fill-basic/fill-basic/corner: 1x1@31,15 -> 01020304
+ok   fill-basic/fill-basic/zero-size: colour=0x55555555 -> deadbeef
+ok   fill-basic/fill-basic/trigger-last: colour=0x66778899 -> 66778899
+summary: 5 checks, 0 failed
+=== fill-bpp
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   fill-bpp/fill-bpp/8: controlmain=0x00000000 colour=0x0000005a -> 5a pitch=32
+ok   fill-bpp/fill-bpp/8-truncate: colour=0x12345678 -> 78
+ok   fill-bpp/fill-bpp/16: controlmain=0x00010000 colour=0x0000f81f -> f81f pitch=64
+ok   fill-bpp/fill-bpp/16-truncate: colour=0x12345678 -> 5678
+ok   fill-bpp/fill-bpp/32: controlmain=0x00020000 colour=0x12345678 -> 12345678
+meas fill-bpp/fill-bpp/16-depthcode2: controlmain=0x00020044 -> 00005678 00001234 00005678 00001234
+meas fill-bpp/fill-bpp/32-depthcode0: controlmain=0x00000044 -> 78787878 78787878 11111111 11111111
+summary: 5 checks, 0 failed
+=== ropfade
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas ropfade/ropfade/0x00: per-bit truth table (sd=00,10,01,11) = 00000000
+meas ropfade/ropfade/0x0f: per-bit truth table (sd=00,10,01,11) = ffff0f00
+meas ropfade/ropfade/0x33: per-bit truth table (sd=00,10,01,11) = 55555555
+meas ropfade/ropfade/0x55: per-bit truth table (sd=00,10,01,11) = 33333333
+meas ropfade/ropfade/0x66: per-bit truth table (sd=00,10,01,11) = 66666666
+meas ropfade/ropfade/0x99: per-bit truth table (sd=00,10,01,11) = 99999999
+meas ropfade/ropfade/0xaa: per-bit truth table (sd=00,10,01,11) = cccccccc
+meas ropfade/ropfade/0xcc: per-bit truth table (sd=00,10,01,11) = aaaaaaaa
+meas ropfade/ropfade/0xf0: per-bit truth table (sd=00,10,01,11) = 0000f0ff
+meas ropfade/ropfade/0xff: per-bit truth table (sd=00,10,01,11) = ffffffff
+ok   ropfade/ropfade/0xcc-copy: src=0x12345678 dst=0 -> 12345678
+meas ropfade/ropfade/fade-0x000000cc: src=ffffffff dst=00000000 -> ffffffff
+meas ropfade/ropfade/fade-0x000040cc: src=ffffffff dst=00000000 -> ffffffff
+meas ropfade/ropfade/fade-0x000080cc: src=ffffffff dst=00000000 -> ffffffff
+meas ropfade/ropfade/fade-0x0000c0cc: src=ffffffff dst=00000000 -> ffffffff
+meas ropfade/ropfade/fade-0x0000ffcc: src=ffffffff dst=00000000 -> ffffffff
+meas ropfade/ropfade/fill-0x00: colour=a5a5a5a5 dst=5a5a5a5a -> 00000000
+meas ropfade/ropfade/fill-0x33: colour=a5a5a5a5 dst=5a5a5a5a -> 5a5a5a5a
+meas ropfade/ropfade/fill-0xcc: colour=a5a5a5a5 dst=5a5a5a5a -> a5a5a5a5
+meas ropfade/ropfade/fill-0xff: colour=a5a5a5a5 dst=5a5a5a5a -> ffffffff
+ok   ropfade/ropfade/sensitivity: source and destination differ in every bit position
+summary: 2 checks, 0 failed
+=== copy-basic
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   copy-basic/copy-basic/offset: 16x8 src@2,3 dst@9,5 -> a30d3711 (want a30d3711)
+ok   copy-basic/copy-basic/stride-default: 0x033=128 -> a7297779 (want a7297779)
+meas copy-basic/copy-basic/srcstride-0x033-zero: row1 first pixel a0090701 (correct copy would be a10d1701)
+meas copy-basic/copy-basic/stride-0x034: 0x034=128 0x033 unwritten -> a0090701 (want a10d1701)
+summary: 2 checks, 0 failed
+=== copy-overlap
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   copy-overlap/x-right-xdir: 12x1 src 4,6 -> dst 8,6 controlmain=0x00120200; 0 bad, first 0,0=00000000 want 00000000
+meas copy-overlap/y-down-ydir: 8x6 src 2,2 -> dst 2,5 controlmain=0x00120400; 84 px differ, source row per dst row: 5 6 7 8 9 10
+meas copy-overlap/y-down-ydir-shiftDstOnly: 8x6 src 2,2 -> dst 2,5 controlmain=0x00120400; 90 px differ, source row per dst row: 5 6 7 8 9 10
+ok   copy-overlap/xy-diagonal: 10x5 src 3,3 -> dst 9,7 controlmain=0x00120600; 0 bad, first 0,0=00000000 want 00000000
+ok   copy-overlap/x-left-nodir: 12x1 src 8,6 -> dst 4,6 controlmain=0x00120000; 0 bad, first 0,0=00000000 want 00000000
+ok   copy-overlap/y-up-nodir: 8x6 src 2,6 -> dst 2,3 controlmain=0x00120000; 0 bad, first 0,0=00000000 want 00000000
+meas copy-overlap/x-right-nodir: 12x1 src 4,6 -> dst 8,6 controlmain=0x00120000; 0 px differ, source row per dst row: 6
+meas copy-overlap/y-down-nodir: 8x6 src 2,2 -> dst 2,5 controlmain=0x00120000; 0 px differ, source row per dst row: 2 3 4 5 6 7
+meas copy-overlap/xy-nodir: 10x5 src 3,3 -> dst 9,7 controlmain=0x00120000; 0 px differ, source row per dst row: 3 4 5 6 7
+summary: 4 checks, 0 failed
+=== copy-flip
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   copy-flip/copy-flip/none: unflipped copy of the pattern, 0 bad
+ok   copy-flip/copy-flip/bit14+dy7: vertical mirror, 0 bad, (0,0)=a7257701 want a7257701
+meas copy-flip/copy-flip/bit14-only: controlmain=0x00124000 -> (0,0)=a0090701 (0,7)=deadbeef (15,0)=a0450779; unflipped a0090701 a7257701 a0450779
+meas copy-flip/copy-flip/bit27: controlmain=0x08120000 -> (0,0)=a0090701 (0,7)=a7257701 (15,0)=a0450779; unflipped a0090701 a7257701 a0450779
+meas copy-flip/copy-flip/bit28: controlmain=0x10120000 -> (0,0)=a0090701 (0,7)=a7257701 (15,0)=a0450779; unflipped a0090701 a7257701 a0450779
+summary: 2 checks, 0 failed
+=== copy-srcdepth
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas copy-srcdepth/copy-srcdepth/same: src8 0x10..0x17 -> 13121110 17161514 1b1a1918 1f1e1d1c
+meas copy-srcdepth/copy-srcdepth/mono: src8 0x10..0x17 -> 00000080 00000080 00000080 11223344
+summary: 0 checks, 0 failed
+=== tilemap
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas tilemap/tilemap/geometry: pitch=256 bo_offset=16384
+meas tilemap/tilemap/word0: a0090701 formula says 0,0 = a0090701
+meas tilemap/tilemap/word1: a00d0709 formula says 1,0 = a00d0709
+meas tilemap/tilemap/word2: a0110711 formula says 2,0 = a0110711
+meas tilemap/tilemap/word3: a0150719 formula says 3,0 = a0150719
+meas tilemap/tilemap/word4: a10d1701 formula says 0,1 = a10d1701
+meas tilemap/tilemap/word5: a1091709 formula says 1,1 = a1091709
+meas tilemap/tilemap/word6: a1151711 formula says 2,1 = a1151711
+meas tilemap/tilemap/word7: a1111719 formula says 3,1 = a1111719
+meas tilemap/tilemap/word8: a2112701 formula says 0,2 = a2112701
+meas tilemap/tilemap/word9: a2152709 formula says 1,2 = a2152709
+meas tilemap/tilemap/word10: a2092711 formula says 2,2 = a2092711
+meas tilemap/tilemap/word11: a20d2719 formula says 3,2 = a20d2719
+meas tilemap/tilemap/word12: a3153701 formula says 0,3 = a3153701
+meas tilemap/tilemap/word13: a3113709 formula says 1,3 = a3113709
+meas tilemap/tilemap/word14: a30d3711 formula says 2,3 = a30d3711
+meas tilemap/tilemap/word15: a3093719 formula says 3,3 = a3093719
+meas tilemap/tilemap/word16: a4194701 formula says 0,4 = a4194701
+meas tilemap/tilemap/word17: a41d4709 formula says 1,4 = a41d4709
+meas tilemap/tilemap/word18: a4214711 formula says 2,4 = a4214711
+meas tilemap/tilemap/word19: a4254719 formula says 3,4 = a4254719
+meas tilemap/tilemap/word20: a51d5701 formula says 0,5 = a51d5701
+meas tilemap/tilemap/word21: a5195709 formula says 1,5 = a5195709
+meas tilemap/tilemap/word22: a5255711 formula says 2,5 = a5255711
+meas tilemap/tilemap/word23: a5215719 formula says 3,5 = a5215719
+summary: 0 checks, 0 failed
+=== tile
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   tile/tile/fill-dst: tilemode=0x00100000 pitch=256 -> 11223344
+ok   tile/tile/fill-dst-rect: 6x5@11,9 inside=55667788 outside=deadbeef; 0 bad, first 0,0=00000000 want 00000000
+ok   tile/tile/fill-bit0: tilemode=0x00000001 -> 11223344 (bit 0 does not tile the destination)
+ok   tile/tile/copy-lin-lin: tilemode=0x00000000 -> a0090701 (want a0090701)
+ok   tile/tile/copy-tiled-lin: tilemode=0x00000001 -> a0090701 (want a0090701)
+ok   tile/tile/copy-lin-tiled: tilemode=0x00100000 -> a0090701 (want a0090701)
+ok   tile/tile/copy-tiled-tiled: tilemode=0x00100001 -> a0090701 (want a0090701)
+summary: 7 checks, 0 failed
+=== sb-copy
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   sb-copy/sb-copy/1to1: identity CSC, hftype 7, sizes 32x16 -> 0 pixels differ from the source
+ok   sb-copy/sb-copy/1to1-corners: (0,0)=70408001 want 70408001, (30,15)=7f4f8ff1 want 7f4f8ff1, (31,0)=deadbeef (untouched)
+meas sb-copy/sb-copy/1to1-extent: row15 7f4f8f01 deadbeef, col31 rows 14/15 deadbeef 7e4e8e01
+summary: 2 checks, 0 failed
+=== sb-extent
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas sb-extent/sb-extent/32x16: srcsize=32x16 dstsize=32x16 -> 512 px, x<=31 y<=15, per row: 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32
+meas sb-extent/sb-extent/31x15: srcsize=31x15 dstsize=31x15 -> 496 px, x<=30 y<=15, per row: 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31
+meas sb-extent/sb-extent/16x8-src20x10: srcsize=20x10 dstsize=16x8 -> 144 px, x<=15 y<=8, per row: 16 16 16 16 16 16 16 16 16 0 0 0 0 0 0 0
+meas sb-extent/sb-extent/10x6-src20x10: srcsize=20x10 dstsize=10x6 -> 70 px, x<=9 y<=6, per row: 10 10 10 10 10 10 10 0 0 0 0 0 0 0 0 0
+summary: 0 checks, 0 failed
+=== sb-scale
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas sb-scale/sb-scale/mag2: sw=8 dw=16 hdda=0x00800 ini=0x00 source-x per output x: 0 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7
+meas sb-scale/sb-scale/mag2: rows 0/1/2 first pixel 70408001 71418101 72428201
+meas sb-scale/sb-scale/min2: sw=16 dw=8 hdda=0x02000 ini=0x00 source-x per output x: 0 2 4 6 8 10 12 14
+meas sb-scale/sb-scale/min2: rows 0/1/2 first pixel 70408001 71418101 72428201
+meas sb-scale/sb-scale/mag1.5: sw=8 dw=12 hdda=0x00aab ini=0x00 source-x per output x: 0 0 1 2 2 3 4 4 5 6 6 7
+meas sb-scale/sb-scale/mag1.5: rows 0/1/2 first pixel 70408001 71418101 72428201
+meas sb-scale/sb-scale/min1.5: sw=12 dw=8 hdda=0x01800 ini=0x00 source-x per output x: 0 1 3 4 6 7 9 10
+meas sb-scale/sb-scale/min1.5: rows 0/1/2 first pixel 70408001 71418101 72428201
+meas sb-scale/sb-scale/mag1.3: sw=8 dw=10 hdda=0x014cd ini=0x00 source-x per output x: 0 1 2 3 5 6 7 7 7 7
+meas sb-scale/sb-scale/mag1.3: rows 0/1/2 first pixel 70408001 71418101 72428201
+meas sb-scale/sb-scale/id: sw=16 dw=16 hdda=0x01000 ini=0x00 source-x per output x: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+meas sb-scale/sb-scale/id: rows 0/1/2 first pixel 70408001 71418101 72428201
+summary: 0 checks, 0 failed
+=== sb-init
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas sb-init/sb-scale/ini-0.25: sw=16 dw=16 hdda=0x01000 ini=0x40 source-x per output x: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+meas sb-init/sb-scale/ini-0.25: rows 0/1/2 first pixel 70408001 71418101 72428201
+meas sb-init/sb-scale/ini-0.50: sw=16 dw=16 hdda=0x01000 ini=0x80 source-x per output x: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+meas sb-init/sb-scale/ini-0.50: rows 0/1/2 first pixel 70408001 71418101 72428201
+meas sb-init/sb-scale/ini-0.75: sw=16 dw=16 hdda=0x01000 ini=0xc0 source-x per output x: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+meas sb-init/sb-scale/ini-0.75: rows 0/1/2 first pixel 70408001 71418101 72428201
+meas sb-init/sb-scale/ini-0.25-mag2: sw=8 dw=16 hdda=0x00800 ini=0x40 source-x per output x: 0 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7
+meas sb-init/sb-scale/ini-0.25-mag2: rows 0/1/2 first pixel 70408001 71418101 72428201
+summary: 0 checks, 0 failed
+=== sb-filter
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas sb-filter/sb-filter/hftype0: controlsb=0x00000000 red per output x: 01 04 09 0d 11 15 19 1d
+meas sb-filter/sb-filter/hftype1: controlsb=0x00100000 red per output x: 01 05 08 0d 11 15 19 1d
+meas sb-filter/sb-filter/hftype2: controlsb=0x00200000 red per output x: 03 05 09 0d 11 15 19 1d
+meas sb-filter/sb-filter/hftype3: controlsb=0x00300000 red per output x: 04 07 0a 0d 11 15 19 1d
+meas sb-filter/sb-filter/hftype4: controlsb=0x00400000 red per output x: 06 08 0b 0e 11 15 19 1d
+meas sb-filter/sb-filter/hftype5: controlsb=0x00500000 red per output x: 07 07 0d 0d 15 15 1d 1d
+meas sb-filter/sb-filter/hftype6: controlsb=0x00600000 red per output x: 09 09 0e 0e 15 15 1d 1d
+meas sb-filter/sb-filter/hftype7: controlsb=0x00700000 red per output x: 01 01 09 09 11 11 19 19
+summary: 0 checks, 0 failed
+=== sb-csc
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas sb-csc/sb-csc/identity: csc=0x00180180 0x80000000 0x00000000 -> (0,0)=aa000306 (0,1)=aa001306 (1,0)=aa000336 src (0,0)=aa000302
+meas sb-csc/sb-csc/cvr: csc=0x00180000 0x00000000 0x00000000 -> (0,0)=aa000000 (0,1)=aa000000 (1,0)=aa000000 src (0,0)=aa000302
+meas sb-csc/sb-csc/cub: csc=0x00000180 0x00000000 0x00000000 -> (0,0)=aa000006 (0,1)=aa000006 (1,0)=aa000036 src (0,0)=aa000302
+meas sb-csc/sb-csc/cur: csc=0x00000000 0x00180000 0x00000000 -> (0,0)=aa060000 (0,1)=aa060000 (1,0)=aa360000 src (0,0)=aa000302
+meas sb-csc/sb-csc/cug: csc=0x00000000 0x00000180 0x00000000 -> (0,0)=aa000000 (0,1)=aa000000 (1,0)=aa000000 src (0,0)=aa000302
+meas sb-csc/sb-csc/cvb: csc=0x00000000 0x00000000 0x01800000 -> (0,0)=aa000000 (0,1)=aa000000 (1,0)=aa000000 src (0,0)=aa000302
+meas sb-csc/sb-csc/cvg: csc=0x00000000 0x00000000 0x00000180 -> (0,0)=aa000000 (0,1)=aa000000 (1,0)=aa000000 src (0,0)=aa000302
+meas sb-csc/sb-csc/cyx: csc=0x00000000 0x80000000 0x00000000 -> (0,0)=aa000300 (0,1)=aa001300 (1,0)=aa000300 src (0,0)=aa000302
+meas sb-csc/sb-csc/cvr-neg: csc=0x00380000 0x00000000 0x00000000 -> (0,0)=aa000000 (0,1)=aa000000 (1,0)=aa000000 src (0,0)=aa000302
+meas sb-csc/sb-csc/cvr-half: csc=0x00100000 0x00000000 0x00000000 -> (0,0)=aa000000 (0,1)=aa000000 (1,0)=aa000000 src (0,0)=aa000302
+summary: 0 checks, 0 failed
+=== sb-tiled
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+ok   sb-tiled/sb-tiled/lin-lin: 8x4 src@5,3 dst@7,2 tilemode=0x00000000 -> 0 bad, (dst)=a3213729 want a3213729
+ok   sb-tiled/sb-tiled/tiled-lin-origin0: 16x8 src@0,0 dst@0,0 tilemode=0x00000001 -> 0 bad, (dst)=a0090701 want a0090701
+ok   sb-tiled/sb-tiled/lin-tiled-origin0: 16x8 src@0,0 dst@0,0 tilemode=0x00100000 -> 0 bad, (dst)=a0090701 want a0090701
+ok   sb-tiled/sb-tiled/tiled-tiled-origin0: 16x8 src@0,0 dst@0,0 tilemode=0x00100001 -> 0 bad, (dst)=a0090701 want a0090701
+meas sb-tiled/sb-tiled/tiled-lin-sub: 8x4 src@5,3 dst@7,2 tilemode=0x00000001 -> 32 bad, (dst)=a04d0789 want a3213729
+meas sb-tiled/sb-tiled/lin-tiled-sub: 8x4 src@5,3 dst@7,2 tilemode=0x00100000 -> 32 bad, (dst)=deadbeef want a3213729
+meas sb-tiled/sb-tiled/tiled-tiled-sub: 8x4 src@5,3 dst@7,2 tilemode=0x00100001 -> 32 bad, (dst)=deadbeef want a3213729
+summary: 4 checks, 0 failed
+=== sb-format
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas sb-format/sb-format/src0-dst15: 0x0f00 -> ff408001 ff307000 ff428102 ff327100
+meas sb-format/sb-format/src1-dst15: 0x0f01 -> ff000101 ff304040 ff000102 ff324142
+meas sb-format/sb-format/src2-dst15: 0x0f02 -> ff010100 ff404030 ff020100 ff424132
+meas sb-format/sb-format/src3-dst15: 0x0f03 -> ff018040 ff007030 ff028142 ff007132
+meas sb-format/sb-format/src4-dst15: 0x0f04 -> ffc08081 ffb07071 ffc28182 ffb27172
+meas sb-format/sb-format/src5-dst15: 0x0f05 -> ff710100 ffb04000 ff720100 ffb24100
+meas sb-format/sb-format/src6-dst15: 0x0f06 -> ff000171 ff0040b0 ff000172 ff0041b2
+meas sb-format/sb-format/src7-dst15: 0x0f07 -> ff8180c0 ff7170b0 ff8281c2 ff7271b2
+meas sb-format/sb-format/src8-dst15: 0x0f08 -> ff800008 ff700800 ff802008 ff702808
+meas sb-format/sb-format/src9-dst15: 0x0f09 -> ff800008 ff700800 ff802008 ff702808
+meas sb-format/sb-format/src10-dst15: 0x0f0a -> ff018048 ff018800 ff01a149 ff01a908
+meas sb-format/sb-format/src11-dst15: 0x0f0b -> ff008009 ff008800 ff01a109 ff01a908
+meas sb-format/sb-format/src12-dst15: 0x0f0c -> ff003000 ff400c80 ff003008 ff402c88
+meas sb-format/sb-format/src13-dst15: 0x0f0d -> ff003000 ff400c80 ff003008 ff402c88
+meas sb-format/sb-format/src14-dst15: 0x0f0e -> 70018040 70098040 71018141 71098141
+meas sb-format/sb-format/src15-dst15: 0x0f0f -> 70408001 70408009 71418101 71418109
+meas sb-format/sb-format/src16-dst15: 0x0f10 -> ff408001 ff307000 ff428102 ff327100
+meas sb-format/sb-format/src17-dst15: 0x0f11 -> ff000101 ff304040 ff000102 ff324142
+meas sb-format/sb-format/src15-dst0: 0x000f -> 859a8188 8d9a8988 869b8287 8e9b8a87
+meas sb-format/sb-format/src15-dst1: 0x010f -> 9a858881 9a8d8889 9b868782 9b8e878a
+meas sb-format/sb-format/src15-dst2: 0x020f -> 88859a81 888d9a89 87869b82 878e9b8a
+meas sb-format/sb-format/src15-dst3: 0x030f -> 8588819a 8d88899a 8687829b 8e878a9b
+meas sb-format/sb-format/src15-dst4: 0x040f -> 851a8108 8d1a8908 861b8207 8e1b8a07
+meas sb-format/sb-format/src15-dst5: 0x050f -> 1a850881 1a8d0889 1b860782 1b8e078a
+meas sb-format/sb-format/src15-dst6: 0x060f -> 08851a81 088d1a89 07861b82 078e1b8a
+meas sb-format/sb-format/src15-dst7: 0x070f -> 8508811a 8d08891a 8607821b 8e078a1b
+meas sb-format/sb-format/src15-dst8: 0x080f -> 44014400 44034402 44014400 44034402
+meas sb-format/sb-format/src15-dst9: 0x090f -> 44078407 44078407 45078407 45078407
+meas sb-format/sb-format/src15-dst10: 0x0a0f -> c4078407 c4078407 c5078507 c5078407
+meas sb-format/sb-format/src15-dst11: 0x0b0f -> 4407843f 44078407 4407853f 44078407
+meas sb-format/sb-format/src15-dst12: 0x0c0f -> 01440044 03440244 01440044 03440244
+meas sb-format/sb-format/src15-dst13: 0x0d0f -> 47048704 47048000 47048704 47048000
+meas sb-format/sb-format/src15-dst14: 0x0e0f -> 70018040 70098040 71018141 71098141
+meas sb-format/sb-format/src15-dst15: 0x0f0f -> 70408001 70408009 71418101 71418109
+meas sb-format/sb-format/src15-dst16: 0x100f -> 859a8188 8d9a8988 869b8287 8e9b8a87
+meas sb-format/sb-format/src15-dst17: 0x110f -> 9a858881 9a8d8889 9b868782 9b8e878a
+summary: 0 checks, 0 failed
+=== done
+recorded in /home/freebuff/src/grate/tests/host1x/gr2d-probe.log

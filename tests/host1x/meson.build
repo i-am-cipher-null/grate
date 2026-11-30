@@ -2,6 +2,7 @@ tests = [
 	'gr2d-blit',
 	'gr2d-clear',
 	'gr2d-context',
+	'gr2d-probe',
 	'gr3d-triangle',
 ]
 
