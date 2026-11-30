@@ -1,4 +1,4 @@
-# idx-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T20:21:43Z
+# idx-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T20:39:00Z
 Hardware	: Toshiba AC100 / Dynabook AZ
 ii  nvidia-tegra                          16.3-0ubuntu2                              armhf        NVIDIA binary Xorg driver for Tegra2 (ventana) GPUs.
 === stock
@@ -32,6 +32,42 @@ meas calibration/00000000-00000000-3f800000: mode=0000104d in=000000000000000000
 meas calibration/3f000000-3f000000-3f000000: mode=0000104d in=0000003f0000003f0000003f0000803f words=8192 -> ff7f7f7f (r=7f g=7f b=7f a=ff) uniform
 meas calibration/3e800000-3f400000-3e800000: mode=0000104d in=0000803e0000403f0000803e0000803f words=8192 -> ff40bf40 (r=40 g=bf b=40 a=ff) uniform
 meas calibration/3e000000-3ec00000-3f200000: mode=0000104d in=0000003e0000c03e0000203f0000803f words=8192 -> ff9f6020 (r=20 g=60 b=9f a=ff) uniform
+summary: 1 checks, 0 failed
+=== comp-f32
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas comp-f32/size0-a: mode=0000100d in=0000803e0000003f0000403f0000003e words=8192 -> ff000000 (r=00 g=00 b=00 a=ff) uniform
+meas comp-f32/size0-b: mode=0000100d in=0000803e0000603f0000203f0000c03e words=8192 -> ff000000 (r=00 g=00 b=00 a=ff) uniform
+meas comp-f32/size1-a: mode=0000101d in=0000803e0000003f0000403f0000003e words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas comp-f32/size1-b: mode=0000101d in=0000803e0000603f0000203f0000c03e words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas comp-f32/size2-a: mode=0000102d in=0000803e0000003f0000403f0000003e words=8192 -> ff007f40 (r=40 g=7f b=00 a=ff) uniform
+meas comp-f32/size2-b: mode=0000102d in=0000803e0000603f0000203f0000c03e words=8192 -> ff00df40 (r=40 g=df b=00 a=ff) uniform
+meas comp-f32/size3-a: mode=0000103d in=0000803e0000003f0000403f0000003e words=8192 -> ffbf7f40 (r=40 g=7f b=bf a=ff) uniform
+meas comp-f32/size3-b: mode=0000103d in=0000803e0000603f0000203f0000c03e words=8192 -> ff9fdf40 (r=40 g=df b=9f a=ff) uniform
+meas comp-f32/size4-a: mode=0000104d in=0000803e0000003f0000403f0000003e words=8192 -> 20bf7f40 (r=40 g=7f b=bf a=20) uniform
+meas comp-f32/size4-b: mode=0000104d in=0000803e0000603f0000203f0000c03e words=8192 -> 609fdf40 (r=40 g=df b=9f a=60) uniform
+meas comp-f32/alpha0: mode=0000104d in=0000803f000000000000000000000000 words=8192 -> 000000ff (r=ff g=00 b=00 a=00) uniform
+summary: 1 checks, 0 failed
+=== comp-u8n
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas comp-u8n/size0-a: mode=00001001 in=4080c020 words=8192 -> ff000000 (r=00 g=00 b=00 a=ff) uniform
+meas comp-u8n/size0-b: mode=00001001 in=40e0a060 words=8192 -> ff000000 (r=00 g=00 b=00 a=ff) uniform
+meas comp-u8n/size1-a: mode=00001011 in=4080c020 words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas comp-u8n/size1-b: mode=00001011 in=40e0a060 words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas comp-u8n/size2-a: mode=00001021 in=4080c020 words=8192 -> ff008040 (r=40 g=80 b=00 a=ff) uniform
+meas comp-u8n/size2-b: mode=00001021 in=40e0a060 words=8192 -> ff00e040 (r=40 g=e0 b=00 a=ff) uniform
+meas comp-u8n/size3-a: mode=00001031 in=4080c020 words=8192 -> ffc08040 (r=40 g=80 b=c0 a=ff) uniform
+meas comp-u8n/size3-b: mode=00001031 in=40e0a060 words=8192 -> ffa0e040 (r=40 g=e0 b=a0 a=ff) uniform
+meas comp-u8n/size4-a: mode=00001041 in=4080c020 words=8192 -> 20c08040 (r=40 g=80 b=c0 a=20) uniform
+meas comp-u8n/size4-b: mode=00001041 in=40e0a060 words=8192 -> 60a0e040 (r=40 g=e0 b=a0 a=60) uniform
+meas comp-u8n/alpha0: mode=00001041 in=ff000000 words=8192 -> 000000ff (r=ff g=00 b=00 a=00) uniform
 summary: 1 checks, 0 failed
 === ubyte
 Looking for Tegra DRM interface...not found

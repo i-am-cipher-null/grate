@@ -64,7 +64,7 @@ by writing the index pointer and the two draw registers.
 | Addr | Name | Status | Fields / notes |
 |--:|:--|:--:|:--|
 | `0x100 + 2i` | `ATTRIB_PTR(i)`, i = 0..15 | D | 32-bit byte address of attribute `i` (relocated). |
-| `0x101 + 2i` | `ATTRIB_MODE(i)` | V/M | `type` 0..3 (**measured** for codes 0..14, [[Geometry Submission]] §1.1), `size` 4..7 (**component count**, so a `vec4` writes 4), `stride` 8..31 (**bytes**). `size` and `stride` remain stream-observed from the working `0x0000104d` = type `0xd`, size `4`, stride `16`. |
+| `0x101 + 2i` | `ATTRIB_MODE(i)` | V/M | `type` 0..3 (**measured** for codes 0..14, [[Geometry Submission]] §1.1), `size` 4..7 (**measured** for 0..4: a count, 0 supplies nothing, and missing components read as (0, 0, 0, 1) - [[Geometry Submission]] §1.2), `stride` 8..31 (**bytes**, stream-observed from the working `0x0000104d` = type `0xd`, size `4`, stride `16`). |
 | `0x120` | `VP_ATTRIB_IN_OUT_SELECT` | V | `out_mask` 0..15, `in_mask` 16..31: one bit per export the vertex program may write and per attribute it may read. `0x00030081` = exports 0 and 7, attributes 0 and 1 - exactly what the program in `host1x_gr3d_triangle()` declares (`gl_Position`, `vcolor`, two attributes), which is what makes it a measurement rather than a guess. |
 | `0x121` | `INDEX_PTR` | D | byte address of the index buffer (relocated). |
 | `0x122` | `DRAW_PARAMS` | V | `primitive_type` 24..26, `provoking_vertex` 27, `index_mode` 28..29, `first` 0..23; bits 30..31 are always set (`value \|= 0xC0000000`) - clearing them is untested, but every working stream has them |
@@ -865,11 +865,12 @@ names them:
 
 ## 16. Gaps
 
-* **Vertex front end**: only the attribute `type` field is measured
-  ([[Geometry Submission]] §1.1). Component counts 1..3, strides other than 16,
-  attribute base alignment, the index modes, the primitive types, the
-  provoking-vertex bit and the `0x120` masks are still stream-observed or
-  unknown. `tests/host1x/idx-probe.c` is the harness for them.
+* **Vertex front end**: the attribute `type` field ([[Geometry Submission]]
+  §1.1) and the component count for `size` 0..4 (§1.2) are measured. Strides
+  other than 16, attribute base alignment, `size` above 4, the index modes, the
+  primitive types, the provoking-vertex bit and the `0x120` masks are still
+  stream-observed or unknown. `tests/host1x/idx-probe.c` is the harness for
+  them.
 * **Blocks 0xb00 (GSHIM) and 0xc00 (PIPEALIAS)**: now measured to be inert for
   the fragment path on AR20 (sections 12 and 13) - every register poked with
   several values changed no pixel of a textured full frame. What remains is the

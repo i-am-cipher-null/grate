@@ -100,6 +100,7 @@ run()
 		# they establish that this submission path still reproduces the
 		# known-good picture before any format result is recorded.
 		set -- stock baseline calibration \
+		       comp-f32 comp-u8n \
 		       ubyte ubyte-norm ubyte-norm-sweep \
 		       sbyte sbyte-norm sbyte-norm-sweep \
 		       ushort ushort-norm sshort sshort-norm \

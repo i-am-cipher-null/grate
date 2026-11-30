@@ -105,6 +105,54 @@ stride other than 16, Inf/NaN handling, and whether `type` is exactly four
 bits - only 0..14 were written, and those are all the values an
 `ATTRIB_MODE` with `size` = 4 can reach.
 
+## 1.2 Component counts and missing components (measured)
+
+`ATTRIB_MODE` bits 4..7 are a **count**, and that is now measured rather than
+inferred from one working word: writing 0, 1, 2, 3 and 4 with every other bit
+of `0x0000104d` unchanged supplies 0, 1, 2, 3 and 4 components. The experiment
+is `comp-f32` and `comp-u8n` in `tests/host1x/idx-probe.c`:
+
+* the same 16 attribute bytes are used for every count; the two data sets
+  differ only in the words that sit after the supplied components;
+* all three vertices carry identical bytes, so interpolation cannot explain a
+  difference;
+* `size` 4 with both sets is the control: there the trailing words do reach the
+  output (`a` = `0x20` with set a, `0x60` with set b), which proves the sentinel
+  words sit exactly where the next components would be fetched from;
+* an attribute whose fourth component is 0 with full red in the first reads
+  back `000000ff`, so nothing in this path blends with alpha and the RGB
+  channels are the converted attribute rather than a blend with the clear
+  colour.
+
+| `size` | supplied | r, g, b, a (set a) | r, g, b, a (set b) | missing components |
+|--:|:--|:--|:--|:--|
+| 0 | none | `00 00 00 ff` | `00 00 00 ff` | all four are (0, 0, 0, 1) |
+| 1 | comp 1 | `40 00 00 ff` | `40 00 00 ff` | comps 2..4 are (0, 0, 1) |
+| 2 | comps 1, 2 | `40 7f 00 ff` | `40 df 00 ff` | comps 3, 4 are (0, 1) |
+| 3 | comps 1..3 | `40 7f bf ff` | `40 df 9f ff` | comp 4 is 1.0 |
+| 4 | comps 1..4 | `40 7f bf 20` | `40 df 9f 60` | none |
+
+The float32 set a is `0.25, 0.5, 0.75, 0.125` and set b is
+`0.25, 0.875, 0.625, 0.375`; ubyte-norm set a is `40 80 c0 20` and set b is
+`40 e0 a0 60`, whose conversion is an exact identity, so both tables coincide.
+
+**The fill value for an unsupplied component is (0, 0, 0, 1)**: components the
+attribute does not supply read as zero, except the fourth, which reads as 1.0.
+Two properties make this a fill rather than a fetch: the result is identical
+for both data sets at every count below 4, so it does not follow the memory
+after the supplied components, and it is identical for float32 and for
+ubyte-norm, so it is not a per-format artefact. It is also not a copy of
+another component - a copy would have changed with set b. Whether the fill is
+applied at the fetch or later in the vertex pipeline is not localised by this
+experiment; what a vertex program reads is (0, 0, 0, 1).
+
+`size` 0 supplying nothing is the observation that rules out a count-minus-one
+encoding: under that encoding 0 would have meant four components, and the
+control data would have reached the output.
+
+Established for codes 0 and 13 only (`float32`, `ubyte-norm`), for `size` 0..4
+and stride 16. Values of `size` above 4 and other formats are untested.
+
 ## 2. Input/output masks (`0x120`)
 
 The masks select which attribute buffers are loaded from DRAM into the VPE and

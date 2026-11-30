@@ -569,6 +569,20 @@ static void fill_target(void)
 			target->pitch * target->height);
 }
 
+/* One draw, no logging: for sweeps that decide what to record from the result. */
+static int draw_once(uint32_t colour_mode, const uint8_t colour[16],
+		     struct scan_result *out)
+{
+	fill_target();
+
+	if (run_job(colour_mode, COLOUR_OFF, colour, 5000) < 0)
+		return -1;
+
+	scan(out);
+
+	return out->drawn ? 0 : -1;
+}
+
 /*
  * One draw with the colour attribute under test. Every vertex carries the same
  * 16 bytes, so the interpolated value is the converted attribute exactly.
@@ -855,6 +869,94 @@ static void test_ubyte_norm_sweep(void)
 	sweep(0x1, 0xff, values, ARRAY_SIZE(values));
 }
 
+/* ------------------------------------------------------------------ */
+/* Component counts and missing-component values                       */
+/* ------------------------------------------------------------------ */
+
+struct comp_case {
+	unsigned size;
+	const char *label;
+	unsigned v[4];
+};
+
+/*
+ * The same 16 bytes are used for every component count. The first `size`
+ * components are the supplied ones; the rest are sentinels sitting exactly
+ * where components size+1..4 would have to be fetched from. Set b changes only
+ * the three trailing words, so a component that still follows its sentinel was
+ * fetched from memory, while one that does not was supplied by the hardware.
+ * size 4 with set a and b is the control: there the trailing words must reach
+ * the output, which proves the sentinel memory really is where the next
+ * components come from.
+ */
+static void comp_cases(unsigned code, unsigned bytes,
+		       void (*pack)(uint8_t [16], unsigned, unsigned,
+				    unsigned, unsigned),
+		       const struct comp_case *cases, unsigned ncases)
+{
+	unsigned i;
+
+	for (i = 0; i < ncases; i++) {
+		struct scan_result s;
+		uint8_t colour[16];
+
+		current_case = cases[i].label;
+
+		pack(colour, cases[i].v[0], cases[i].v[1], cases[i].v[2],
+		     cases[i].v[3]);
+		measure(MODE(code, cases[i].size, 16), COLOUR_OFF, colour,
+			bytes, &s);
+	}
+}
+
+/*
+ * float32. Set a: 0.25, 0.5, 0.75, 0.125 -> 0x40, 0x7f, 0xbf, 0x20. Set b:
+ * 0.25, 0.875, 0.625, 0.375 -> 0x40, 0xdf, 0x9f, 0x60. A default of 0 reads
+ * back 0x00 and a default of 1.0 reads back 0xff, both distinguishable from
+ * every sentinel.
+ */
+static void test_comp_f32(void)
+{
+	static const struct comp_case cases[] = {
+		{ 0, "size0-a", { 0x3e800000, 0x3f000000, 0x3f400000, 0x3e000000 } },
+		{ 0, "size0-b", { 0x3e800000, 0x3f600000, 0x3f200000, 0x3ec00000 } },
+		{ 1, "size1-a", { 0x3e800000, 0x3f000000, 0x3f400000, 0x3e000000 } },
+		{ 1, "size1-b", { 0x3e800000, 0x3f600000, 0x3f200000, 0x3ec00000 } },
+		{ 2, "size2-a", { 0x3e800000, 0x3f000000, 0x3f400000, 0x3e000000 } },
+		{ 2, "size2-b", { 0x3e800000, 0x3f600000, 0x3f200000, 0x3ec00000 } },
+		{ 3, "size3-a", { 0x3e800000, 0x3f000000, 0x3f400000, 0x3e000000 } },
+		{ 3, "size3-b", { 0x3e800000, 0x3f600000, 0x3f200000, 0x3ec00000 } },
+		{ 4, "size4-a", { 0x3e800000, 0x3f000000, 0x3f400000, 0x3e000000 } },
+		{ 4, "size4-b", { 0x3e800000, 0x3f600000, 0x3f200000, 0x3ec00000 } },
+		{ 4, "alpha0",  { 0x3f800000, 0x00000000, 0x00000000, 0x00000000 } },
+	};
+
+	comp_cases(0xd, 4, pack32, cases, ARRAY_SIZE(cases));
+}
+
+/*
+ * ubyte-norm, whose conversion is an exact identity: 0x40, 0x80, 0xc0, 0x20
+ * (set a) and 0x40, 0xe0, 0xa0, 0x60 (set b).
+ */
+static void test_comp_u8n(void)
+{
+	static const struct comp_case cases[] = {
+		{ 0, "size0-a", { 0x40, 0x80, 0xc0, 0x20 } },
+		{ 0, "size0-b", { 0x40, 0xe0, 0xa0, 0x60 } },
+		{ 1, "size1-a", { 0x40, 0x80, 0xc0, 0x20 } },
+		{ 1, "size1-b", { 0x40, 0xe0, 0xa0, 0x60 } },
+		{ 2, "size2-a", { 0x40, 0x80, 0xc0, 0x20 } },
+		{ 2, "size2-b", { 0x40, 0xe0, 0xa0, 0x60 } },
+		{ 3, "size3-a", { 0x40, 0x80, 0xc0, 0x20 } },
+		{ 3, "size3-b", { 0x40, 0xe0, 0xa0, 0x60 } },
+		{ 4, "size4-a", { 0x40, 0x80, 0xc0, 0x20 } },
+		{ 4, "size4-b", { 0x40, 0xe0, 0xa0, 0x60 } },
+		{ 4, "alpha0",  { 0xff, 0x00, 0x00, 0x00 } },
+	};
+
+	comp_cases(0x1, 1, pack8, cases, ARRAY_SIZE(cases));
+}
+
 /*
  * The known-good triangle: three different vertex colours through the same
  * job, float32 colour attribute. This must reproduce the picture that
@@ -973,6 +1075,8 @@ static const struct test tests[] = {
 	{ "stock", test_stock },
 	{ "baseline", test_baseline },
 	{ "calibration", test_calibration },
+	{ "comp-f32", test_comp_f32 },
+	{ "comp-u8n", test_comp_u8n },
 	{ "ubyte", test_ubyte },
 	{ "ubyte-norm", test_ubyte_norm },
 	{ "sbyte", test_sbyte },
