@@ -130,15 +130,16 @@ divide by `2^n - 1`, the normalised signed formats convert as
 as stored. The full table with the sweep evidence is [[Geometry Submission]]
 §1.1, and the measured `sshort-norm` transition points are in §1.3.
 
-**Index fetch is measured in part, and two things in it are not.** Both U8
-(`0xdc000000`) and U16 (`0xec000000`) decode the same `[0,1,2]` triangle
-identically, an index names the attribute record of that number, and
+**Index fetch is measured except for index order.** U8 (`0xdc000000`) and U16
+(`0xec000000`) both decode, an index names its attribute record, and
 `DRAW_PRIMITIVES` counts elements: 2 draw nothing, 3 draw one triangle, 4 and 5
-add no pixels, 6 draw two. Cyclic permutations of three indices did not change
-the readback at all, and bits 0..19 of `DRAW_PRIMITIVES` behave like neither a
-byte nor an element offset - 1 draws nothing and 2 draws a 2080-pixel right-half
-triangle with the element-candidate apex colour. Both fields stay **unknown** in
-unit and meaning. [[Geometry Submission]] §3.1.
+add no pixels, 6 draw two. A U16 `INDEX_PTR` with an odd address is rounded
+down to the two-byte boundary and U8 pointers are byte-exact. Indices are
+little-endian. Bits 0..19 of `DRAW_PRIMITIVES` add their value to every decoded
+index - a base vertex - rather than offsetting the index stream, measured
+identically in both formats at offsets 1 and 2. Cyclic permutations of three
+indices still read back identically, so index order stays **unknown**.
+[[Geometry Submission]] §3.1.
 
 ### 2.1 The 0x100-word window structure
 

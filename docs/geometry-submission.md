@@ -483,20 +483,57 @@ Two elements are an incomplete triangle and draw nothing; four and five add no
 pixels over three, so trailing incomplete vertices are ignored; six draw the
 second triangle as well. The count is in elements.
 
-**Index pointer alignment.** Pointing `0x121` at `0x8260` with the same six
-bytes written at `0x8261`, and at `0x8280` with them at `0x8282`, drew nothing
-in both cases, so an odd index address does not decode to the same three
-indices. What the misaligned read returned is not isolated.
+**The U16 index pointer is rounded down to a two-byte boundary.** Records 256,
+512 and 768 repeat the positions of records 1, 2 and 3 with their own colours,
+so `[0,1,2]`, `[256,512,768]` and `[1,2,3]` are three draws with distinct corner
+signatures, each first run from an aligned pointer at zero offset: 8192 pixels
+with bbox 64..191 x 48..174, and 8588 pixels twice with bbox 45..190 x 48..181
+and different channel counts (r=3990 g=1118 b=3413 against r=0 g=6413 b=2133).
+The bytes `00 00 01 00 02 00 03 00` written at `0x8240` read as `[0,1,2]` from
+`0x8240`, `[256,512,768]` from `0x8241` and `[1,2,3]` from `0x8242`. With
+`INDEX_PTR` at `0x8241` the readback was byte for byte the `[0,1,2]` control -
+8192 pixels, bbox 64..191 x 48..174, the same corner samples and r=2710 g=2730
+b=2730 - so the fetch began at `0x8240` and the low bit of the pointer is
+ignored. Rounding up would have selected `[1,2,3]`, which was measured to look
+different. U8 with the pointer at `0x8281`, one byte into `00 01 02`, drew the
+baseline triangle unchanged, so U8 pointers are byte-exact and only U16 rounds.
 
-**Byte order is little-endian, weakly.** The payload `00 00 00 01 00 02` at
-`0x8240` drew nothing. Little-endian that is `[0,256,512]`, three collinear
-points on one screen row, so nothing rasterizes; big-endian it is `[0,1,2]`,
-which would have drawn the 8192-pixel triangle. Consistent with little-endian,
-but the evidence is the absence of a triangle.
+**Index byte order is little-endian.** Records 256 and 512 repeat the positions
+of records 1 and 2, so `[0,1,2]` and `[0,256,512]` describe the same triangle
+with different corner colours: the first reads r=2710 g=2730 b=2730 with red,
+green and blue corners, the second r=8192 g=0 b=0 with corner samples
+`ff0302ff`, `fff902ff` and `ff047dff`. The payload `00 00 00 01 00 02`, which is
+`[0,256,512]` little-endian and `[0,1,2]` big-endian, read back exactly as the
+`[0,256,512]` control - r=8192 g=0 b=0 with the same three corner samples - so
+the sequence decoded little-endian. Both candidates were drawn and are visibly
+different, so this no longer rests on the absence of a triangle.
 
-**`DRAW_PRIMITIVES` bits 0..19 remain unresolved.** Two discriminators were run
-with the full draw word programmed and the index pointer at the start of each
-region:
+**`DRAW_PRIMITIVES` bits 0..19 add a base vertex to every decoded index; they do
+not move the index stream.** The pointer stayed at `0x8200` holding
+`00 00 02 00 04 00 01 00 03 00` (`[0,2,4,1,3]`) while only the draw word
+changed, with three elements drawn:
+
+| mode | word | observed | matching zero-offset control |
+|:--|:--|:--|:--|
+| U16 | `0x00200000` | 5830 px, x 45..127 y 16..180, r=1426 | `[0,2,4]` |
+| U16 | `0x00200001` | 5830 px, x 128..210 y 43..207, r=2918 | `[1,3,5]`, i.e. `[0,2,4]+1` |
+| U16 | `0x00200002` | 13048 px, x 45..235 y 16..181, r=2705 | `[2,4,6]`, i.e. `[0,2,4]+2` |
+| U8 | `0x00200000` | 5830 px, x 45..127 y 16..180, r=1426 | `[0,2,4]` |
+| U8 | `0x00200001` | 5830 px, x 128..210 y 43..207, r=2918 | `[1,3,5]` |
+| U8 | `0x00200002` | 13048 px, x 45..235 y 16..181, r=2705 | `[2,4,6]` |
+
+Every observed readback matched its direct control in pixel count, bounding box,
+corner samples and channel counts. None matched the byte-offset candidate for
++1 (`[512,1024,256]`: 5830 px but bbox x 45..127), the element-offset candidate
+for +1 (`[2,4,1]`: 7988 px, bbox x 45..210) or the unchanged sequence. The same
+behaviour in U8 and U16 is what an index transformation gives and not what a
+stream offset gives, since the byte distance of one element changes with the
+format. Every record used was inside the initialised 1026-record table.
+
+What the three experiments do not settle: why cyclic index permutations read
+back identically (§ above), pointer rounding at addresses other than `0x8241`,
+and offset values above 2. The pointer rounding was measured on one odd address
+and the offset on two values, and both are documented only for what was run.
 
 | pointer | word | observed |
 |:--|:--|:--|
