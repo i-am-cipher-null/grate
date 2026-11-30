@@ -551,6 +551,176 @@ count and right-half bbox say the geometry was not that triangle. So the offset
 is not simply "1 byte" or "1 element", and its unit stays **unknown**. It
 reproduces exactly, so it is a real property of the path and not readback noise.
 
+## 3.2 Non-indexed vertex selection (measured)
+
+`DRAW_PARAMS.INDEX_MODE` = 0 selects the non-indexed path: `0xcc000000`
+instead of the indexed `0xec000000`, with the attribute format, stride, address
+words, shader and render target unchanged. `DRAW_PRIMITIVES` keeps both of its
+meanings from §3.1 - element count in bits 20..31, stored minus one, and the base
+vertex in bits 0..19. The index-pointer register block is still programmed, but
+the buffer it names is not read (below).
+
+The indexed gate was reproduced twice before anything here was varied: `[0,1,2]`
+through `0x8200` with `0xec000000` and `0x00200000` gave 8192 pixels, bbox
+x 64..191 y 48..174, corner samples `f8`/`f9`/`f9` and r=2710 g=2730 b=2730. The
+first non-indexed draw (`0xcc000000`, `0x00200000`, same records) reproduced
+that control exactly: same pixel count, bounding box, corner samples and channel
+counts, and the same whole-surface FNV-1a hash `5eaef4479bdb63c3`; a `memcmp` of
+the saved readback also matched. Every result below is compared against a direct
+indexed control drawn in the same process from the same records, so the
+comparison is between two submissions of the same job, not between sessions.
+
+### Reference signatures
+
+Records 0..2 are the known-good triangle. Records 3..6 add the positions
+`(0.78,-0.70)`, `(0.92,0.55)`, `(0.72,0.90)` and `(0.35,0.20)`, and records
+256..258 repeat the positions of 0..2 with different colours; all ten records
+carry distinct saturated colours. The indexed controls, all drawn before the
+non-indexed cases that refer to them:
+
+| control | indices | drawn | bbox | r / g / b |
+|:--|:--|--:|:--|:--|
+| REF0 | `[0,1,2]` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 |
+| REF1 | `[1,2,3]` | 1638 | x 67..227 y 22..47 | 0 / 1222 / 406 |
+| REF2 | `[2,3,4]` | 3097 | x 192..245 y 23..181 | 0 / 1535 / 1543 |
+| REF3 | `[3,4,5]` | 2449 | x 220..245 y 29..226 | 811 / 811 / 811 |
+| REF4 | `[4,5,6]` | 2208 | x 173..245 y 138..226 | 1026 / 290 / 877 |
+| REF256 | `[256,257,258]` | 8192 | x 64..191 y 48..174 | 0 / 0 / 8192 |
+
+The six signatures are mutually distinct, each drew visibly, and a signature
+counts as matched only when pixel count, bounding box and the whole-surface hash
+all agree.
+
+### `DRAW_PARAMS.FIRST` is ignored
+
+FIRST varies in bits 0..23 while the index mode, primitive type, count, draw
+offset and attribute pointers stay fixed:
+
+| FIRST | word | drawn | bbox | r / g / b | matched |
+|--:|:--|--:|:--|:--|:--|
+| 0 | `0xcc000000` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 | REF0 |
+| 1 | `0xcc000001` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 | REF0 |
+| 2 | `0xcc000002` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 | REF0 |
+| 3 | `0xcc000003` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 | REF0 |
+| 256 | `0xcc000100` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 | REF0 |
+
+Every value read back with the REF0 hash `5eaef4479bdb63c3`. REF1, REF2 and
+REF3 were ruled out by pixel count and hash; REF256, which repeats REF0's
+geometry with different colours, was ruled out by its hash (`ec2c40389133f447`,
+8192 pixels all blue). So neither the positions nor the colours moved when FIRST
+changed: both attributes still came from records 0, 1 and 2. FIRST does not add to the generated vertex number, and it does not
+select a position record independently of its colour record. This matches the
+indexed result that FIRST does not affect attribute fetching, but it is measured
+here for non-indexed draws and not derived from that.
+
+### `DRAW_PRIMITIVES.OFFSET` does add to the vertex number
+
+FIRST is held at 0 and only bits 0..19 of `DRAW_PRIMITIVES` change:
+
+| OFFSET | word | drawn | bbox | r / g / b | matched |
+|--:|:--|--:|:--|:--|:--|
+| 0 | `0x00200000` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 | REF0 |
+| 1 | `0x00200001` | 1638 | x 67..227 y 22..47 | 0 / 1222 / 406 | REF1 |
+| 2 | `0x00200002` | 3097 | x 192..245 y 23..181 | 0 / 1535 / 1543 | REF2 |
+
+Each result reproduced its control exactly, hashes included
+(`8c7091b362a45ae1` for offset 1, `be0f3c0f0492cc0d` for offset 2), so both the
+position and the colour record shift with the offset. In non-indexed mode the
+field therefore does what it does to a decoded index in §3.1: it adds a base
+vertex.
+
+### FIRST and OFFSET do not combine
+
+| test | FIRST | OFFSET | assignment candidate | observed | matched |
+|:--|--:|--:|:--|:--|:--|
+| COMBO11 | 1 | 1 | `[2,3,4]` (REF2) | 1638 px, x 67..227 y 22..47 | REF1 `[1,2,3]` |
+| COMBO21 | 2 | 1 | `[3,4,5]` (REF3) | 1638 px, x 67..227 y 22..47 | REF1 `[1,2,3]` |
+| COMBO12 | 1 | 2 | `[3,4,5]` (REF3) | 3097 px, x 192..245 y 23..181 | REF2 `[2,3,4]` |
+
+The additive candidate sequences were not reproduced. COMBO21, with FIRST 2 and
+OFFSET 1, drew the same surface as COMBO11 and as REF1; COMBO12, with FIRST 1 and
+OFFSET 2, drew REF2. The offset alone accounts for the generated vertex numbers,
+and FIRST contributes nothing on top of it.
+
+### Attribute pointer offsets stay independent
+
+The attribute address is `base[n] + offset[n] + v * stride[n]` (§1.4), and the
+per-attribute byte offsets are independent of the generated vertex number:
+
+| test | FIRST | position | colour | observed | matched |
+|:--|--:|--:|--:|:--|:--|
+| PTR_BASE | 0 | +0 | +0 | 8192 px, x 64..191 y 48..174 | REF0 |
+| PTR_FIRST | 1 | +0 | +0 | 8192 px, x 64..191 y 48..174 | REF0 |
+| PTR_SHIFT | 0 | +16 | +16 | 1638 px, x 67..227 y 22..47 | REF1 |
+| PTR_COMBINED | 1 | +16 | +16 | 1638 px, x 67..227 y 22..47 | REF1 |
+| PTR_ASYM | 1 | +0 | +16 | 8192 px, x 64..191 y 48..174 | REF0 with colours from 1,2,3 |
+
+PTR_FIRST and PTR_SHIFT are different surfaces, so FIRST did not act like a
+one-record pointer shift. PTR_COMBINED equals PTR_SHIFT, so adding FIRST to a
+shifted pointer changed nothing. PTR_ASYM kept the REF0 geometry (positions from
+records 0, 1, 2) while reading colours from records 1, 2, 3: 8192 pixels, the
+same bbox, samples `ff03fd05`/`fff90704`/`ff04fcf9`, r=0 g=6144 b=2048, hash
+`fdd6039b6f1fca43`, byte-identical to the indexed control drawn with indices
+`[0,1,2]` and the colour pointer moved +16 - and different from REF0. The
+position and colour pointers therefore move independently, and FIRST moves
+neither.
+
+### The count is the number of sequential vertices
+
+| count | `DRAW_PRIMITIVES` | drawn | bbox | matched |
+|--:|:--|--:|:--|:--|
+| 1 | `0x00000000` | 0 | - | empty |
+| 2 | `0x00100000` | 0 | - | empty |
+| 3 | `0x00200000` | 8192 | x 64..191 y 48..174 | REF0 |
+| 4 | `0x00300000` | 8192 | x 64..191 y 48..174 | REF0 |
+| 5 | `0x00400000` | 8192 | x 64..191 y 48..174 | REF0 |
+| 6 | `0x00500000` | 10641 | x 64..245 y 29..226 | REF6 |
+
+Counts 1 and 2 submitted successfully and left the surface at the background
+value - an incomplete triangle, not a submission failure (the channel health
+check and the submit both succeeded). Counts 4 and 5 add no pixels over 3, so the
+trailing incomplete vertices are dropped. Count 6 drew both triangles: 10641
+pixels, r=3521 g=3541 b=3541, hash `bf595836ae445074`, identical to the indexed
+control with six elements `[0,1,2,3,4,5]`. The count is therefore in vertices,
+stored minus one, exactly as in indexed mode.
+
+### `INDEX_PTR` is ignored in this mode
+
+With `0xcc000000`, FIRST 0, offset 0 and count 3, the same draw ran with the
+index pointer on a `[0,1,2]` buffer (`0x8200`) and on a `[5,4,3]` buffer
+(`0x8260`):
+
+| buffer | pointer | drawn | bbox | r / g / b | matched |
+|:--|:--|--:|:--|:--|:--|
+| `[0,1,2]` | `0x8200` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 | REF0 |
+| `[5,4,3]` | `0x8260` | 8192 | x 64..191 y 48..174 | 2710 / 2730 / 2730 | REF0, memcmp equal |
+
+The two surfaces are identical byte for byte, and the `[5,4,3]` buffer did not
+produce its indexed control (REF543: 2449 pixels, x 220..245 y 29..226,
+r=811 g=811 b=810). The index buffer contents and the pointer have no effect on
+non-indexed vertex selection.
+
+### The resulting rule
+
+For a non-indexed draw with `INDEX_MODE` = 0, the vertex number used by the
+attribute fetch is
+
+```
+v = DRAW_PRIMITIVES.OFFSET + i
+```
+
+where `i` counts vertices from zero within the submitted draw. `FIRST` does not
+enter it, and the attribute address is still
+`base[n] + offset[n] + v * stride[n]`. This is measured at offsets 0, 1 and 2
+with counts 1..6, combined with FIRST values 0, 1, 2, 3 and 256; the closed form
+is inferred from those points.
+
+Not settled: what FIRST controls at all. No value tested in either index mode
+has changed a fetched attribute, so the field is **unknown** rather than described
+as unused. Also untested: offsets and counts beyond the values above, offsets
+large enough to run past the initialised record table, and any primitive type
+other than the triangle list used throughout.
+
 ## 4. Drawing configuration (`0x122`)
 
 How the VPE interprets the input vertices: primitive type and whether an index
@@ -567,3 +737,4 @@ buffer is used.
 | Bits | Meaning |
 |-----:|:--|
 | 20..31 | number of elements, minus 1 |
+| 0..19 | base vertex, added to every generated vertex number (sections 3.1 and 3.2) |

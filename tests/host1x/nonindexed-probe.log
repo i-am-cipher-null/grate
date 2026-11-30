@@ -1,0 +1,265 @@
+# idx-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T23:10:33Z
+Hardware	: Toshiba AC100 / Dynabook AZ
+ii  nvidia-tegra                          16.3-0ubuntu2                              armhf        NVIDIA binary Xorg driver for Tegra2 (ventana) GPUs.
+=== nonindexed-refs
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas nonindexed-refs/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas nonindexed-refs/?: record 0: pos=00000000 3f000000 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas nonindexed-refs/?: record 1: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas nonindexed-refs/?: record 2: pos=3f000000 bf000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas nonindexed-refs/?: record 3: pos=3f47ae14 bf333333 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas nonindexed-refs/?: record 4: pos=3f6b851f 3f0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas nonindexed-refs/?: record 5: pos=3f3851ec 3f666666 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas nonindexed-refs/?: record 6: pos=3eb33333 3e4ccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas nonindexed-refs/?: record 256: pos=00000000 3f000000 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas nonindexed-refs/?: record 257: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas nonindexed-refs/?: record 258: pos=3f000000 bf000000 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas nonindexed-refs/REF0: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+ok nonindexed-refs/REF0: REF0 drew 8192 pixels, bbox x 64..191 y 48..174
+meas nonindexed-refs/REF1: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8210 gpu=00008210 pb=0100020003000000 idx=[1,2,3] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+ok nonindexed-refs/REF1: REF1 drew 1638 pixels, bbox x 67..227 y 22..47
+meas nonindexed-refs/REF2: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8220 gpu=00008220 pb=0200030004000000 idx=[2,3,4] drawn=3097 bbox x 192..245 y 23..181 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1535 b=1543 hash=be0f3c0f0492cc0d
+ok nonindexed-refs/REF2: REF2 drew 3097 pixels, bbox x 192..245 y 23..181
+meas nonindexed-refs/REF3: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8230 gpu=00008230 pb=0300040005000000 idx=[3,4,5] drawn=2449 bbox x 220..245 y 29..226 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=811 g=811 b=811 hash=def559e8950fa344
+ok nonindexed-refs/REF3: REF3 drew 2449 pixels, bbox x 220..245 y 29..226
+meas nonindexed-refs/REF4: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8240 gpu=00008240 pb=0400050006000000 idx=[4,5,6] drawn=2208 bbox x 173..245 y 138..226 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1026 g=290 b=877 hash=f7a46405ca094daf
+ok nonindexed-refs/REF4: REF4 drew 2208 pixels, bbox x 173..245 y 138..226
+meas nonindexed-refs/REF256: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8250 gpu=00008250 pb=0001010102010000 idx=[256,257,258] drawn=8192 bbox x 64..191 y 48..174 A=fffd047f B=fffd7f03 C=ff827f7e D=11111111 E=11111111 r=0 g=0 b=8192 hash=ec2c40389133f447
+ok nonindexed-refs/REF256: REF256 drew 8192 pixels, bbox x 64..191 y 48..174
+ok nonindexed-refs/REF256: the 6 references are mutually distinct
+meas nonindexed-refs/REF256: health=ok submissions=6 refs=6
+summary: 8 checks, 0 failed
+=== nonindexed-base
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas nonindexed-base/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas nonindexed-base/?: record 0: pos=00000000 3f000000 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas nonindexed-base/?: record 1: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas nonindexed-base/?: record 2: pos=3f000000 bf000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas nonindexed-base/?: record 3: pos=3f47ae14 bf333333 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas nonindexed-base/?: record 4: pos=3f6b851f 3f0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas nonindexed-base/?: record 5: pos=3f3851ec 3f666666 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas nonindexed-base/?: record 6: pos=3eb33333 3e4ccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas nonindexed-base/?: record 256: pos=00000000 3f000000 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas nonindexed-base/?: record 257: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas nonindexed-base/?: record 258: pos=3f000000 bf000000 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas nonindexed-base/REF0: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-base/NI-first0: mode=cc000000 im=0 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-base/NI-first0: NI-first0: cmp expected=REF0 REF0:match matched=REF0 note=gate
+ok nonindexed-base/NI-first0: FIRST=0 OFFSET=0 in non-indexed mode reproduces REF0 byte for byte (hash 5eaef4479bdb63c3 vs 5eaef4479bdb63c3)
+meas nonindexed-base/NI-first0: health=ok submissions=2 gate=pass
+summary: 2 checks, 0 failed
+=== nonindexed-first
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas nonindexed-first/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas nonindexed-first/?: record 0: pos=00000000 3f000000 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas nonindexed-first/?: record 1: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas nonindexed-first/?: record 2: pos=3f000000 bf000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas nonindexed-first/?: record 3: pos=3f47ae14 bf333333 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas nonindexed-first/?: record 4: pos=3f6b851f 3f0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas nonindexed-first/?: record 5: pos=3f3851ec 3f666666 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas nonindexed-first/?: record 6: pos=3eb33333 3e4ccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas nonindexed-first/?: record 256: pos=00000000 3f000000 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas nonindexed-first/?: record 257: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas nonindexed-first/?: record 258: pos=3f000000 bf000000 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas nonindexed-first/REF0: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-first/REF1: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8210 gpu=00008210 pb=0100020003000000 idx=[1,2,3] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-first/REF2: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8220 gpu=00008220 pb=0200030004000000 idx=[2,3,4] drawn=3097 bbox x 192..245 y 23..181 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1535 b=1543 hash=be0f3c0f0492cc0d
+meas nonindexed-first/REF3: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8230 gpu=00008230 pb=0300040005000000 idx=[3,4,5] drawn=2449 bbox x 220..245 y 29..226 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=811 g=811 b=811 hash=def559e8950fa344
+meas nonindexed-first/REF256: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8250 gpu=00008250 pb=0001010102010000 idx=[256,257,258] drawn=8192 bbox x 64..191 y 48..174 A=fffd047f B=fffd7f03 C=ff827f7e D=11111111 E=11111111 r=0 g=0 b=8192 hash=ec2c40389133f447
+meas nonindexed-first/FIRST0: mode=cc000000 im=0 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-first/FIRST0: FIRST0: cmp expected=REF0 REF0:match REF1:differ REF2:differ REF3:differ REF256:differ matched=REF0
+meas nonindexed-first/FIRST0: FIRST 0 -> REF0
+meas nonindexed-first/FIRST1: mode=cc000001 im=0 first=1 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-first/FIRST1: FIRST1: cmp expected=REF1 REF0:match REF1:differ REF2:differ REF3:differ REF256:differ matched=REF0
+meas nonindexed-first/FIRST1: FIRST 1 -> REF0
+meas nonindexed-first/FIRST2: mode=cc000002 im=0 first=2 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-first/FIRST2: FIRST2: cmp expected=REF2 REF0:match REF1:differ REF2:differ REF3:differ REF256:differ matched=REF0
+meas nonindexed-first/FIRST2: FIRST 2 -> REF0
+meas nonindexed-first/FIRST3: mode=cc000003 im=0 first=3 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-first/FIRST3: FIRST3: cmp expected=REF3 REF0:match REF1:differ REF2:differ REF3:differ REF256:differ matched=REF0
+meas nonindexed-first/FIRST3: FIRST 3 -> REF0
+meas nonindexed-first/FIRST256: mode=cc000100 im=0 first=256 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-first/FIRST256: FIRST256: cmp expected=REF256 REF0:match REF1:differ REF2:differ REF3:differ REF256:differ matched=REF0
+meas nonindexed-first/FIRST256: FIRST 256 -> REF0
+meas nonindexed-first/FIRST256: health=ok submissions=10
+summary: 1 checks, 0 failed
+=== nonindexed-offset
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas nonindexed-offset/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas nonindexed-offset/?: record 0: pos=00000000 3f000000 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas nonindexed-offset/?: record 1: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas nonindexed-offset/?: record 2: pos=3f000000 bf000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas nonindexed-offset/?: record 3: pos=3f47ae14 bf333333 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas nonindexed-offset/?: record 4: pos=3f6b851f 3f0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas nonindexed-offset/?: record 5: pos=3f3851ec 3f666666 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas nonindexed-offset/?: record 6: pos=3eb33333 3e4ccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas nonindexed-offset/?: record 256: pos=00000000 3f000000 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas nonindexed-offset/?: record 257: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas nonindexed-offset/?: record 258: pos=3f000000 bf000000 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas nonindexed-offset/REF0: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-offset/REF1: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8210 gpu=00008210 pb=0100020003000000 idx=[1,2,3] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-offset/REF2: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8220 gpu=00008220 pb=0200030004000000 idx=[2,3,4] drawn=3097 bbox x 192..245 y 23..181 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1535 b=1543 hash=be0f3c0f0492cc0d
+meas nonindexed-offset/OFFSET0: mode=cc000000 im=0 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-offset/OFFSET0: OFFSET0: cmp expected=REF0 REF0:match REF1:differ REF2:differ matched=REF0
+meas nonindexed-offset/OFFSET0: OFFSET 0 -> REF0
+meas nonindexed-offset/OFFSET1: mode=cc000000 im=0 first=0 dp=00200001 count=3 off=1 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-offset/OFFSET1: OFFSET1: cmp expected=REF1 REF0:differ REF1:match REF2:differ matched=REF1
+meas nonindexed-offset/OFFSET1: OFFSET 1 -> REF1
+meas nonindexed-offset/OFFSET2: mode=cc000000 im=0 first=0 dp=00200002 count=3 off=2 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=3097 bbox x 192..245 y 23..181 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1535 b=1543 hash=be0f3c0f0492cc0d
+meas nonindexed-offset/OFFSET2: OFFSET2: cmp expected=REF2 REF0:differ REF1:differ REF2:match matched=REF2
+meas nonindexed-offset/OFFSET2: OFFSET 2 -> REF2
+meas nonindexed-offset/OFFSET2: health=ok submissions=6
+summary: 1 checks, 0 failed
+=== nonindexed-combo
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas nonindexed-combo/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas nonindexed-combo/?: record 0: pos=00000000 3f000000 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas nonindexed-combo/?: record 1: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas nonindexed-combo/?: record 2: pos=3f000000 bf000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas nonindexed-combo/?: record 3: pos=3f47ae14 bf333333 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas nonindexed-combo/?: record 4: pos=3f6b851f 3f0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas nonindexed-combo/?: record 5: pos=3f3851ec 3f666666 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas nonindexed-combo/?: record 6: pos=3eb33333 3e4ccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas nonindexed-combo/?: record 256: pos=00000000 3f000000 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas nonindexed-combo/?: record 257: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas nonindexed-combo/?: record 258: pos=3f000000 bf000000 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas nonindexed-combo/REF1: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8210 gpu=00008210 pb=0100020003000000 idx=[1,2,3] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-combo/REF2: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8220 gpu=00008220 pb=0200030004000000 idx=[2,3,4] drawn=3097 bbox x 192..245 y 23..181 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1535 b=1543 hash=be0f3c0f0492cc0d
+meas nonindexed-combo/REF3: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8230 gpu=00008230 pb=0300040005000000 idx=[3,4,5] drawn=2449 bbox x 220..245 y 29..226 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=811 g=811 b=811 hash=def559e8950fa344
+meas nonindexed-combo/REF4: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8240 gpu=00008240 pb=0400050006000000 idx=[4,5,6] drawn=2208 bbox x 173..245 y 138..226 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1026 g=290 b=877 hash=f7a46405ca094daf
+meas nonindexed-combo/COMBO11: mode=cc000001 im=0 first=1 dp=00200001 count=3 off=1 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-combo/COMBO11: COMBO11: cmp expected=REF2 REF1:match REF2:differ REF3:differ REF4:differ matched=REF1
+meas nonindexed-combo/COMBO11: first=1 offset=1 -> REF1
+meas nonindexed-combo/COMBO21: mode=cc000002 im=0 first=2 dp=00200001 count=3 off=1 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-combo/COMBO21: COMBO21: cmp expected=REF3 REF1:match REF2:differ REF3:differ REF4:differ matched=REF1
+meas nonindexed-combo/COMBO21: first=2 offset=1 -> REF1
+meas nonindexed-combo/COMBO12: mode=cc000001 im=0 first=1 dp=00200002 count=3 off=2 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=3097 bbox x 192..245 y 23..181 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1535 b=1543 hash=be0f3c0f0492cc0d
+meas nonindexed-combo/COMBO12: COMBO12: cmp expected=REF3 REF1:differ REF2:match REF3:differ REF4:differ matched=REF2
+meas nonindexed-combo/COMBO12: first=1 offset=2 -> REF2
+meas nonindexed-combo/COMBO12: health=ok submissions=7
+summary: 1 checks, 0 failed
+=== nonindexed-ptrs
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas nonindexed-ptrs/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas nonindexed-ptrs/?: record 0: pos=00000000 3f000000 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas nonindexed-ptrs/?: record 1: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas nonindexed-ptrs/?: record 2: pos=3f000000 bf000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas nonindexed-ptrs/?: record 3: pos=3f47ae14 bf333333 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas nonindexed-ptrs/?: record 4: pos=3f6b851f 3f0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas nonindexed-ptrs/?: record 5: pos=3f3851ec 3f666666 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas nonindexed-ptrs/?: record 6: pos=3eb33333 3e4ccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas nonindexed-ptrs/?: record 256: pos=00000000 3f000000 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas nonindexed-ptrs/?: record 257: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas nonindexed-ptrs/?: record 258: pos=3f000000 bf000000 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas nonindexed-ptrs/REF0: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-ptrs/REF1: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8210 gpu=00008210 pb=0100020003000000 idx=[1,2,3] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-ptrs/REF2: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8220 gpu=00008220 pb=0200030004000000 idx=[2,3,4] drawn=3097 bbox x 192..245 y 23..181 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1535 b=1543 hash=be0f3c0f0492cc0d
+meas nonindexed-ptrs/REF0C: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4110:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff03fd05 B=fff90704 C=ff04fcf9 D=11111111 E=11111111 r=0 g=6144 b=2048 hash=fdd6039b6f1fca43
+meas nonindexed-ptrs/PTR_BASE: mode=cc000000 im=0 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-ptrs/PTR_FIRST: mode=cc000001 im=0 first=1 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-ptrs/PTR_SHIFT: mode=cc000000 im=0 first=0 dp=00200000 count=3 off=0 pos=0010:0000104d col=4110:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-ptrs/PTR_COMBINED: mode=cc000001 im=0 first=1 dp=00200000 count=3 off=0 pos=0010:0000104d col=4110:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=1638 bbox x 67..227 y 22..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=1222 b=406 hash=8c7091b362a45ae1
+meas nonindexed-ptrs/PTR_ASYM: mode=cc000001 im=0 first=1 dp=00200000 count=3 off=0 pos=0000:0000104d col=4110:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff03fd05 B=fff90704 C=ff04fcf9 D=11111111 E=11111111 r=0 g=6144 b=2048 hash=fdd6039b6f1fca43
+meas nonindexed-ptrs/PTR_ASYM: PTR_BASE: cmp expected=REF0 REF0:match REF1:differ REF2:differ REF0C:differ matched=REF0
+meas nonindexed-ptrs/PTR_ASYM: PTR_FIRST: cmp expected=REF1 REF0:match REF1:differ REF2:differ REF0C:differ matched=REF0
+meas nonindexed-ptrs/PTR_ASYM: PTR_SHIFT: cmp expected=REF1 REF0:differ REF1:match REF2:differ REF0C:differ matched=REF1
+meas nonindexed-ptrs/PTR_ASYM: PTR_COMBINED: cmp expected=REF2 REF0:differ REF1:match REF2:differ REF0C:differ matched=REF1
+meas nonindexed-ptrs/PTR_ASYM: PTR_ASYM: cmp expected=REF0C REF0:differ REF1:differ REF2:differ REF0C:match matched=REF0C note=REF0 would mean the colour pointer offset did not apply
+meas nonindexed-ptrs/PTR_ASYM: PTR_FIRST vs PTR_SHIFT: different (hash 5eaef4479bdb63c3 vs 8c7091b362a45ae1)
+meas nonindexed-ptrs/PTR_ASYM: health=ok submissions=9
+summary: 1 checks, 0 failed
+=== nonindexed-count
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas nonindexed-count/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas nonindexed-count/?: record 0: pos=00000000 3f000000 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas nonindexed-count/?: record 1: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas nonindexed-count/?: record 2: pos=3f000000 bf000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas nonindexed-count/?: record 3: pos=3f47ae14 bf333333 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas nonindexed-count/?: record 4: pos=3f6b851f 3f0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas nonindexed-count/?: record 5: pos=3f3851ec 3f666666 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas nonindexed-count/?: record 6: pos=3eb33333 3e4ccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas nonindexed-count/?: record 256: pos=00000000 3f000000 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas nonindexed-count/?: record 257: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas nonindexed-count/?: record 258: pos=3f000000 bf000000 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas nonindexed-count/REF0: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-count/REF6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8270 gpu=00008270 pb=0000010002000300 idx=[0,1,2,3,4,5] drawn=10641 bbox x 64..245 y 29..226 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=3521 g=3541 b=3541 hash=bf595836ae445074
+meas nonindexed-count/COUNT1: mode=cc000000 im=0 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas nonindexed-count/COUNT1: COUNT1: cmp expected=- REF0:differ REF6:differ matched=none
+meas nonindexed-count/COUNT1: count 1 -> none
+meas nonindexed-count/COUNT2: mode=cc000000 im=0 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas nonindexed-count/COUNT2: COUNT2: cmp expected=- REF0:differ REF6:differ matched=none
+meas nonindexed-count/COUNT2: count 2 -> none
+meas nonindexed-count/COUNT3: mode=cc000000 im=0 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-count/COUNT3: COUNT3: cmp expected=REF0 REF0:match REF6:differ matched=REF0
+meas nonindexed-count/COUNT3: count 3 -> REF0
+meas nonindexed-count/COUNT4: mode=cc000000 im=0 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-count/COUNT4: COUNT4: cmp expected=REF0 REF0:match REF6:differ matched=REF0
+meas nonindexed-count/COUNT4: count 4 -> REF0
+meas nonindexed-count/COUNT5: mode=cc000000 im=0 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-count/COUNT5: COUNT5: cmp expected=REF0 REF0:match REF6:differ matched=REF0
+meas nonindexed-count/COUNT5: count 5 -> REF0
+meas nonindexed-count/COUNT6: mode=cc000000 im=0 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=10641 bbox x 64..245 y 29..226 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=3521 g=3541 b=3541 hash=bf595836ae445074
+meas nonindexed-count/COUNT6: COUNT6: cmp expected=REF6 REF0:differ REF6:match matched=REF6
+meas nonindexed-count/COUNT6: count 6 -> REF6
+meas nonindexed-count/COUNT6: COUNT1: drawn=0 bbox x 1073741824..0 y 1073741824..0 empty
+meas nonindexed-count/COUNT6: COUNT2: drawn=0 bbox x 1073741824..0 y 1073741824..0 empty
+meas nonindexed-count/COUNT6: health=ok submissions=8
+summary: 1 checks, 0 failed
+=== nonindexed-idxptr
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas nonindexed-idxptr/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas nonindexed-idxptr/?: record 0: pos=00000000 3f000000 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas nonindexed-idxptr/?: record 1: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas nonindexed-idxptr/?: record 2: pos=3f000000 bf000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas nonindexed-idxptr/?: record 3: pos=3f47ae14 bf333333 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas nonindexed-idxptr/?: record 4: pos=3f6b851f 3f0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas nonindexed-idxptr/?: record 5: pos=3f3851ec 3f666666 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas nonindexed-idxptr/?: record 6: pos=3eb33333 3e4ccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas nonindexed-idxptr/?: record 256: pos=00000000 3f000000 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas nonindexed-idxptr/?: record 257: pos=bf000000 bf000000 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas nonindexed-idxptr/?: record 258: pos=3f000000 bf000000 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas nonindexed-idxptr/REF0: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-idxptr/REF543: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8260 gpu=00008260 pb=0500040003000000 idx=[5,4,3] drawn=2449 bbox x 220..245 y 29..226 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=811 g=811 b=810 hash=3d7d65366ed60236
+meas nonindexed-idxptr/NI-ptr-012: mode=cc000000 im=0 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8200 gpu=00008200 pb=0000010002000000 idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-idxptr/NI-ptr-543: mode=cc000000 im=0 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8260 gpu=00008260 pb=0500040003000000 idx=[5,4,3] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas nonindexed-idxptr/NI-ptr-543: NI-ptr-012: cmp expected=REF0 REF0:match REF543:differ matched=REF0
+meas nonindexed-idxptr/NI-ptr-543: NI-ptr-543: cmp expected=REF0 REF0:match REF543:differ matched=REF0 note=the index pointer moved but the same records must be used
+meas nonindexed-idxptr/NI-ptr-543: NI-ptr-012 vs NI-ptr-543: identical (memcmp equal, hash 5eaef4479bdb63c3 vs 5eaef4479bdb63c3)
+ok nonindexed-idxptr/NI-ptr-543: the two index buffers produce the same non-indexed surface
+ok nonindexed-idxptr/NI-ptr-543: the [5,4,3] index buffer did not select REF543
+meas nonindexed-idxptr/NI-ptr-543: health=ok submissions=4
+summary: 3 checks, 0 failed
+=== done
+recorded in /home/freebuff/src/grate/tests/host1x/nonindexed-probe.log

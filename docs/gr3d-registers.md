@@ -141,6 +141,23 @@ identically in both formats at offsets 1 and 2. Cyclic permutations of three
 indices still read back identically, so index order stays **unknown**.
 [[Geometry Submission]] §3.1.
 
+**Non-indexed draws generate `v = OFFSET + i`; `FIRST` is ignored.** With
+`INDEX_MODE` = 0 (`0xcc000000`) and the indexed attribute configuration
+unchanged, `DRAW_PRIMITIVES` bits 0..19 still add a base vertex: offset 1 draws
+the `[1,2,3]` triangle and offset 2 the `[2,3,4]` one, each byte for byte
+identical to its indexed control, positions and colours together.
+`DRAW_PARAMS.FIRST` changed nothing at 0, 1, 2, 3 or 256 - every value
+reproduced the `[0,1,2]` surface - and combined with an offset it still added
+nothing, so the two fields do not combine. The attribute pointers stay
+independent of the generated vertex number: +16 bytes on both attributes
+reproduces the `[1,2,3]` surface with FIRST at 0, and moving only the colour
+pointer +16 keeps the positions on records 0,1,2 while the colours come from
+1,2,3, as the address formula predicts. `INDEX_PTR` is ignored in
+this mode: two different index buffers drew the same surface byte for byte.
+Counts 1..6 behave as sequential vertices (1 and 2 draw nothing, 4 and 5 add no
+pixels over 3, 6 draws both triangles) with the count still stored minus one.
+[[Geometry Submission]] §3.2.
+
 ### 2.1 The 0x100-word window structure
 
 Each unit owns a whole 0x100-word window and uses only the bottom of it, which is
