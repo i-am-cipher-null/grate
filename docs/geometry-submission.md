@@ -39,7 +39,71 @@ word is the memory address, the second the format description.
 The measured word `0x0000104d` is a `vec4` float32 attribute: format `0xd`, size
 4, stride 16. An earlier revision of this table gave the size field as 4..6 and
 the stride as 8..19; neither narrower bound is established, and the size field has
-to be at least 4 bits to hold the value 4.
+to be at least 4 bits to hold the value 4. The `type` field itself is measured across
+all fifteen codes; the `size` and `stride` boundaries are not
+(see section 1.1).
+
+The address word is a byte address and the hardware adds nothing to it: the
+relocation the driver writes is the whole address. Grate currently builds that
+relocation with `attr->bo->offset` as the *offset* argument of
+`HOST1X_PUSHBUF_RELOCATE()`, which already adds the BO's own offset, so a BO
+that does not start at offset 0 would be addressed twice as far in. That is a
+suspected driver bug and says nothing about the hardware address behaviour; the
+probe passes 0 and 0x30 and the hardware takes them literally.
+
+## 1.1 Attribute format conversion (measured)
+
+All fifteen codes the header defines are present and all fifteen draw when
+written to the type field; none was rejected and none blanked the triangle, so
+"14 formats" in earlier notes counted 0..13. The measurement is
+`tests/host1x/idx-probe.c`, recorded in `tests/host1x/idx-probe.log`:
+
+* only the four type bits of `ATTRIB_MODE` vary; `size` stays 4 and `stride`
+  stays 16, the position attribute and its data are the known-good ones, and the
+  draw is `DRAW_PARAMS = 0xec000000`, `DRAW_PRIMITIVES = 0x00200000`;
+* all three vertices carry identical bytes, so the interpolated colour is the
+  converted attribute and interpolation cannot explain a difference;
+* the render target is RGBA8888, so a channel of `0xff` means ">= 1.0" and
+  `0x00` means "<= 0.0". The clamp is observed at the target; it is not
+  localised to the fetch;
+* component 4 was held at the format's encoding of 1.0 in every run, so only
+  components 1..3 carry probe values.
+
+Readback calibration through the whole path, with a float32 attribute and a
+solid colour: `0.0 -> 0x00`, `0.125 -> 0x20`, `0.25 -> 0x40`,
+`0.375 -> 0x60`, `0.5 -> 0x7f`, `0.625 -> 0x9f`, `0.75 -> 0xbf`,
+`1.0 -> 0xff`. That is `round(v * 255)` to within about one LSB, which the
+varying stage costs. Single 8-bit samples therefore carry a +-1 LSB
+uncertainty; the rules below that matter come from sweeps over 8-bit inputs,
+where the whole sweep rather than one sample decides the answer.
+
+| Code | Name | Measured conversion | Evidence |
+|--:|:--|:--|:--|
+| 0 | `ubyte` | `float(x)`, unnormalised | `0x01` and every larger value read back `0xff`; the value is not divided by 255 |
+| 1 | `ubyte-norm` | `x / 255` | exact identity over `00,01,02,04,10,40,7e,7f,80,81,bf,c0,fe,ff` |
+| 2 | `sbyte` | `float((int8) x)`, unnormalised | `0x80`..`0xff` read back `0x00`; `0x10`, `0x40`, `0x7f` read back `0xff` |
+| 3 | `sbyte-norm` | `(2x + 1) / 255` | sweep `00..08,10,20,3e..41,7c..7f,80..84,fe,ff`: `00 -> 01`, `01 -> 03`, `02 -> 05`, `3f -> 7f`, `40 -> 81`, `7f -> ff`, `80..ff -> 00`. Not `max(x / 127, -1)`: `0x00` is not zero |
+| 4 | `ushort` | `float(x)` | `0x0001` reads back `0xff` |
+| 5 | `ushort-norm` | `x / 65535` | `0x8000 -> 0x7f`, `0x4000 -> 0x40`, `0x1000 -> 0x10` |
+| 6 | `sshort` | `float((int16) x)` | `0x8000`, `0xffff` -> `0x00`; `0x4000` -> `0xff` |
+| 7 | `sshort-norm` | `(2x + 1) / 65535` | `0x4000 -> 0x7f`, `0x1000 -> 0x20`, `0xffff -> 0x00`; four points, no sweep |
+| 8 | `uint` | `float(x)` | `0x00000001` reads back `0xff` |
+| 9 | `uint-norm` | `x / 0xffffffff` | `0x80000000 -> 0x7f`, `0x00010000 -> 0x00` |
+| 10 | `sint` | `float((int32) x)` | `0x80000000` and `0xffffffff` -> `0x00` |
+| 11 | `sint-norm` | `x / 0x7fffffff` | `0x7fffffff -> 0xff`, `0x80000000 -> 0x00` |
+| 12 | `fixed16` | `(int32) x / 65536`, signed 16.16 | `0x00008000 -> 0x7f` (0.5), `0x00010000 -> 0xff` (1.0), `0xffff8000 -> 0x00` (-0.5), `0x7fff0000 -> 0xff`, `0x80000000 -> 0x00` |
+| 13 | `float32` | as stored | `0.25 -> 0x40`, `0.5 -> 0x7f`, `0.75 -> 0xbf`, `-0.5 -> 0x00`, `1.5 -> 0xff`, `0.1 -> 0x1a`, `0.2 -> 0x33`, `0.3 -> 0x4d` |
+| 14 | `float16` | IEEE half, widened | `0x3800 -> 0x7f` (0.5), `0x3c00 -> 0xff` (1.0), `0xb800 -> 0x00` (-0.5), `0x3400 -> 0x40` (0.25), `0x3801 -> 0x7f` |
+
+Two rules summarise the normalised integer formats, and both differ from the
+GL mapping. Unsigned is `x / (2^n - 1)`; signed is `(2x + 1) / (2^n - 1)`, a
+half-LSB offset that makes `0x00` convert to `1/255` rather than to zero while
+the most negative pattern still converts to exactly `-1.0`.
+
+What this does **not** establish: the conversion when `size` is 1..3, any
+stride other than 16, Inf/NaN handling, and whether `type` is exactly four
+bits - only 0..14 were written, and those are all the values an
+`ATTRIB_MODE` with `size` = 4 can reach.
 
 ## 2. Input/output masks (`0x120`)
 
