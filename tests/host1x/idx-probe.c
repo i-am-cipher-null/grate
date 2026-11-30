@@ -2040,6 +2040,7 @@ static void index_draw(const char *label, unsigned ptr_rel,
 	struct scan_result s;
 	struct bbox b;
 	uint32_t v[5];
+	uint8_t pb[8];
 	unsigned long addr;
 
 	current_case = label;
@@ -2066,11 +2067,14 @@ static void index_draw(const char *label, unsigned ptr_rel,
 	sample5(v);
 	surface_bbox(&b);
 	addr = gr3d->attributes->offset + cfg.index_off;
+	memcpy(pb, (uint8_t *) gr3d->attributes->ptr + cfg.index_off, 8);
 	MEAS("%s: mode=%08x dp=%08x ptr_off=%03x gpu=%08lx idx=%02x%02x%02x "
-	     "%02x%02x%02x drawn=%u bbox x %u..%u y %u..%u A=%08x B=%08x "
+	     "%02x%02x%02x pb=%02x%02x%02x%02x%02x%02x%02x%02x drawn=%u "
+	     "bbox x %u..%u y %u..%u A=%08x B=%08x "
 	     "C=%08x D=%08x E=%08x r=%u g=%u b=%u", label, cfg.draw_params,
 	     cfg.draw_word, cfg.index_off, addr, index[0], index[1],
-	     index[2], index[3], index[4], index[5], s.drawn, b.minx,
+	     index[2], index[3], index[4], index[5], pb[0], pb[1], pb[2],
+	     pb[3], pb[4], pb[5], pb[6], pb[7], s.drawn, b.minx,
 	     b.maxx, b.miny, b.maxy, v[0], v[1], v[2], v[3], v[4], s.red,
 	     s.green, s.blue);
 }
@@ -2194,6 +2198,241 @@ static void test_index(void)
 	index_draw("ctl-swap", 0x00, U16PARAMS, DP3, idx_u16_base);
 }
 
+/*
+ * Clarification experiments: U16 pointer alignment, index byte order and
+ * DRAW_PRIMITIVES.OFFSET. Every candidate sequence of each discriminator is
+ * first drawn from an aligned pointer at zero offset, so a draw that shows
+ * none of them is evidence about the field and not about the test data.
+ */
+
+static void index_layout_ok(void)
+{
+	MEAS("layout: bo=%u bytes pos=%04x..%04x col=%04x..%04x idx=%04x..%04x "
+	     "records=%u", (unsigned) gr3d->attributes->size, IPOS_OFF,
+	     IPOS_OFF + IREGION_SIZE - 1, ICOL_OFF, ICOL_OFF + IREGION_SIZE - 1,
+	     IIDX_OFF, IIDX_OFF + 0xff, IREC_COUNT);
+}
+
+/* Sentinel fill plus an all-zero index area, then the caller's records. */
+static void index_reset(void)
+{
+	uint8_t *attr = gr3d->attributes->ptr;
+	unsigned i;
+
+	fill_bo(gr3d->attributes, SENTINEL_F32);
+	for (i = 0; i < 0x100; i++)
+		attr[IIDX_OFF + i] = 0x00;
+}
+
+static int index_ready(void)
+{
+	if (gr3d->attributes->size < IATTR_SIZE || IREGION_SIZE != 0x4020) {
+		check(0, "layout %u bytes, region %u",
+		      (unsigned) gr3d->attributes->size, IREGION_SIZE);
+		return 0;
+	}
+	index_layout_ok();
+	index_reset();
+	return 1;
+}
+
+/* --- A: index-pointer alignment -------------------------------------- */
+
+/* [0,1,2], [256,512,768] and [1,2,3] as literal U16 bytes. */
+static const unsigned char idx_a1[6] = { 0x00, 0x00, 0x01, 0x00, 0x02, 0x00 };
+static const unsigned char idx_a2[6] = { 0x00, 0x01, 0x00, 0x02, 0x00, 0x03 };
+static const unsigned char idx_a3[6] = { 0x01, 0x00, 0x02, 0x00, 0x03, 0x00 };
+/*
+ * 00 00 01 00 02 00 03 00 read from P is [0,1,2], from P+1 it is
+ * [256,512,768], and from P+2 it is [1,2,3].
+ */
+static const unsigned char idx_a_odd[8] = { 0x00, 0x00, 0x01, 0x00,
+					   0x02, 0x00, 0x03, 0x00 };
+static const unsigned char idx_a_u8[6] = { 0x00, 0x01, 0x02, 0x00, 0x00, 0x00 };
+
+static void write_align_records(void)
+{
+	write_index_records();
+
+	/* Record 3 makes a visibly taller triangle with records 1 and 2. */
+	ipos(3, -0.65f, 0.55f, 0.0f, 1.0f);
+	icol(3, CYELLOW);
+
+	/* Same positions as records 1, 2 and 3 with their own colours. */
+	ipos(256, -0.5f, -0.5f, 0.0f, 1.0f);
+	icol(256, CCYAN);
+	ipos(512, 0.5f, -0.5f, 0.0f, 1.0f);
+	icol(512, CMAGENTA);
+	ipos(768, -0.65f, 0.55f, 0.0f, 1.0f);
+	icol(768, CORANGE);
+}
+
+static void test_idx_align(void)
+{
+	if (!index_ready())
+		return;
+	write_align_records();
+
+	iwrite(0x00, idx_a1, sizeof(idx_a1), "A1 [0,1,2]");
+	iwrite(0x10, idx_a2, sizeof(idx_a2), "A2 [256,512,768]");
+	iwrite(0x20, idx_a3, sizeof(idx_a3), "A3 [1,2,3]");
+	iwrite(0x40, idx_a_odd, sizeof(idx_a_odd), "odd-pointer payload");
+	iwrite(0x62, idx_a1, sizeof(idx_a1), "u16 pointer +2 payload");
+	iwrite(0x81, idx_a_u8, sizeof(idx_a_u8), "u8 pointer +1 payload");
+
+	/* Controls: each candidate must render before the odd pointer is read. */
+	index_draw("A1-u16-012", 0x00, U16PARAMS, DP3, idx_a1);
+	index_draw("A2-u16-hi", 0x10, U16PARAMS, DP3, idx_a2);
+	index_draw("A3-u16-123", 0x20, U16PARAMS, DP3, idx_a3);
+
+	/* The discriminator: pointer one byte past the payload. */
+	index_draw("A4-u16-ptr+1", 0x41, U16PARAMS, DP3, idx_a_odd);
+
+	/* Pointer path controls, no draw-level offset in any of these. */
+	index_draw("A5-u16-ptr+2", 0x62, U16PARAMS, DP3, idx_a1);
+	index_draw("A6-u8-ptr+1", 0x81, U8PARAMS, DP3, idx_a_u8);
+}
+
+/* --- B: index byte order --------------------------------------------- */
+
+/* [0,1,2] and the same bytes as [0,256,512] read little-endian. */
+static const unsigned char idx_b_lo[6] = { 0x00, 0x00, 0x01, 0x00, 0x02, 0x00 };
+static const unsigned char idx_b_hi[6] = { 0x00, 0x00, 0x00, 0x01, 0x00, 0x02 };
+
+static void write_order_records(void)
+{
+	write_index_records();
+
+	/* 256 sits on record 1's position, 512 on record 2's. */
+	ipos(256, -0.5f, -0.5f, 0.0f, 1.0f);
+	icol(256, CMAGENTA);
+	ipos(512, 0.5f, -0.5f, 0.0f, 1.0f);
+	icol(512, CORANGE);
+}
+
+static void test_idx_order(void)
+{
+	if (!index_ready())
+		return;
+	write_order_records();
+
+	iwrite(0x00, idx_b_lo, sizeof(idx_b_lo), "B1 [0,1,2]");
+	iwrite(0x10, idx_b_hi, sizeof(idx_b_hi), "B2 [0,256,512]");
+	iwrite(0x40, idx_b_hi, sizeof(idx_b_hi), "ambiguous payload");
+
+	/*
+	 * Both candidates are drawn directly first: they share geometry, so the
+	 * only difference in the readback is which colours reach the corners.
+	 */
+	index_draw("B1-u16-012", 0x00, U16PARAMS, DP3, idx_b_lo);
+	index_draw("B2-u16-0-256-512", 0x10, U16PARAMS, DP3, idx_b_hi);
+
+	/*
+	 * 00 00 00 01 00 02: little-endian is [0,256,512] and big-endian is
+	 * [0,1,2]. Whichever colour signature comes back names the byte order.
+	 */
+	index_draw("B3-u16-bytes", 0x40, U16PARAMS, DP3, idx_b_hi);
+}
+
+/* --- C: DRAW_PRIMITIVES.OFFSET --------------------------------------- */
+
+/* 00 00 02 00 04 00 01 00 03 00 is [0,2,4,1,3]. */
+static const unsigned char idx_c_range[10] = { 0x00, 0x00, 0x02, 0x00, 0x04, 0x00,
+					       0x01, 0x00, 0x03, 0x00 };
+static const unsigned char idx_c_u8[6] = { 0x00, 0x02, 0x04, 0x01, 0x03, 0x00 };
+
+static const unsigned char idx_c0[6] = { 0x00, 0x00, 0x02, 0x00, 0x04, 0x00 };
+static const unsigned char idx_c1[6] = { 0x00, 0x02, 0x00, 0x04, 0x00, 0x01 };
+static const unsigned char idx_c2[6] = { 0x02, 0x00, 0x04, 0x00, 0x01, 0x00 };
+static const unsigned char idx_c3[6] = { 0x01, 0x00, 0x03, 0x00, 0x05, 0x00 };
+static const unsigned char idx_c4[6] = { 0x04, 0x00, 0x01, 0x00, 0x03, 0x00 };
+static const unsigned char idx_c5[6] = { 0x02, 0x00, 0x04, 0x00, 0x06, 0x00 };
+
+static const unsigned char idx_c0_u8[6] = { 0x00, 0x02, 0x04, 0, 0, 0 };
+static const unsigned char idx_c2_u8[6] = { 0x02, 0x04, 0x01, 0, 0, 0 };
+static const unsigned char idx_c3_u8[6] = { 0x01, 0x03, 0x05, 0, 0, 0 };
+static const unsigned char idx_c4_u8[6] = { 0x04, 0x01, 0x03, 0, 0, 0 };
+static const unsigned char idx_c5_u8[6] = { 0x02, 0x04, 0x06, 0, 0, 0 };
+
+static void write_offset_records(void)
+{
+	unsigned i;
+
+	for (i = 0; i < IREC_COUNT; i++) {
+		ipos(i, 0.0f, 0.5f, 0.0f, 1.0f);
+		icol(i, CRED);
+	}
+
+	ipos(0, -0.65f, -0.55f, 0.0f, 1.0f);
+	ipos(1, 0.65f, -0.55f, 0.0f, 1.0f);
+	ipos(2, -0.65f, 0.55f, 0.0f, 1.0f);
+	ipos(3, 0.65f, 0.55f, 0.0f, 1.0f);
+	ipos(4, 0.0f, -0.75f, 0.0f, 1.0f);
+	ipos(5, 0.0f, 0.75f, 0.0f, 1.0f);
+	ipos(6, 0.85f, 0.0f, 0.0f, 1.0f);
+
+	icol(0, CRED);
+	icol(1, CGREEN);
+	icol(2, CBLUE);
+	icol(3, CYELLOW);
+	icol(4, CCYAN);
+	icol(5, CMAGENTA);
+	icol(6, CORANGE);
+
+	/* Record 512 repeats record 0, 1024 repeats record 2, 256 repeats 4. */
+	ipos(512, -0.65f, -0.55f, 0.0f, 1.0f);
+	icol(512, CAZURE);
+	ipos(1024, -0.65f, 0.55f, 0.0f, 1.0f);
+	icol(1024, CGREY);
+	ipos(256, 0.0f, -0.75f, 0.0f, 1.0f);
+	icol(256, CVIOLET);
+}
+
+static void test_idx_offset(void)
+{
+	if (!index_ready())
+		return;
+	write_offset_records();
+
+	/* The sweep payloads, then the direct controls beside them. */
+	iwrite(0x00, idx_c_range, sizeof(idx_c_range), "u16 sweep [0,2,4,1,3]");
+	iwrite(0x20, idx_c_u8, sizeof(idx_c_u8), "u8 sweep [0,2,4,1,3]");
+	iwrite(0x30, idx_c0, sizeof(idx_c0), "C0 [0,2,4]");
+	iwrite(0x38, idx_c1, sizeof(idx_c1), "C1 [512,1024,256]");
+	iwrite(0x40, idx_c2, sizeof(idx_c2), "C2 [2,4,1]");
+	iwrite(0x48, idx_c3, sizeof(idx_c3), "C3 [1,3,5]");
+	iwrite(0x50, idx_c4, sizeof(idx_c4), "C4 [4,1,3]");
+	iwrite(0x58, idx_c5, sizeof(idx_c5), "C5 [2,4,6]");
+	iwrite(0x60, idx_c0_u8, sizeof(idx_c0_u8), "C0-u8");
+	iwrite(0x68, idx_c2_u8, sizeof(idx_c2_u8), "C2-u8");
+	iwrite(0x70, idx_c3_u8, sizeof(idx_c3_u8), "C3-u8");
+	iwrite(0x78, idx_c4_u8, sizeof(idx_c4_u8), "C4-u8");
+	iwrite(0x80, idx_c5_u8, sizeof(idx_c5_u8), "C5-u8");
+
+	/* Aligned, zero-offset controls: every candidate must render here. */
+	index_draw("C0-u16-024", 0x30, U16PARAMS, DP3, idx_c0);
+	index_draw("C1-u16-hi", 0x38, U16PARAMS, DP3, idx_c1);
+	index_draw("C2-u16-241", 0x40, U16PARAMS, DP3, idx_c2);
+	index_draw("C3-u16-135", 0x48, U16PARAMS, DP3, idx_c3);
+	index_draw("C4-u16-413", 0x50, U16PARAMS, DP3, idx_c4);
+	index_draw("C5-u16-246", 0x58, U16PARAMS, DP3, idx_c5);
+	index_draw("C0-u8-024", 0x60, U8PARAMS, DP3, idx_c0_u8);
+	index_draw("C2-u8-241", 0x68, U8PARAMS, DP3, idx_c2_u8);
+	index_draw("C3-u8-135", 0x70, U8PARAMS, DP3, idx_c3_u8);
+	index_draw("C4-u8-413", 0x78, U8PARAMS, DP3, idx_c4_u8);
+	index_draw("C5-u8-246", 0x80, U8PARAMS, DP3, idx_c5_u8);
+
+	/* Pointer fixed at 0x00; only the draw word changes. */
+	index_draw("D1-u16-off0", 0x00, U16PARAMS, 0x00200000, idx_c_range);
+	index_draw("D2-u16-off1", 0x00, U16PARAMS, 0x00200001, idx_c_range);
+	index_draw("D3-u16-off2", 0x00, U16PARAMS, 0x00200002, idx_c_range);
+
+	/* Pointer fixed at 0x20, U8: byte and element offsets coincide. */
+	index_draw("D4-u8-off0", 0x20, U8PARAMS, 0x00200000, idx_c_u8);
+	index_draw("D5-u8-off1", 0x20, U8PARAMS, 0x00200001, idx_c_u8);
+	index_draw("D6-u8-off2", 0x20, U8PARAMS, 0x00200002, idx_c_u8);
+}
+
 static const struct test tests[] = {
 	{ "stock", test_stock },
 	{ "baseline", test_baseline },
@@ -2205,6 +2444,9 @@ static const struct test tests[] = {
 	{ "first", test_first },
 	{ "align", test_align },
 	{ "interleave", test_interleave },
+	{ "idx-align", test_idx_align },
+	{ "idx-byteorder", test_idx_order },
+	{ "idx-offset", test_idx_offset },
 	{ "index-base", test_index_base },
 	{ "index", test_index },
 	{ "calibration", test_calibration },
