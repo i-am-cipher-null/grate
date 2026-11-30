@@ -1,4 +1,4 @@
-# idx-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T20:40:49Z
+# idx-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-11-30T21:14:03Z
 Hardware	: Toshiba AC100 / Dynabook AZ
 ii  nvidia-tegra                          16.3-0ubuntu2                              armhf        NVIDIA binary Xorg driver for Tegra2 (ventana) GPUs.
 === stock
@@ -289,6 +289,49 @@ ok health/solid-red: solid red reads back as ff0000ff
 meas sint-norm/00000000-00000001-7fffffff: mode=0000104b in=0000000001000000ffffff7fffffff7f words=8192 -> ffff0000 (r=00 g=00 b=ff a=ff) uniform
 meas sint-norm/80000000-ffffffff-00010000: mode=0000104b in=00000080ffffffff00000100ffffff7f words=8192 -> ff000000 (r=00 g=00 b=00 a=ff) uniform
 summary: 1 checks, 0 failed
+=== 	
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+unknown test: 	
+usage: /home/freebuff/.cache/grate-idx-build/build/idx-probe [test ...]
+
+tests:
+  stock
+  baseline
+  sample
+  fill-position
+  fill-formats
+  stride
+  offset
+  first
+  align
+  interleave
+  calibration
+  comp-f32
+  comp-u8n
+  ubyte
+  ubyte-norm
+  sbyte
+  sbyte-norm
+  sbyte-norm-sweep
+  sshort-norm-transitions
+  ushort-norm-transitions
+  ubyte-norm-sweep
+  ushort
+  ushort-norm
+  sshort
+  sshort-norm
+  uint
+  uint-norm
+  sint
+  sint-norm
+  fixed16
+  float32
+  float16
+summary: 1 checks, 0 failed
 === fixed16
 Looking for Tegra DRM interface...not found
 Looking for L4T interface...found
@@ -319,6 +362,134 @@ ok health/solid-red: solid red reads back as ff0000ff
 meas float16/0000-3800-3c00: mode=0000104e in=00000038003c003c words=8192 -> ffff7f00 (r=00 g=7f b=ff a=ff) uniform
 meas float16/b800-bc00-c000: mode=0000104e in=00b800bc00c0003c words=8192 -> ff000000 (r=00 g=00 b=00 a=ff) uniform
 meas float16/3400-3000-3801: mode=0000104e in=003400300138003c words=8192 -> ff7f2040 (r=40 g=20 b=7f a=ff) uniform
+summary: 1 checks, 0 failed
+=== sample
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+ok sample/draw: drawn=8192
+meas sample/bbox: x 64..191 y 48..174 count=8192
+ok sample/vertices: v0=ff0301fc v1=ff04f903 v2=fff90403
+summary: 3 checks, 0 failed
+=== fill-position
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+ok fill-position/size2-badzw: mode=0000102d drawn=8192 bbox x 64..191 y 48..174
+ok fill-position/size4-goodzw: mode=0000104d drawn=8192 bbox x 64..191 y 48..174
+ok fill-position/size4-badzw: mode=0000104d drawn=0 bbox x 1073741824..0 y 1073741824..0
+summary: 4 checks, 0 failed
+=== fill-formats
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas fill-formats/ubyte-size1-a: mode=00001011 in=4080c020 words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas fill-formats/ubyte-size1-b: mode=00001011 in=40e0a060 words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas fill-formats/ubyte-size3-a: mode=00001031 in=4080c020 words=8192 -> ffc08040 (r=40 g=80 b=c0 a=ff) uniform
+meas fill-formats/ubyte-size3-b: mode=00001031 in=40e0a060 words=8192 -> ffa0e040 (r=40 g=e0 b=a0 a=ff) uniform
+meas fill-formats/ubyte-size4-a: mode=00001041 in=4080c020 words=8192 -> 20c08040 (r=40 g=80 b=c0 a=20) uniform
+meas fill-formats/ubyte-size4-b: mode=00001041 in=40e0a060 words=8192 -> 60a0e040 (r=40 g=e0 b=a0 a=60) uniform
+meas fill-formats/sbyte-norm-size1-a: mode=00001013 in=20406010 words=8192 -> ff000041 (r=41 g=00 b=00 a=ff) uniform
+meas fill-formats/sbyte-norm-size1-b: mode=00001013 in=20507030 words=8192 -> ff000041 (r=41 g=00 b=00 a=ff) uniform
+meas fill-formats/sbyte-norm-size3-a: mode=00001033 in=20406010 words=8192 -> ffc18141 (r=41 g=81 b=c1 a=ff) uniform
+meas fill-formats/sbyte-norm-size3-b: mode=00001033 in=20507030 words=8192 -> ffe1a141 (r=41 g=a1 b=e1 a=ff) uniform
+meas fill-formats/sbyte-norm-size4-a: mode=00001043 in=20406010 words=8192 -> 21c18141 (r=41 g=81 b=c1 a=21) uniform
+meas fill-formats/sbyte-norm-size4-b: mode=00001043 in=20507030 words=8192 -> 61e1a141 (r=41 g=a1 b=e1 a=61) uniform
+meas fill-formats/fixed16-size1-a: mode=0000101c in=004000000080000000c0000000100000 words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas fill-formats/fixed16-size1-b: mode=0000101c in=0040000000a000000080000000200000 words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas fill-formats/fixed16-size3-a: mode=0000103c in=004000000080000000c0000000100000 words=8192 -> ffbf7f40 (r=40 g=7f b=bf a=ff) uniform
+meas fill-formats/fixed16-size3-b: mode=0000103c in=0040000000a000000080000000200000 words=8192 -> ff7f9f40 (r=40 g=9f b=7f a=ff) uniform
+meas fill-formats/fixed16-size4-a: mode=0000104c in=004000000080000000c0000000100000 words=8192 -> 10bf7f40 (r=40 g=7f b=bf a=10) uniform
+meas fill-formats/fixed16-size4-b: mode=0000104c in=0040000000a000000080000000200000 words=8192 -> 207f9f40 (r=40 g=9f b=7f a=20) uniform
+meas fill-formats/float16-size1-a: mode=0000101e in=00340038003a0030 words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas fill-formats/float16-size1-b: mode=0000101e in=0034803900380034 words=8192 -> ff000040 (r=40 g=00 b=00 a=ff) uniform
+meas fill-formats/float16-size3-a: mode=0000103e in=00340038003a0030 words=8192 -> ffbf7f40 (r=40 g=7f b=bf a=ff) uniform
+meas fill-formats/float16-size3-b: mode=0000103e in=0034803900380034 words=8192 -> ff7faf40 (r=40 g=af b=7f a=ff) uniform
+meas fill-formats/float16-size4-a: mode=0000104e in=00340038003a0030 words=8192 -> 20bf7f40 (r=40 g=7f b=bf a=20) uniform
+meas fill-formats/float16-size4-b: mode=0000104e in=0034803900380034 words=8192 -> 407faf40 (r=40 g=af b=7f a=40) uniform
+meas fill-formats/uint-size1-a: mode=00001018 in=01000000000000000000000000000000 words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+meas fill-formats/uint-size1-b: mode=00001018 in=01000000010000000100000000000000 words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+meas fill-formats/uint-size3-a: mode=00001038 in=01000000000000000000000000000000 words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+meas fill-formats/uint-size3-b: mode=00001038 in=01000000010000000100000000000000 words=8192 -> ffffffff (r=ff g=ff b=ff a=ff) uniform
+meas fill-formats/uint-size4-a: mode=00001048 in=01000000000000000000000000000000 words=8192 -> 000000ff (r=ff g=00 b=00 a=00) uniform
+meas fill-formats/uint-size4-b: mode=00001048 in=01000000010000000100000000000000 words=8192 -> 00ffffff (r=ff g=ff b=ff a=00) uniform
+summary: 1 checks, 0 failed
+=== stride
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas stride/stride0: stride=0 mode=0000004d packed@400,410,420 strided@400,400,400 v0=ff0000ff v1=ff0000ff v2=ff0000ff drawn=8192
+meas stride/stride4: stride=4 mode=0000044d packed@400,410,420 strided@400,404,408 v0=ff0103fc v1=07f90403 v2=fc04f903 drawn=8192
+meas stride/stride8: stride=8 mode=0000084d packed@400,410,420 strided@400,408,410 v0=ff0003fc v1=ff00fc03 v2=ff00fc03 drawn=8192
+meas stride/stride12: stride=12 mode=00000c4d packed@400,410,420 strided@400,40c,418 v0=fc0103fd v1=03f904fc v2=0304f907 drawn=8192
+meas stride/stride16: stride=16 mode=0000104d packed@400,410,420 strided@400,410,420 v0=ff0301fc v1=ff04f903 v2=fff90403 drawn=8192
+meas stride/stride20: stride=20 mode=0000144d packed@400,410,420 strided@400,414,428 v0=fc0103ff v1=03f904ff v2=1313f9ff drawn=8192
+meas stride/stride32: stride=32 mode=0000204d packed@400,410,420 strided@400,420,440 v0=fd0100fc v1=fcf90003 v2=16131013 drawn=8192
+meas stride/stride64: stride=64 mode=0000404d packed@400,410,420 strided@400,440,480 v0=fc0000fc v1=13101013 v2=13101013 drawn=8192
+meas stride/stride256: stride=256 mode=0001004d packed@400,410,420 strided@400,500,600 v0=fc0000fc v1=13101013 v2=13101013 drawn=8192
+summary: 1 checks, 0 failed
+=== offset
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas offset/off+0: ptr=400 mode=0000104d v0=ff624222 v1=ffbf9f7f v2=fffcdcdb drawn=8192
+meas offset/off+4: ptr=404 mode=0000104d v0=80ff6242 v1=deffbf9f v2=fdfffcdc drawn=8192
+meas offset/off+8: ptr=408 mode=0000104d v0=a080ff62 v1=dfdeffbf v2=fdfdfffc drawn=8192
+meas offset/off+12: ptr=40c mode=0000104d v0=c0a080ff v1=fedfdeff v2=fefdfdff drawn=8192
+meas offset/off+16: ptr=410 mode=0000104d v0=ffc0a080 v1=fffedfde v2=fffefdfd drawn=8192
+meas offset/off+20: ptr=414 mode=0000104d v0=ddffc0a0 v1=fbfffedf v2=16fffefd drawn=8192
+summary: 1 checks, 0 failed
+=== first
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas first/first0-off0: params=ec000000 ptr=400 v0=ff624222 v1=ffbf9f7f v2=fffcdcdb drawn=8192
+meas first/first1-off0: params=ec000001 ptr=400 v0=ff624222 v1=ffbf9f7f v2=fffcdcdb drawn=8192
+meas first/first2-off0: params=ec000002 ptr=400 v0=ff624222 v1=ffbf9f7f v2=fffcdcdb drawn=8192
+meas first/first1-off16: params=ec000001 ptr=410 v0=ffc0a080 v1=fffedfde v2=fffefdfd drawn=8192
+meas first/first0-off32: params=ec000000 ptr=420 v0=fdfddddd v1=fcfcfbfb v2=16161616 drawn=8191
+summary: 1 checks, 0 failed
+=== align
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas align/ubyte-off0: ptr=400 mode=00001041 v0=ff312111 v1=ff605040 v2=ff8e7f6f drawn=8192
+meas align/ubyte-off1: ptr=401 mode=00001041 v0=5aff3121 v1=5aff6050 v2=5aff8e7f drawn=8192
+meas align/ubyte-off2: ptr=402 mode=00001041 v0=5a5aff31 v1=5a5aff60 v2=5a5aff8e drawn=8192
+meas align/ubyte-off3: ptr=403 mode=00001041 v0=5a5a5aff v1=5a5a5aff v2=5a5a5aff drawn=8192
+meas align/ushort-off0: ptr=400 mode=00001045 v0=ffbf7f7f v1=ff625242 v2=ff8f7f70 drawn=8192
+meas align/ushort-off1: ptr=401 mode=00001045 v0=5bffbf7f v1=5bfe6251 v2=5bff8f7f drawn=8192
+meas align/ushort-off2: ptr=402 mode=00001045 v0=5affbf7f v1=5aff6252 v2=5aff8f7f drawn=8192
+meas align/float32-off0: ptr=400 mode=0000104d v0=ff624222 v1=ffbf9f7f v2=fffcdcdb drawn=8192
+meas align/float32-off1: ptr=401 mode=0000104d v0=ff000000 v1=ff000000 v2=ff000000 drawn=8192
+meas align/float32-off2: ptr=402 mode=0000104d v0=ff000000 v1=ff000000 v2=ff000000 drawn=8192
+meas align/float32-off3: ptr=403 mode=0000104d v0=ff0000ff v1=ff00ffff v2=ff0001ff drawn=8192
+meas align/float32-off4: ptr=404 mode=0000104d v0=ffff6242 v1=ffffbf9f v2=fffffcdc drawn=8192
+summary: 1 checks, 0 failed
+=== interleave
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas interleave/interleaved-f32: pos=400/0000204d col=410/0000204d v0=ff624222 v1=ffbf9f7f v2=fffcdcdb bbox x 64..191 y 48..174 count=8192
+meas interleave/separate-f32: pos=000/0000104d col=400/0000104d v0=ff624222 v1=ffbf9f7f v2=fffcdcdb bbox x 64..191 y 48..174 count=8192
+meas interleave/interleaved-mixed: pos=400/0000204d col=410/00002041 v0=3e010000 v1=3f010000 v2=3f5e0000 bbox x 64..191 y 48..174 count=8192
+meas interleave/separate-mixed: pos=000/0000104d col=400/00001041 v0=3e010000 v1=3f010000 v2=3f5e0000 bbox x 64..191 y 48..174 count=8192
 summary: 1 checks, 0 failed
 === done
 recorded in /home/freebuff/src/grate/tests/host1x/idx-probe.log
