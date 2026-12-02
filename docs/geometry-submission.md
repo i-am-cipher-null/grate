@@ -547,9 +547,19 @@ with the byte reading. For offset 2 the byte reading yields `[257,258,259]`
 (nothing, by the same collinearity) and the element reading `[258,259,260]` (a
 full 8192-pixel triangle); the observed 2080 pixels with record 260's grey at
 the apex matches neither - the apex colour says record 260 was used, the pixel
-count and right-half bbox say the geometry was not that triangle. So the offset
-is not simply "1 byte" or "1 element", and its unit stays **unknown**. It
-reproduces exactly, so it is a real property of the path and not readback noise.
+count and right-half bbox say the geometry was not that triangle.
+
+The offset itself is the base vertex, counted in records: the attribute fetch
+reads vertex number `v = decoded_index + OFFSET`, which is what the offset table
+above shows in both index formats (`[0,2,4]` read back as `[1,3,5]` at offset 1
+and `[2,4,6]` at offset 2), and it is the same rule the non-indexed path uses
+with `v = i + OFFSET` (§3.2). What is not explained is the record selection at
+the two odd pointers above: at `0x82a0` nothing drew, and at `0x82c0` 2080
+pixels drew with record 260's grey at the apex, so at those addresses the record
+the fetch started from is not the one the base-vertex rule predicts. Both rows
+reproduce exactly, so they are properties of the path and not readback noise;
+they are recorded as observations, and the
+base-vertex rule is stated for the aligned index pointer used everywhere else.
 
 ## 3.2 Non-indexed vertex selection (measured)
 
