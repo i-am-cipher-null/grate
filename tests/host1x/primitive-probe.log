@@ -1,0 +1,1162 @@
+# idx-probe on kusma-ac100-blob, kernel 3.1.10-6-ac100, 2026-12-02T20:51:53Z
+Hardware	: Toshiba AC100 / Dynabook AZ
+ii  nvidia-tegra                          16.3-0ubuntu2                              armhf        NVIDIA binary Xorg driver for Tegra2 (ventana) GPUs.
+=== prim-gate
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-gate/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-gate/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-gate/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-gate/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-gate/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-gate/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-gate/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-gate/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-gate/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-gate/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-gate/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-gate/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-gate/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-gate/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-gate/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-gate/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-gate/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-gate/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-gate/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-gate/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-gate/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+ok prim-gate/?: TP_PARAMS(4) is the known-good DRAW_PARAMS ec000000
+meas prim-gate/GATE: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=000001000200803d idx=[0,1,2] drawn=8192 bbox x 64..191 y 48..174 A=ff0503f8 B=ff04f903 C=fff90403 D=11111111 E=11111111 r=2710 g=2730 b=2730 hash=5eaef4479bdb63c3
+meas prim-gate/GATE: GATE: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[0,1,2] slot=180 drawn=8192 distinct=64 colours=[ff01fe01*1 ff03fc01*1 ff05fa01*1 ff07f801*1 ff02fb03*1 ff04f903*1 ff06f703*1 ff01fa05*1 ...]
+ok prim-gate/GATE: baseline: drawn=8192 bbox x 64..191 y 48..174 hash=5eaef4479bdb63c3 (expected 8192, x 64..191, y 48..174, 5eaef4479bdb63c3)
+meas prim-gate/summary: health=ok submissions=1 gate=pass
+summary: 3 checks, 0 failed
+=== prim-refs
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-refs/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-refs/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-refs/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-refs/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-refs/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-refs/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-refs/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-refs/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-refs/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-refs/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-refs/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-refs/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-refs/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-refs/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-refs/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-refs/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-refs/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-refs/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-refs/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-refs/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-refs/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-refs/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-refs/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-refs/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-refs/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-refs/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-refs/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-refs/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-refs/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-refs/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-refs/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-refs/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-refs/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-refs/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-refs/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-refs/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-refs/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-refs/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-refs/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-refs/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-refs/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-refs/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-refs/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-refs/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-refs/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-refs/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-refs/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-refs/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-refs/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-refs/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-refs/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-refs/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-refs/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-refs/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-refs/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-refs/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-refs/Q-FAN6: references=12 submissions=12
+meas prim-refs/summary: health=ok submissions=12 refs=12
+summary: 11 checks, 0 failed
+=== prim-points
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-points/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-points/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-points/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-points/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-points/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-points/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-points/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-points/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-points/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-points/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-points/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-points/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-points/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-points/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-points/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-points/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-points/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-points/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-points/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-points/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-points/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-points/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-points/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-points/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-points/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-points/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-points/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-points/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-points/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-points/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-points/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-points/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-points/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-points/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-points/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-points/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-points/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-points/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-points/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-points/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-points/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-points/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-points/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-points/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-points/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-points/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-points/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-points/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-points/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-points/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-points/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-points/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-points/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-points/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-points/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-points/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-points/Q-FAN6: references=12 submissions=12
+meas prim-points/PT-r16: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000210022002000 idx=[16] drawn=1 bbox x 31..31 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=fd87146a9e0e64bd
+meas prim-points/PT-r16: PT-r16: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[16] slot=180 drawn=1 distinct=1 colours=[ff0000ff*1]
+meas prim-points/PT-r16: PT-r16: drawn=1 distinct=1 bbox x 31..31 y 35..35
+meas prim-points/PT-r16: PT-r16: pixel 31,35 = ff0000ff
+meas prim-points/PT-r16: PT-r16: 1 pixels
+meas prim-points/PT-r17: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1100210022002000 idx=[17] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-points/PT-r17: PT-r17: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[17] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-points/PT-r17: PT-r17: drawn=0 distinct=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-points/PT-r17: PT-r17: 0 pixels
+meas prim-points/PT-r18: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1200210022002000 idx=[18] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-points/PT-r18: PT-r18: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[18] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-points/PT-r18: PT-r18: drawn=0 distinct=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-points/PT-r18: PT-r18: 0 pixels
+meas prim-points/PT-r19: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1300210022002000 idx=[19] drawn=1 bbox x 159..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=bc0a273514635588
+meas prim-points/PT-r19: PT-r19: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[19] slot=180 drawn=1 distinct=1 colours=[ff00ffff*1]
+meas prim-points/PT-r19: PT-r19: drawn=1 distinct=1 bbox x 159..159 y 111..111
+meas prim-points/PT-r19: PT-r19: pixel 159,111 = ff00ffff
+meas prim-points/PT-r19: PT-r19: 1 pixels
+meas prim-points/PT-r20: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1400210022002000 idx=[20] drawn=1 bbox x 63..63 y 47..47 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=c2511cbb6130ee3b
+meas prim-points/PT-r20: PT-r20: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[20] slot=180 drawn=1 distinct=1 colours=[ff7f7fff*1]
+meas prim-points/PT-r20: PT-r20: drawn=1 distinct=1 bbox x 63..63 y 47..47
+meas prim-points/PT-r20: PT-r20: pixel 63,47 = ff7f7fff
+meas prim-points/PT-r20: PT-r20: 1 pixels
+meas prim-points/PT-r21: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1500210022002000 idx=[21] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-points/PT-r21: PT-r21: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[21] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-points/PT-r21: PT-r21: drawn=0 distinct=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-points/PT-r21: PT-r21: 0 pixels
+meas prim-points/PT-r23: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1700210022002000 idx=[23] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-points/PT-r23: PT-r23: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[23] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-points/PT-r23: PT-r23: drawn=0 distinct=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-points/PT-r23: PT-r23: 0 pixels
+meas prim-points/PT-r24: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1800210022002000 idx=[24] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-points/PT-r24: PT-r24: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[24] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-points/PT-r24: PT-r24: drawn=0 distinct=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-points/PT-r24: PT-r24: 0 pixels
+meas prim-points/PT-r26: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1a00210022002000 idx=[26] drawn=1 bbox x 63..63 y 124..124 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=16695696321d3268
+meas prim-points/PT-r26: PT-r26: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[26] slot=180 drawn=1 distinct=1 colours=[ff007fff*1]
+meas prim-points/PT-r26: PT-r26: drawn=1 distinct=1 bbox x 63..63 y 124..124
+meas prim-points/PT-r26: PT-r26: pixel 63,124 = ff007fff
+meas prim-points/PT-r26: PT-r26: 1 pixels
+meas prim-points/PT-r28: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1c00210022002000 idx=[28] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-points/PT-r28: PT-r28: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[28] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-points/PT-r28: PT-r28: drawn=0 distinct=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-points/PT-r28: PT-r28: 0 pixels
+meas prim-points/PT-r30: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1e00210022002000 idx=[30] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-points/PT-r30: PT-r30: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[30] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-points/PT-r30: PT-r30: drawn=0 distinct=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-points/PT-r30: PT-r30: 0 pixels
+meas prim-points/PT-r32: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32] drawn=1 bbox x 25..25 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=e945f664c83d48a8
+meas prim-points/PT-r32: PT-r32: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[32] slot=180 drawn=1 distinct=1 colours=[ff00bfff*1]
+meas prim-points/PT-r32: PT-r32: drawn=1 distinct=1 bbox x 25..25 y 35..35
+meas prim-points/PT-r32: PT-r32: pixel 25,35 = ff00bfff
+meas prim-points/PT-r32: PT-r32: 1 pixels
+meas prim-points/PT-r34: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2200210022002000 idx=[34] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-points/PT-r34: PT-r34: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[34] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-points/PT-r34: PT-r34: drawn=0 distinct=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-points/PT-r34: PT-r34: 0 pixels
+meas prim-points/PT-r35: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2300210022002000 idx=[35] drawn=1 bbox x 25..25 y 188..188 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=2f8a6dd82aac9966
+meas prim-points/PT-r35: PT-r35: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[35] slot=180 drawn=1 distinct=1 colours=[ff7f00ff*1]
+meas prim-points/PT-r35: PT-r35: drawn=1 distinct=1 bbox x 25..25 y 188..188
+meas prim-points/PT-r35: PT-r35: pixel 25,188 = ff7f00ff
+meas prim-points/PT-r35: PT-r35: 1 pixels
+meas prim-points/PT-n1: mode=e8000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000210022002000 idx=[16] drawn=1 bbox x 31..31 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=fd87146a9e0e64bd
+meas prim-points/PT-n1: PT-n1: type=0 (points) params=e8000000 dp=00000000 n=1 off=0 seq=[16] slot=180 drawn=1 distinct=1 colours=[ff0000ff*1]
+meas prim-points/PT-n1: PT-n1: drawn=1 distinct=1 bbox x 31..31 y 35..35
+meas prim-points/PT-n1: PT-n1: pixel 31,35 = ff0000ff
+meas prim-points/PT-n1: PT-n1: 1 pixels
+meas prim-points/PT-n2: mode=e8000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110022002000 idx=[16,17] drawn=1 bbox x 31..31 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=fd87146a9e0e64bd
+meas prim-points/PT-n2: PT-n2: type=0 (points) params=e8000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=1 distinct=1 colours=[ff0000ff*1]
+meas prim-points/PT-n2: PT-n2: drawn=1 distinct=1 bbox x 31..31 y 35..35
+meas prim-points/PT-n2: PT-n2: pixel 31,35 = ff0000ff
+meas prim-points/PT-n2: PT-n2: 1 pixels
+meas prim-points/PT-n3: mode=e8000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012002000 idx=[16,17,18] drawn=1 bbox x 31..31 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=fd87146a9e0e64bd
+meas prim-points/PT-n3: PT-n3: type=0 (points) params=e8000000 dp=00200000 n=3 off=0 seq=[16,17,18] slot=180 drawn=1 distinct=1 colours=[ff0000ff*1]
+meas prim-points/PT-n3: PT-n3: drawn=1 distinct=1 bbox x 31..31 y 35..35
+meas prim-points/PT-n3: PT-n3: pixel 31,35 = ff0000ff
+meas prim-points/PT-n3: PT-n3: 1 pixels
+meas prim-points/PT-n4: mode=e8000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19] drawn=2 bbox x 31..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=4247ac31b5ba7f4e
+meas prim-points/PT-n4: PT-n4: type=0 (points) params=e8000000 dp=00300000 n=4 off=0 seq=[16,17,18,19] slot=180 drawn=2 distinct=2 colours=[ff0000ff*1 ff00ffff*1]
+meas prim-points/PT-n4: PT-n4: drawn=2 distinct=2 bbox x 31..159 y 35..111
+meas prim-points/PT-n4: PT-n4: pixel 31,35 = ff0000ff
+meas prim-points/PT-n4: PT-n4: pixel 159,111 = ff00ffff
+meas prim-points/PT-n4: PT-n4: 2 pixels
+meas prim-points/PT-n5: mode=e8000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19,16] drawn=2 bbox x 31..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=4247ac31b5ba7f4e
+meas prim-points/PT-n5: PT-n5: type=0 (points) params=e8000000 dp=00400000 n=5 off=0 seq=[16,17,18,19,16] slot=180 drawn=2 distinct=2 colours=[ff0000ff*1 ff00ffff*1]
+meas prim-points/PT-n5: PT-n5: drawn=2 distinct=2 bbox x 31..159 y 35..111
+meas prim-points/PT-n5: PT-n5: pixel 31,35 = ff0000ff
+meas prim-points/PT-n5: PT-n5: pixel 159,111 = ff00ffff
+meas prim-points/PT-n5: PT-n5: 2 pixels
+meas prim-points/PT-n7: mode=e8000000 im=2 first=0 dp=00600000 count=7 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19,16,17,18] drawn=2 bbox x 31..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=4247ac31b5ba7f4e
+meas prim-points/PT-n7: PT-n7: type=0 (points) params=e8000000 dp=00600000 n=7 off=0 seq=[16,17,18,19,16,17,18] slot=180 drawn=2 distinct=2 colours=[ff0000ff*1 ff00ffff*1]
+meas prim-points/PT-n7: PT-n7: drawn=2 distinct=2 bbox x 31..159 y 35..111
+meas prim-points/PT-n7: PT-n7: pixel 31,35 = ff0000ff
+meas prim-points/PT-n7: PT-n7: pixel 159,111 = ff00ffff
+meas prim-points/PT-n7: PT-n7: 2 pixels
+meas prim-points/PT-rep: mode=e8000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000100012001200 idx=[16,16,18,18] drawn=1 bbox x 31..31 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=1 g=0 b=0 hash=fd87146a9e0e64bd
+meas prim-points/PT-rep: PT-rep: type=0 (points) params=e8000000 dp=00300000 n=4 off=0 seq=[16,16,18,18] slot=180 drawn=1 distinct=1 colours=[ff0000ff*1]
+meas prim-points/PT-rep: PT-rep: drawn=1 distinct=1 bbox x 31..31 y 35..35
+meas prim-points/PT-rep: PT-rep: pixel 31,35 = ff0000ff
+meas prim-points/PT-rep: PT-rep: 1 pixels
+meas prim-points/summary: health=ok submissions=33
+summary: 11 checks, 0 failed
+=== prim-lines
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-lines/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-lines/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-lines/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-lines/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-lines/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-lines/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-lines/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-lines/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-lines/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-lines/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-lines/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-lines/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-lines/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-lines/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-lines/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-lines/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-lines/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-lines/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-lines/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-lines/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-lines/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-lines/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-lines/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lines/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-lines/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-lines/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-lines/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-lines/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-lines/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-lines/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-lines/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-lines/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-lines/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-lines/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-lines/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-lines/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-lines/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-lines/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-lines/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-lines/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-lines/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-lines/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-lines/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-lines/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-lines/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-lines/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-lines/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-lines/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-lines/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-lines/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-lines/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-lines/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-lines/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-lines/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-lines/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-lines/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-lines/Q-FAN6: references=12 submissions=12
+meas prim-lines/L-n1: mode=e9000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000210022002000 idx=[16] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-lines/L-n1: L-n1: type=1 (lines) params=e9000000 dp=00000000 n=1 off=0 seq=[16] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-lines/L-n1: L-n1: drawn=0
+meas prim-lines/L-n2: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110022002000 idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-lines/L-n2: L-n2: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lines/L-n2: L-n2: cmp expected=L-AB L-AB:match L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=L-AB note=two vertices, one line
+meas prim-lines/L-n3: mode=e9000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012002000 idx=[16,17,18] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-lines/L-n3: L-n3: type=1 (lines) params=e9000000 dp=00200000 n=3 off=0 seq=[16,17,18] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lines/L-n3: L-n3: cmp expected=L-AB L-AB:match L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=L-AB note=third vertex is a trailing half-line
+meas prim-lines/L-n4: mode=e9000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=32 hash=08b56ecb7345e143
+meas prim-lines/L-n4: L-n4: type=1 (lines) params=e9000000 dp=00300000 n=4 off=0 seq=[16,17,18,19] slot=180 drawn=128 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lines/L-n4: L-n4: cmp expected=L-AB and L-CD, no single-control hash match L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=none note=the pairing is measured by the samples below
+meas prim-lines/L-n4: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-lines/L-n4: sample BC-mid clip -0.250,-0.150 px 95,92 = 11111111 (background)
+meas prim-lines/L-n4: sample CD-mid clip +0.000,+0.000 px 127,111 = ff817e7e (drawn)
+meas prim-lines/L-n5: mode=e9000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=32 hash=08b56ecb7345e143
+meas prim-lines/L-n5: L-n5: type=1 (lines) params=e9000000 dp=00400000 n=5 off=0 seq=[16,17,18,19,16] slot=180 drawn=128 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lines/L-n5: L-n5: cmp expected=L-AB and L-CD L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=none note=fifth vertex is a trailing half-line
+meas prim-lines/L-rep: mode=e9000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000100012001300 idx=[16,16,18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-lines/L-rep: L-rep: type=1 (lines) params=e9000000 dp=00300000 n=4 off=0 seq=[16,16,18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+meas prim-lines/L-rep: L-rep: cmp expected=L-CD L-AB:differ L-BC:differ L-CD:match L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=L-CD note=[16,16] is a degenerate line, [18,19] must still draw
+meas prim-lines/L-rev: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1100100012001300 idx=[17,16] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-lines/L-rev: L-rev: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,16] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lines/L-rev: L-rev: cmp expected=L-AB L-AB:match L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=L-AB note=[17,16] against [16,17]: interpolation is symmetric
+meas prim-lines/summary: health=ok submissions=19
+summary: 11 checks, 0 failed
+=== prim-linestrip
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-linestrip/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-linestrip/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-linestrip/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-linestrip/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-linestrip/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-linestrip/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-linestrip/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-linestrip/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-linestrip/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-linestrip/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-linestrip/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-linestrip/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-linestrip/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-linestrip/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-linestrip/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-linestrip/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-linestrip/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-linestrip/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-linestrip/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-linestrip/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-linestrip/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-linestrip/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-linestrip/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-linestrip/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-linestrip/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-linestrip/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-linestrip/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-linestrip/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-linestrip/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-linestrip/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-linestrip/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-linestrip/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-linestrip/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-linestrip/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-linestrip/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-linestrip/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-linestrip/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-linestrip/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-linestrip/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-linestrip/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-linestrip/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-linestrip/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-linestrip/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-linestrip/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-linestrip/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-linestrip/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-linestrip/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-linestrip/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-linestrip/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-linestrip/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-linestrip/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-linestrip/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-linestrip/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-linestrip/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-linestrip/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-linestrip/Q-FAN6: references=12 submissions=12
+meas prim-linestrip/ENC2-n2: mode=ea000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110022002000 idx=[16,17] drawn=205 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=102 g=102 b=0 hash=929b5a8c1c349338
+meas prim-linestrip/ENC2-n2: ENC2-n2: type=2 (line-enc-2) params=ea000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=205 distinct=64 colours=[ff0002fd*1 ff0006f9*2 ff000af5*2 ff000ef1*2 ff0012ed*1 ff0016e9*1 ff001ae5*2 ff001ee1*2 ...]
+meas prim-linestrip/ENC2-n2: ENC2-n2: cmp expected=L-AB L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=none note=two vertices, one segment
+meas prim-linestrip/ENC2-n2: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-linestrip/ENC2-n3: mode=ea000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012002000 idx=[16,17,18] drawn=204 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=64 g=69 b=70 hash=af32125c5c72cc8c
+meas prim-linestrip/ENC2-n3: ENC2-n3: type=2 (line-enc-2) params=ea000000 dp=00200000 n=3 off=0 seq=[16,17,18] slot=180 drawn=204 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-n3: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-linestrip/ENC2-n3: sample BC-mid clip -0.250,-0.300 px 95,73 = ff7f7f00 (drawn)
+meas prim-linestrip/ENC2-n3: sample CA-mid clip -0.500,-0.300 px 64,73 = 11111111 (background)
+meas prim-linestrip/ENC2-u3o: mode=e9000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18] drawn=140 bbox x 32..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=69 b=38 hash=c5a0e500a350048c
+meas prim-linestrip/ENC2-u3o: ENC2-u3o: type=1 (lines) params=e9000000 dp=00300000 n=4 off=0 seq=[16,17,17,18] slot=180 drawn=140 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-u3c: mode=e9000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,16] drawn=215 bbox x 32..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=69 g=69 b=75 hash=63a10ad048e99a6d
+meas prim-linestrip/ENC2-u3c: ENC2-u3c: type=1 (lines) params=e9000000 dp=00500000 n=6 off=0 seq=[16,17,17,18,18,16] slot=180 drawn=215 distinct=64 colours=[ff0100fe*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0400fb*1 ff0800f7*1 ff0b00f4*1 ff0e00f1*1 ...]
+meas prim-linestrip/ENC2-u3c: ENC2-n3: drawn=204 bbox x 32..127 y 35..175 hash=af32125c5c72cc8c open=differ closed=differ
+meas prim-linestrip/ENC2-n4: mode=ea000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19] drawn=268 bbox x 32..159 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=96 g=69 b=70 hash=835886aa79811d8c
+meas prim-linestrip/ENC2-n4: ENC2-n4: type=2 (line-enc-2) params=ea000000 dp=00300000 n=4 off=0 seq=[16,17,18,19] slot=180 drawn=268 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-n4: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-linestrip/ENC2-n4: sample BC-mid clip -0.250,-0.300 px 95,73 = ff7f7f00 (drawn)
+meas prim-linestrip/ENC2-n4: sample CD-mid clip +0.000,+0.000 px 127,111 = ff817e7e (drawn)
+meas prim-linestrip/ENC2-n4: sample DA-mid clip +0.000,-0.150 px 127,92 = 11111111 (background)
+meas prim-linestrip/ENC2-n4: sample centre clip +0.000,-0.300 px 127,73 = 11111111 (background)
+meas prim-linestrip/ENC2-n4: sample X-A0 clip -0.375,-0.050 px 79,105 = 11111111 (background)
+meas prim-linestrip/ENC2-n4: sample X-B0 clip -0.125,-0.050 px 111,105 = 11111111 (background)
+meas prim-linestrip/ENC2-n4: sample X-C0 clip -0.125,+0.250 px 111,143 = 11111111 (background)
+meas prim-linestrip/ENC2-n4: sample X-D0 clip +0.125,+0.250 px 142,143 = 11111111 (background)
+meas prim-linestrip/ENC2-u4o: mode=e9000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,19] drawn=204 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=69 b=70 hash=8580235b40c0930c
+meas prim-linestrip/ENC2-u4o: ENC2-u4o: type=1 (lines) params=e9000000 dp=00500000 n=6 off=0 seq=[16,17,17,18,18,19] slot=180 drawn=204 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-u4c: mode=e9000000 im=2 first=0 dp=00700000 count=8 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,19,19,16] drawn=328 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=159 g=69 b=70 hash=65cdad4e100dcd91
+meas prim-linestrip/ENC2-u4c: ENC2-u4c: type=1 (lines) params=e9000000 dp=00700000 n=8 off=0 seq=[16,17,17,18,18,19,19,16] slot=180 drawn=328 distinct=64 colours=[ff0001ff*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0012ed*1 ...]
+meas prim-linestrip/ENC2-u4c: ENC2-n4: drawn=268 bbox x 32..159 y 35..175 hash=835886aa79811d8c open=differ closed=differ
+meas prim-linestrip/ENC2-n5: mode=ea000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19,16] drawn=468 bbox x 32..159 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=299 g=69 b=70 hash=0e4568f0facc4d96
+meas prim-linestrip/ENC2-n5: ENC2-n5: type=2 (line-enc-2) params=ea000000 dp=00400000 n=5 off=0 seq=[16,17,18,19,16] slot=180 drawn=468 distinct=64 colours=[ff0000ff*141 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0012ed*1 ...]
+meas prim-linestrip/ENC2-n5: sample DA-mid clip +0.000,-0.150 px 127,92 = ff00beff (drawn)
+meas prim-linestrip/ENC2-n5: sample X-A0 clip -0.375,-0.050 px 79,105 = ff0000ff (drawn)
+meas prim-linestrip/ENC2-u5: mode=e9000000 im=2 first=0 dp=00700000 count=8 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,19,19,16] drawn=328 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=159 g=69 b=70 hash=65cdad4e100dcd91
+meas prim-linestrip/ENC2-u5: ENC2-u5: type=1 (lines) params=e9000000 dp=00700000 n=8 off=0 seq=[16,17,17,18,18,19,19,16] slot=180 drawn=328 distinct=64 colours=[ff0001ff*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0012ed*1 ...]
+meas prim-linestrip/ENC2-u5: ENC2-n5: drawn=468 bbox x 32..159 y 35..175 hash=0e4568f0facc4d96 open=differ closed=-
+meas prim-linestrip/ENC2-n1: mode=ea000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16] drawn=141 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=141 g=0 b=0 hash=7abcde42eda6cb35
+meas prim-linestrip/ENC2-n1: ENC2-n1: type=2 (line-enc-2) params=ea000000 dp=00000000 n=1 off=0 seq=[16] slot=180 drawn=141 distinct=1 colours=[ff0000ff*141]
+meas prim-linestrip/ENC2-n1: ENC2-n1: drawn=141
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 32,35 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 32,36 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 33,37 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 34,38 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 34,39 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 35,40 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 36,41 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 36,42 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 37,43 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 38,44 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 39,45 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 39,46 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 40,47 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 41,48 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 41,49 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 42,50 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 43,51 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 43,52 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 44,53 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 45,54 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 45,55 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 46,56 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 47,57 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 47,58 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 48,59 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 49,60 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 49,61 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 50,62 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 51,63 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 51,64 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 52,65 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 53,66 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 54,67 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 54,68 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 55,69 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 56,70 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 56,71 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 57,72 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 58,73 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 58,74 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 59,75 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 60,76 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 60,77 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 61,78 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 62,79 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 62,80 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 63,81 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: pixel 64,82 = ff0000ff
+meas prim-linestrip/ENC2-n1: ENC2-n1: 141 pixels (list truncated)
+meas prim-linestrip/ENC2-rep: mode=ea000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001300 idx=[16,17,17,19] drawn=205 bbox x 32..159 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=96 g=109 b=0 hash=7099e013d35e6b82
+meas prim-linestrip/ENC2-rep: ENC2-rep: type=2 (line-enc-2) params=ea000000 dp=00300000 n=4 off=0 seq=[16,17,17,19] slot=180 drawn=205 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-rep: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-linestrip/ENC2-rep: sample BD-mid clip +0.000,-0.300 px 127,73 = ff00ff7f (drawn)
+meas prim-linestrip/ENC2-urep: mode=e9000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001300 idx=[16,17,17,19] drawn=141 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=109 b=0 hash=64ef01a5cc528102
+meas prim-linestrip/ENC2-urep: ENC2-urep: type=1 (lines) params=e9000000 dp=00300000 n=4 off=0 seq=[16,17,17,19] slot=180 drawn=141 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-urep: ENC2-rep: drawn=205 bbox x 32..159 y 35..175 hash=7099e013d35e6b82 open=differ closed=-
+meas prim-linestrip/ENC2-n1-stale: mode=ea000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100019001a001300 idx=[16] drawn=141 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=141 g=0 b=0 hash=7abcde42eda6cb35
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: type=2 (line-enc-2) params=ea000000 dp=00000000 n=1 off=0 seq=[16] slot=180 drawn=141 distinct=1 colours=[ff0000ff*141]
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 32,35 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 32,36 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 33,37 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 34,38 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 34,39 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 35,40 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 36,41 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 36,42 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 37,43 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 38,44 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 39,45 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 39,46 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 40,47 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 41,48 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 41,49 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 42,50 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 43,51 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 43,52 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 44,53 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 45,54 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 45,55 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 46,56 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 47,57 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 47,58 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 48,59 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 49,60 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 49,61 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 50,62 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 51,63 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 51,64 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 52,65 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 53,66 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 54,67 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 54,68 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 55,69 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 56,70 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 56,71 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 57,72 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 58,73 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 58,74 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 59,75 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 60,76 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 60,77 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 61,78 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 62,79 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 62,80 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 63,81 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: pixel 64,82 = ff0000ff
+meas prim-linestrip/ENC2-n1-stale: ENC2-n1-stale: 141 pixels (list truncated)
+meas prim-linestrip/ENC2-g1: mode=ea000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100019001a001300 idx=[16] drawn=141 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=141 g=0 b=0 hash=7abcde42eda6cb35
+meas prim-linestrip/ENC2-g1: ENC2-g1: type=2 (line-enc-2) params=ea000000 dp=00000000 n=1 off=0 seq=[16] slot=180 drawn=141 distinct=1 colours=[ff0000ff*141]
+meas prim-linestrip/ENC2-c1: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100000001a001300 idx=[16,0] drawn=141 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=141 g=0 b=0 hash=7abcde42eda6cb35
+meas prim-linestrip/ENC2-c1: ENC2-c1: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,0] slot=180 drawn=141 distinct=1 colours=[ff0000ff*141]
+meas prim-linestrip/ENC2-c1: ENC2-g1: 141 px hash=7abcde42eda6cb35 | ENC2-c1: 141 px hash=7abcde42eda6cb35 wholesurface=match
+meas prim-linestrip/ENC2-g2: mode=ea000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011001a001300 idx=[16,17] drawn=205 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=102 g=102 b=0 hash=929b5a8c1c349338
+meas prim-linestrip/ENC2-g2: ENC2-g2: type=2 (line-enc-2) params=ea000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=205 distinct=64 colours=[ff0002fd*1 ff0006f9*2 ff000af5*2 ff000ef1*2 ff0012ed*1 ff0016e9*1 ff001ae5*2 ff001ee1*2 ...]
+meas prim-linestrip/ENC2-c2: mode=e9000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011000000 idx=[16,17,17,0] drawn=205 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=102 g=102 b=0 hash=929b5a8c1c349338
+meas prim-linestrip/ENC2-c2: ENC2-c2: type=1 (lines) params=e9000000 dp=00300000 n=4 off=0 seq=[16,17,17,0] slot=180 drawn=205 distinct=64 colours=[ff0002fd*1 ff0006f9*2 ff000af5*2 ff000ef1*2 ff0012ed*1 ff0016e9*1 ff001ae5*2 ff001ee1*2 ...]
+meas prim-linestrip/ENC2-c2: ENC2-g2: 205 px hash=929b5a8c1c349338 | ENC2-c2: 205 px hash=929b5a8c1c349338 wholesurface=match
+meas prim-linestrip/ENC2-g3: mode=ea000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012000000 idx=[16,17,18] drawn=204 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=64 g=69 b=70 hash=af32125c5c72cc8c
+meas prim-linestrip/ENC2-g3: ENC2-g3: type=2 (line-enc-2) params=ea000000 dp=00200000 n=3 off=0 seq=[16,17,18] slot=180 drawn=204 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-c3: mode=e9000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,0] drawn=204 bbox x 32..127 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=64 g=69 b=70 hash=af32125c5c72cc8c
+meas prim-linestrip/ENC2-c3: ENC2-c3: type=1 (lines) params=e9000000 dp=00500000 n=6 off=0 seq=[16,17,17,18,18,0] slot=180 drawn=204 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-c3: ENC2-g3: 204 px hash=af32125c5c72cc8c | ENC2-c3: 204 px hash=af32125c5c72cc8c wholesurface=match
+meas prim-linestrip/ENC2-g4: mode=ea000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19] drawn=268 bbox x 32..159 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=96 g=69 b=70 hash=835886aa79811d8c
+meas prim-linestrip/ENC2-g4: ENC2-g4: type=2 (line-enc-2) params=ea000000 dp=00300000 n=4 off=0 seq=[16,17,18,19] slot=180 drawn=268 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-c4: mode=e9000000 im=2 first=0 dp=00700000 count=8 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,19,19,0] drawn=268 bbox x 32..159 y 35..175 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=96 g=69 b=70 hash=835886aa79811d8c
+meas prim-linestrip/ENC2-c4: ENC2-c4: type=1 (lines) params=e9000000 dp=00700000 n=8 off=0 seq=[16,17,17,18,18,19,19,0] slot=180 drawn=268 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-linestrip/ENC2-c4: ENC2-g4: 268 px hash=835886aa79811d8c | ENC2-c4: 268 px hash=835886aa79811d8c wholesurface=match
+meas prim-linestrip/summary: health=ok submissions=33
+summary: 11 checks, 0 failed
+=== prim-lineloop
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-lineloop/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-lineloop/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-lineloop/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-lineloop/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-lineloop/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-lineloop/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-lineloop/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-lineloop/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-lineloop/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-lineloop/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-lineloop/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-lineloop/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-lineloop/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-lineloop/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-lineloop/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-lineloop/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-lineloop/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-lineloop/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-lineloop/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-lineloop/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-lineloop/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-lineloop/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-lineloop/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lineloop/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-lineloop/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-lineloop/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-lineloop/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-lineloop/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-lineloop/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-lineloop/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-lineloop/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-lineloop/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-lineloop/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-lineloop/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-lineloop/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-lineloop/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-lineloop/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-lineloop/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-lineloop/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-lineloop/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-lineloop/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-lineloop/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-lineloop/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-lineloop/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-lineloop/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-lineloop/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-lineloop/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-lineloop/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-lineloop/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-lineloop/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-lineloop/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-lineloop/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-lineloop/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-lineloop/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-lineloop/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-lineloop/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-lineloop/Q-FAN6: references=12 submissions=12
+meas prim-lineloop/ENC3-n2: mode=eb000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110022002000 idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-lineloop/ENC3-n2: ENC3-n2: type=3 (line-enc-3) params=eb000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lineloop/ENC3-n2: ENC3-n2: cmp expected=L-AB L-AB:match L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=L-AB note=two vertices, one segment
+meas prim-lineloop/ENC3-n2: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-lineloop/ENC3-n3: mode=eb000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012002000 idx=[16,17,18] drawn=140 bbox x 32..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=69 b=38 hash=c5a0e500a350048c
+meas prim-lineloop/ENC3-n3: ENC3-n3: type=3 (line-enc-3) params=eb000000 dp=00200000 n=3 off=0 seq=[16,17,18] slot=180 drawn=140 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lineloop/ENC3-n3: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-lineloop/ENC3-n3: sample BC-mid clip -0.250,-0.300 px 95,73 = ff7f7f00 (drawn)
+meas prim-lineloop/ENC3-n3: sample CA-mid clip -0.500,-0.300 px 64,73 = 11111111 (background)
+meas prim-lineloop/ENC3-u3o: mode=e9000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18] drawn=140 bbox x 32..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=69 b=38 hash=c5a0e500a350048c
+meas prim-lineloop/ENC3-u3o: ENC3-u3o: type=1 (lines) params=e9000000 dp=00300000 n=4 off=0 seq=[16,17,17,18] slot=180 drawn=140 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lineloop/ENC3-u3c: mode=e9000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,16] drawn=215 bbox x 32..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=69 g=69 b=75 hash=63a10ad048e99a6d
+meas prim-lineloop/ENC3-u3c: ENC3-u3c: type=1 (lines) params=e9000000 dp=00500000 n=6 off=0 seq=[16,17,17,18,18,16] slot=180 drawn=215 distinct=64 colours=[ff0100fe*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0400fb*1 ff0800f7*1 ff0b00f4*1 ff0e00f1*1 ...]
+meas prim-lineloop/ENC3-u3c: ENC3-n3: drawn=140 bbox x 32..95 y 35..111 hash=c5a0e500a350048c open=match closed=differ
+meas prim-lineloop/ENC3-n4: mode=eb000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19] drawn=204 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=69 b=70 hash=8580235b40c0930c
+meas prim-lineloop/ENC3-n4: ENC3-n4: type=3 (line-enc-3) params=eb000000 dp=00300000 n=4 off=0 seq=[16,17,18,19] slot=180 drawn=204 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lineloop/ENC3-n4: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-lineloop/ENC3-n4: sample BC-mid clip -0.250,-0.300 px 95,73 = ff7f7f00 (drawn)
+meas prim-lineloop/ENC3-n4: sample CD-mid clip +0.000,+0.000 px 127,111 = ff817e7e (drawn)
+meas prim-lineloop/ENC3-n4: sample DA-mid clip +0.000,-0.150 px 127,92 = 11111111 (background)
+meas prim-lineloop/ENC3-n4: sample centre clip +0.000,-0.300 px 127,73 = 11111111 (background)
+meas prim-lineloop/ENC3-n4: sample X-A0 clip -0.375,-0.050 px 79,105 = 11111111 (background)
+meas prim-lineloop/ENC3-n4: sample X-B0 clip -0.125,-0.050 px 111,105 = 11111111 (background)
+meas prim-lineloop/ENC3-n4: sample X-C0 clip -0.125,+0.250 px 111,143 = 11111111 (background)
+meas prim-lineloop/ENC3-n4: sample X-D0 clip +0.125,+0.250 px 142,143 = 11111111 (background)
+meas prim-lineloop/ENC3-u4o: mode=e9000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,19] drawn=204 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=69 b=70 hash=8580235b40c0930c
+meas prim-lineloop/ENC3-u4o: ENC3-u4o: type=1 (lines) params=e9000000 dp=00500000 n=6 off=0 seq=[16,17,17,18,18,19] slot=180 drawn=204 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lineloop/ENC3-u4c: mode=e9000000 im=2 first=0 dp=00700000 count=8 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,19,19,16] drawn=328 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=159 g=69 b=70 hash=65cdad4e100dcd91
+meas prim-lineloop/ENC3-u4c: ENC3-u4c: type=1 (lines) params=e9000000 dp=00700000 n=8 off=0 seq=[16,17,17,18,18,19,19,16] slot=180 drawn=328 distinct=64 colours=[ff0001ff*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0012ed*1 ...]
+meas prim-lineloop/ENC3-u4c: ENC3-n4: drawn=204 bbox x 32..159 y 35..111 hash=8580235b40c0930c open=match closed=differ
+meas prim-lineloop/ENC3-n5: mode=eb000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110012001300 idx=[16,17,18,19,16] drawn=328 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=159 g=69 b=70 hash=65cdad4e100dcd91
+meas prim-lineloop/ENC3-n5: ENC3-n5: type=3 (line-enc-3) params=eb000000 dp=00400000 n=5 off=0 seq=[16,17,18,19,16] slot=180 drawn=328 distinct=64 colours=[ff0001ff*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0012ed*1 ...]
+meas prim-lineloop/ENC3-n5: sample DA-mid clip +0.000,-0.150 px 127,92 = ff00beff (drawn)
+meas prim-lineloop/ENC3-n5: sample X-A0 clip -0.375,-0.050 px 79,105 = 11111111 (background)
+meas prim-lineloop/ENC3-u5: mode=e9000000 im=2 first=0 dp=00700000 count=8 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16,17,17,18,18,19,19,16] drawn=328 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=159 g=69 b=70 hash=65cdad4e100dcd91
+meas prim-lineloop/ENC3-u5: ENC3-u5: type=1 (lines) params=e9000000 dp=00700000 n=8 off=0 seq=[16,17,17,18,18,19,19,16] slot=180 drawn=328 distinct=64 colours=[ff0001ff*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0012ed*1 ...]
+meas prim-lineloop/ENC3-u5: ENC3-n5: drawn=328 bbox x 32..159 y 35..111 hash=65cdad4e100dcd91 open=match closed=-
+meas prim-lineloop/ENC3-n1: mode=eb000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001200 idx=[16] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-lineloop/ENC3-n1: ENC3-n1: type=3 (line-enc-3) params=eb000000 dp=00000000 n=1 off=0 seq=[16] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-lineloop/ENC3-n1: ENC3-n1: drawn=0
+meas prim-lineloop/ENC3-n1: ENC3-n1: 0 pixels
+meas prim-lineloop/ENC3-rep: mode=eb000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001300 idx=[16,17,17,19] drawn=141 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=109 b=0 hash=64ef01a5cc528102
+meas prim-lineloop/ENC3-rep: ENC3-rep: type=3 (line-enc-3) params=eb000000 dp=00300000 n=4 off=0 seq=[16,17,17,19] slot=180 drawn=141 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lineloop/ENC3-rep: sample AB-mid clip -0.500,-0.600 px 64,35 = ff00817e (drawn)
+meas prim-lineloop/ENC3-rep: sample BD-mid clip +0.000,-0.300 px 127,73 = ff00ff7f (drawn)
+meas prim-lineloop/ENC3-urep: mode=e9000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110011001300 idx=[16,17,17,19] drawn=141 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=109 b=0 hash=64ef01a5cc528102
+meas prim-lineloop/ENC3-urep: ENC3-urep: type=1 (lines) params=e9000000 dp=00300000 n=4 off=0 seq=[16,17,17,19] slot=180 drawn=141 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-lineloop/ENC3-urep: ENC3-rep: drawn=141 bbox x 32..159 y 35..111 hash=64ef01a5cc528102 open=match closed=-
+meas prim-lineloop/summary: health=ok submissions=24
+summary: 11 checks, 0 failed
+=== prim-tris
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-tris/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-tris/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-tris/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-tris/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-tris/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-tris/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-tris/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-tris/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-tris/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-tris/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-tris/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-tris/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-tris/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-tris/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-tris/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-tris/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-tris/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-tris/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-tris/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-tris/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-tris/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-tris/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-tris/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-tris/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-tris/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-tris/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-tris/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-tris/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-tris/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-tris/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-tris/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-tris/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-tris/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-tris/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-tris/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-tris/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-tris/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-tris/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-tris/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-tris/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-tris/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-tris/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-tris/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-tris/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-tris/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-tris/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-tris/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-tris/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-tris/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-tris/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-tris/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-tris/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-tris/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-tris/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-tris/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-tris/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-tris/Q-FAN6: references=12 submissions=12
+meas prim-tris/T-n1: mode=ec000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1800210022002000 idx=[24] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-tris/T-n1: T-n1: type=4 (triangles) params=ec000000 dp=00000000 n=1 off=0 seq=[24] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-tris/T-n1: T-n1: drawn=0
+meas prim-tris/T-n2: mode=ec000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1800190022002000 idx=[24,25] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-tris/T-n2: T-n2: type=4 (triangles) params=ec000000 dp=00100000 n=2 off=0 seq=[24,25] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-tris/T-n2: T-n2: drawn=0
+meas prim-tris/T-n3: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a002000 idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-tris/T-n3: T-n3: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-tris/T-n3: T-n3: cmp expected=TRI-L L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:match TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=TRI-L note=three vertices, one triangle
+meas prim-tris/T-n4: mode=ec000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a001b00 idx=[24,25,26,27] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-tris/T-n4: T-n4: type=4 (triangles) params=ec000000 dp=00300000 n=4 off=0 seq=[24,25,26,27] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-tris/T-n4: T-n4: cmp expected=TRI-L L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:match TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=TRI-L note=one triangle plus one trailing vertex
+meas prim-tris/T-n5: mode=ec000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a001b00 idx=[24,25,26,27,28] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-tris/T-n5: T-n5: type=4 (triangles) params=ec000000 dp=00400000 n=5 off=0 seq=[24,25,26,27,28] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-tris/T-n5: T-n5: cmp expected=TRI-L L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:match TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=TRI-L note=one triangle plus two trailing vertices
+meas prim-tris/T-n6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a001b00 idx=[24,25,26,27,28,29] drawn=6336 bbox x 26..229 y 42..123 A=11111111 B=ffe77893 C=ffe74e4a D=11111111 E=11111111 r=1486 g=1482 b=3334 hash=934eb2ba16249035
+meas prim-tris/T-n6: T-n6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[24,25,26,27,28,29] slot=180 drawn=6336 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-tris/T-n6: T-n6: drawn=6336 bbox x 26..229 y 42..123 hash=934eb2ba16249035
+meas prim-tris/TRI-L-ctrl: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a001b00 idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-tris/TRI-L-ctrl: TRI-L-ctrl: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-tris/TRI-L-ctrl: sample TRI-L-centroid clip -0.500,-0.333 px 64,69: now ffa97eac, saved ffa97eac (same)
+meas prim-tris/TRI-R-ctrl: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d001b00 idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-tris/TRI-R-ctrl: TRI-R-ctrl: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+meas prim-tris/TRI-R-ctrl: sample TRI-R-centroid clip +0.500,-0.333 px 190,69: now ffa97e58, saved ffa97e58 (same)
+meas prim-tris/T-n7: mode=ec000000 im=2 first=0 dp=00600000 count=7 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a001b00 idx=[24,25,26,27,28,29,36] drawn=6336 bbox x 26..229 y 42..123 A=11111111 B=ffe77893 C=ffe74e4a D=11111111 E=11111111 r=1486 g=1482 b=3334 hash=934eb2ba16249035
+meas prim-tris/T-n7: T-n7: type=4 (triangles) params=ec000000 dp=00600000 n=7 off=0 seq=[24,25,26,27,28,29,36] slot=180 drawn=6336 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-tris/T-n7: T-n7 [six vertices plus record 36]: drawn=6336 hash=934eb2ba16249035, T-n6 drawn=6336 hash=934eb2ba16249035 -> unchanged
+meas prim-tris/T-rep: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180018001a001b00 idx=[24,24,26,27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-tris/T-rep: T-rep: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[24,24,26,27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+meas prim-tris/T-rep: T-rep: cmp expected=TRI-R L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:match Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=TRI-R note=[24,24,26] is degenerate, [27,28,29] must still draw
+meas prim-tris/T-col: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1400150016001b00 idx=[20,21,22] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-tris/T-col: T-col: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[20,21,22] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-tris/T-col: T-col [20,21,22] collinear: drawn=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-tris/T-col2: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a001400 idx=[24,25,26,20,21,22] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-tris/T-col2: T-col2: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[24,25,26,20,21,22] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-tris/T-col2: T-col2: cmp expected=TRI-L L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:match TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=TRI-L note=a collinear group after a valid triangle draws nothing
+meas prim-tris/summary: health=ok submissions=24
+summary: 11 checks, 0 failed
+=== prim-tristrip
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-tristrip/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-tristrip/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-tristrip/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-tristrip/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-tristrip/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-tristrip/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-tristrip/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-tristrip/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-tristrip/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-tristrip/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-tristrip/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-tristrip/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-tristrip/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-tristrip/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-tristrip/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-tristrip/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-tristrip/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-tristrip/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-tristrip/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-tristrip/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-tristrip/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-tristrip/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-tristrip/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-tristrip/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-tristrip/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-tristrip/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-tristrip/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-tristrip/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-tristrip/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-tristrip/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-tristrip/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-tristrip/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-tristrip/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-tristrip/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-tristrip/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-tristrip/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-tristrip/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-tristrip/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-tristrip/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-tristrip/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-tristrip/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-tristrip/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-tristrip/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-tristrip/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-tristrip/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-tristrip/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-tristrip/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-tristrip/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-tristrip/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-tristrip/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-tristrip/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-tristrip/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-tristrip/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-tristrip/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-tristrip/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-tristrip/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-tristrip/Q-FAN6: references=12 submissions=12
+meas prim-tristrip/S-n1: mode=ed000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-tristrip/S-n1: S-n1: type=5 (tri-enc-5) params=ed000000 dp=00000000 n=1 off=0 seq=[32] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-tristrip/S-n1: S-n1: drawn=0
+meas prim-tristrip/S-n2: mode=ed000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-tristrip/S-n2: S-n2: type=5 (tri-enc-5) params=ed000000 dp=00100000 n=2 off=0 seq=[32,33] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-tristrip/S-n2: S-n2: drawn=0
+meas prim-tristrip/S-n3: mode=ed000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-tristrip/S-n3: S-n3: type=5 (tri-enc-5) params=ed000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-tristrip/S-n3: S-n3: cmp expected=Q-ABC L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:match Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=Q-ABC note=three vertices, the first triangle
+meas prim-tristrip/S-n4: mode=ed000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-tristrip/S-n4: S-n4: type=5 (tri-enc-5) params=ed000000 dp=00300000 n=4 off=0 seq=[32,33,34,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-tristrip/S-n4: S-n4: cmp expected=Q-STRIP6 (ABC+CBD) or Q-FAN6 (ABC+ACD) L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:match Q-FAN6:differ matched=Q-STRIP6 note=four vertices, two triangles
+meas prim-tristrip/S-n4: sample ABC-centroid clip +0.267,-0.200 px 160,86 = ff7f946d (drawn)
+meas prim-tristrip/S-n4: sample CBD-centroid clip +0.267,+0.200 px 160,136 = ffa8576c (drawn)
+meas prim-tristrip/S-n4: sample left-gap clip -0.500,+0.000 px 64,111 = 11111111 (background)
+meas prim-tristrip/S-n5: mode=ed000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35,36] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b7e B=ff25b4d2 C=ff72da39 D=ffd41f43 E=ff8b1fb0 r=4398 g=7627 b=11474 hash=4cf4c61561dc2653
+meas prim-tristrip/S-n5: S-n5: type=5 (tri-enc-5) params=ed000000 dp=00400000 n=5 off=0 seq=[32,33,34,35,36] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-tristrip/S-n5: S-n5: cmp expected=Q-STRIP6 plus record 36 as a fifth vertex L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=none note=five vertices
+meas prim-tristrip/S-deg-a: mode=ed000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210021002300 idx=[32,33,33,35] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-tristrip/S-deg-a: S-deg-a: type=5 (tri-enc-5) params=ed000000 dp=00300000 n=4 off=0 seq=[32,33,33,35] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-tristrip/S-deg-a: S-deg-a [32,33,33,35]: drawn=0 bbox x 1073741824..0 y 1073741824..0
+meas prim-tristrip/S-deg-b: mode=ed000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-tristrip/S-deg-b: S-deg-b: type=5 (tri-enc-5) params=ed000000 dp=00300000 n=4 off=0 seq=[32,33,34,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-tristrip/S-deg-b: S-deg-b: cmp expected=Q-ABC L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:match Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=Q-ABC note=[32,33,34,34]: second triangle degenerate, first must survive
+meas prim-tristrip/S-n5r: mode=ed000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35,36] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b7e B=ff25b4d2 C=ff72da39 D=ffd41f43 E=ff8b1fb0 r=4398 g=7627 b=11474 hash=4cf4c61561dc2653
+meas prim-tristrip/S-n5r: S-n5r: type=5 (tri-enc-5) params=ed000000 dp=00400000 n=5 off=0 seq=[32,33,34,35,36] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-tristrip/S-n5c: mode=ec000000 im=2 first=0 dp=00800000 count=9 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35,34,35,36] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b7e B=ff25b4d2 C=ff72da39 D=ffd41f43 E=ff8b1fb0 r=4398 g=7627 b=11474 hash=4cf4c61561dc2653
+meas prim-tristrip/S-n5c: S-n5c: type=4 (triangles) params=ec000000 dp=00800000 n=9 off=0 seq=[32,33,34,34,33,35,34,35,36] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-tristrip/S-n5c: S-n5: strip 23614 px hash=4cf4c61561dc2653 | ABC,CBD,CDE as one list 23614 px hash=4cf4c61561dc2653 wholesurface=match
+meas prim-tristrip/summary: health=ok submissions=21
+summary: 11 checks, 0 failed
+=== prim-trifan
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-trifan/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-trifan/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-trifan/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-trifan/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-trifan/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-trifan/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-trifan/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-trifan/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-trifan/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-trifan/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-trifan/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-trifan/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-trifan/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-trifan/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-trifan/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-trifan/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-trifan/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-trifan/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-trifan/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-trifan/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-trifan/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-trifan/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-trifan/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-trifan/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-trifan/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-trifan/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-trifan/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-trifan/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-trifan/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-trifan/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-trifan/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-trifan/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-trifan/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-trifan/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-trifan/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-trifan/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-trifan/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-trifan/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-trifan/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-trifan/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-trifan/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-trifan/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-trifan/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-trifan/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-trifan/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-trifan/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-trifan/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-trifan/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-trifan/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-trifan/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-trifan/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-trifan/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-trifan/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-trifan/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-trifan/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-trifan/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-trifan/Q-FAN6: references=12 submissions=12
+meas prim-trifan/F-n1: mode=ee000000 im=2 first=0 dp=00000000 count=1 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32] drawn=0 bbox x 1073741824..0 y 1073741824..0 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=0 hash=542494d681510383
+meas prim-trifan/F-n1: F-n1: type=6 (tri-enc-6) params=ee000000 dp=00000000 n=1 off=0 seq=[32] slot=180 drawn=0 distinct=0 colours=[]
+meas prim-trifan/F-n1: F-n1: drawn=0
+meas prim-trifan/F-n2: mode=ee000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33] drawn=14458 bbox x 26..229 y 35..174 A=ff0206fb B=ff13b5d9 C=ff60db40 D=11111111 E=11111111 r=8639 g=5776 b=0 hash=2b9711e0c72518b3
+meas prim-trifan/F-n2: F-n2: type=6 (tri-enc-6) params=ee000000 dp=00100000 n=2 off=0 seq=[32,33] slot=180 drawn=14458 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-n2: F-n2: drawn=14458 bbox x 26..229 y 35..174 (no reference draws a triangle from two vertices)
+meas prim-trifan/F-n3: mode=ee000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34] drawn=22261 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=11349 g=7538 b=3295 hash=341ec27266bc3018
+meas prim-trifan/F-n3: F-n3: type=6 (tri-enc-6) params=ee000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=22261 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-n3: F-n3: drawn=22261 bbox x 26..229 y 35..188 (Q-ABC alone is 15708)
+meas prim-trifan/F-n4: mode=ee000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35] drawn=23613 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=12340 g=7538 b=3654 hash=6f6c2a508bbcea37
+meas prim-trifan/F-n4: F-n4: type=6 (tri-enc-6) params=ee000000 dp=00300000 n=4 off=0 seq=[32,33,34,35] slot=180 drawn=23613 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-n4: F-n4: drawn=23613 bbox x 26..229 y 35..188 (Q-STRIP6 23614)
+meas prim-trifan/F-n4: sample ABC-centroid clip +0.267,-0.200 px 160,86 = ff3d9885 (drawn)
+meas prim-trifan/F-n4: sample ACD-centroid clip -0.267,+0.200 px 93,136 = 11111111 (background)
+meas prim-trifan/F-n4: sample left-gap clip -0.500,+0.000 px 64,111 = 11111111 (background)
+meas prim-trifan/F-n5: mode=ee000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35,36] drawn=25926 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=ff631acc r=14098 g=7538 b=4191 hash=dfd49feef3adec35
+meas prim-trifan/F-n5: F-n5: type=6 (tri-enc-6) params=ee000000 dp=00400000 n=5 off=0 seq=[32,33,34,35,36] slot=180 drawn=25926 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-n5: F-n5: drawn=25926 bbox x 26..229 y 35..188
+meas prim-trifan/F-deg: mode=ee000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210021002300 idx=[32,33,33,35] drawn=16771 bbox x 26..229 y 35..188 A=ff0607f8 B=ff13b5d9 C=ff60db40 D=11111111 E=ff631ae5 r=10495 g=6216 b=0 hash=35405ead5563b28d
+meas prim-trifan/F-deg: F-deg: type=6 (tri-enc-6) params=ee000000 dp=00300000 n=4 off=0 seq=[32,33,33,35] slot=180 drawn=16771 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-deg: F-deg [32,33,33,35]: drawn=16771 bbox x 26..229 y 35..188
+meas prim-trifan/F-app2: mode=ee000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210021002300 idx=[32,33] drawn=14458 bbox x 26..229 y 35..174 A=ff0206fb B=ff13b5d9 C=ff60db40 D=11111111 E=11111111 r=8639 g=5776 b=0 hash=2b9711e0c72518b3
+meas prim-trifan/F-app2: F-app2: type=6 (tri-enc-6) params=ee000000 dp=00100000 n=2 off=0 seq=[32,33] slot=180 drawn=14458 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app2: sample apex clip +0.000,+0.450 px 127,168 = ff030cf9 (drawn)
+meas prim-trifan/F-app2: sample axis-mid clip +0.000,+0.100 px 127,124 = ff1752d1 (drawn)
+meas prim-trifan/F-app2-app0: mode=ed000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210000002300 idx=[32,33,0] drawn=14458 bbox x 26..229 y 35..174 A=ff0206fb B=ff13b5d9 C=ff60db40 D=11111111 E=11111111 r=8640 g=5774 b=0 hash=04a51378920b1912
+meas prim-trifan/F-app2-app0: F-app2-app0: type=5 (tri-enc-5) params=ed000000 dp=00200000 n=3 off=0 seq=[32,33,0] slot=180 drawn=14458 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01bdfe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app2-app0: F-app2: type6 14458 px hash=2b9711e0c72518b3 | strip+index0 14458 px hash=04a51378920b1912 wholesurface=differ
+meas prim-trifan/F-app2-app0: F-app2-app0: differs at 27,36 now ff01bdfe saved ff01befe
+meas prim-trifan/F-app2-app0: F-app2-app0: differs at 43,36 now ff0bc2ea saved ff0bc3ea
+meas prim-trifan/F-app2-app0: F-app2-app0: differs at 59,36 now ff15c7d6 saved ff15c8d6
+meas prim-trifan/F-app2-app0: F-app2-app0: differs at 75,36 now ff1fccc2 saved ff1fcdc2
+meas prim-trifan/F-app2-app0: F-app2-app0: differs at 91,36 now ff29d1ae saved ff29d2ae
+meas prim-trifan/F-app2-app0: F-app2-app0: differs at 34,37 now ff04bef6 saved ff05bef6
+meas prim-trifan/F-app2-app0: F-app2-app0: 521 pixels differ (list truncated)
+meas prim-trifan/F-app2-fan0: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=0000200021002300 idx=[0,32,33] drawn=14458 bbox x 26..229 y 35..174 A=ff0206fb B=ff13b5d9 C=ff60db40 D=11111111 E=11111111 r=8639 g=5776 b=0 hash=2b9711e0c72518b3
+meas prim-trifan/F-app2-fan0: F-app2-fan0: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[0,32,33] slot=180 drawn=14458 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app2-fan0: F-app2: type6 14458 px hash=2b9711e0c72518b3 | triangles with index0 first 14458 px hash=2b9711e0c72518b3 wholesurface=match
+meas prim-trifan/F-app3: mode=ee000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34] drawn=22261 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=11349 g=7538 b=3295 hash=341ec27266bc3018
+meas prim-trifan/F-app3: F-app3: type=6 (tri-enc-6) params=ee000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=22261 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app3: sample apex clip +0.000,+0.450 px 127,168 = ff030cf9 (drawn)
+meas prim-trifan/F-app3: sample axis-mid clip +0.000,+0.100 px 127,124 = ff1752d1 (drawn)
+meas prim-trifan/F-app3-app0: mode=ed000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022000000 idx=[32,33,34,0] drawn=18021 bbox x 26..229 y 35..188 A=11111111 B=ff25b4d2 C=ff72da39 D=ff87158c E=11111111 r=5749 g=7845 b=4319 hash=bb87c8dc2a69f000
+meas prim-trifan/F-app3-app0: F-app3-app0: type=5 (tri-enc-5) params=ed000000 dp=00300000 n=4 off=0 seq=[32,33,34,0] slot=180 drawn=18021 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-trifan/F-app3-app0: F-app3: type6 22261 px hash=341ec27266bc3018 | strip+index0 18021 px hash=bb87c8dc2a69f000 wholesurface=differ
+meas prim-trifan/F-app3-app0: F-app3-app0: differs at 26,35 now ff01bffe saved ff00bffe
+meas prim-trifan/F-app3-app0: F-app3-app0: differs at 29,35 now ff03c0fa saved ff02c0fa
+meas prim-trifan/F-app3-app0: F-app3-app0: differs at 32,35 now ff05c1f7 saved ff04c1f7
+meas prim-trifan/F-app3-app0: F-app3-app0: differs at 34,35 now ff06c1f4 saved ff05c1f4
+meas prim-trifan/F-app3-app0: F-app3-app0: differs at 37,35 now ff08c2f0 saved ff07c2f0
+meas prim-trifan/F-app3-app0: F-app3-app0: differs at 40,35 now ff0ac3ed saved ff09c3ed
+meas prim-trifan/F-app3-app0: F-app3-app0: 14357 pixels differ (list truncated)
+meas prim-trifan/F-app3-fan0: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=0000200021000000 idx=[0,32,33,0,33,34] drawn=22261 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=11349 g=7538 b=3295 hash=341ec27266bc3018
+meas prim-trifan/F-app3-fan0: F-app3-fan0: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[0,32,33,0,33,34] slot=180 drawn=22261 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app3-fan0: F-app3: type6 22261 px hash=341ec27266bc3018 | triangles with index0 first 22261 px hash=341ec27266bc3018 wholesurface=match
+meas prim-trifan/F-app4: mode=ee000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35] drawn=23613 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=12340 g=7538 b=3654 hash=6f6c2a508bbcea37
+meas prim-trifan/F-app4: F-app4: type=6 (tri-enc-6) params=ee000000 dp=00300000 n=4 off=0 seq=[32,33,34,35] slot=180 drawn=23613 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app4: sample apex clip +0.000,+0.450 px 127,168 = ff030cf9 (drawn)
+meas prim-trifan/F-app4: sample axis-mid clip +0.000,+0.100 px 127,124 = ff1752d1 (drawn)
+meas prim-trifan/F-app4-app0: mode=ed000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35,0] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=6499 g=7627 b=9346 hash=d921d3cd17471933
+meas prim-trifan/F-app4-app0: F-app4-app0: type=5 (tri-enc-5) params=ed000000 dp=00400000 n=5 off=0 seq=[32,33,34,35,0] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-trifan/F-app4-app0: F-app4: type6 23613 px hash=6f6c2a508bbcea37 | strip+index0 23614 px hash=d921d3cd17471933 wholesurface=differ
+meas prim-trifan/F-app4-app0: F-app4-app0: differs at 26,35 now ff01bffe saved ff00bffe
+meas prim-trifan/F-app4-app0: F-app4-app0: differs at 29,35 now ff03c0fa saved ff02c0fa
+meas prim-trifan/F-app4-app0: F-app4-app0: differs at 32,35 now ff05c1f7 saved ff04c1f7
+meas prim-trifan/F-app4-app0: F-app4-app0: differs at 34,35 now ff06c1f4 saved ff05c1f4
+meas prim-trifan/F-app4-app0: F-app4-app0: differs at 37,35 now ff08c2f0 saved ff07c2f0
+meas prim-trifan/F-app4-app0: F-app4-app0: differs at 40,35 now ff0ac3ed saved ff09c3ed
+meas prim-trifan/F-app4-app0: F-app4-app0: 24458 pixels differ (list truncated)
+meas prim-trifan/F-app4-fan0: mode=ec000000 im=2 first=0 dp=00800000 count=9 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=0000200021000000 idx=[0,32,33,0,33,34,0,34,35] drawn=23613 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=12340 g=7538 b=3654 hash=6f6c2a508bbcea37
+meas prim-trifan/F-app4-fan0: F-app4-fan0: type=4 (triangles) params=ec000000 dp=00800000 n=9 off=0 seq=[0,32,33,0,33,34,0,34,35] slot=180 drawn=23613 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app4-fan0: F-app4: type6 23613 px hash=6f6c2a508bbcea37 | triangles with index0 first 23613 px hash=6f6c2a508bbcea37 wholesurface=match
+meas prim-trifan/F-app5: mode=ee000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35,36] drawn=25926 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=ff631acc r=14098 g=7538 b=4191 hash=dfd49feef3adec35
+meas prim-trifan/F-app5: F-app5: type=6 (tri-enc-6) params=ee000000 dp=00400000 n=5 off=0 seq=[32,33,34,35,36] slot=180 drawn=25926 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app5: sample apex clip +0.000,+0.450 px 127,168 = ff100fe1 (drawn)
+meas prim-trifan/F-app5: sample axis-mid clip +0.000,+0.100 px 127,124 = ff686732 (drawn)
+meas prim-trifan/F-app5-app0: mode=ed000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35,36,0] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b7e B=ff25b4d2 C=ff72da39 D=ffd41f43 E=ff631acc r=5937 g=7627 b=9937 hash=6c45dc6b645eb37d
+meas prim-trifan/F-app5-app0: F-app5-app0: type=5 (tri-enc-5) params=ed000000 dp=00500000 n=6 off=0 seq=[32,33,34,35,36,0] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-trifan/F-app5-app0: F-app5: type6 25926 px hash=dfd49feef3adec35 | strip+index0 23614 px hash=6c45dc6b645eb37d wholesurface=differ
+meas prim-trifan/F-app5-app0: F-app5-app0: differs at 26,35 now ff01bffe saved ff00bffe
+meas prim-trifan/F-app5-app0: F-app5-app0: differs at 29,35 now ff03c0fa saved ff02c0fa
+meas prim-trifan/F-app5-app0: F-app5-app0: differs at 32,35 now ff05c1f7 saved ff04c1f7
+meas prim-trifan/F-app5-app0: F-app5-app0: differs at 34,35 now ff06c1f4 saved ff05c1f4
+meas prim-trifan/F-app5-app0: F-app5-app0: differs at 37,35 now ff08c2f0 saved ff07c2f0
+meas prim-trifan/F-app5-app0: F-app5-app0: differs at 40,35 now ff0ac3ed saved ff09c3ed
+meas prim-trifan/F-app5-app0: F-app5-app0: 22530 pixels differ (list truncated)
+meas prim-trifan/F-app5-fan0: mode=ec000000 im=2 first=0 dp=00b00000 count=12 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=0000200021000000 idx=[0,32,33,0,33,34,0,34,35,0,35,36] drawn=25926 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=ff631acc r=14098 g=7538 b=4191 hash=dfd49feef3adec35
+meas prim-trifan/F-app5-fan0: F-app5-fan0: type=4 (triangles) params=ec000000 dp=00b00000 n=12 off=0 seq=[0,32,33,0,33,34,0,34,35,0,35,36] slot=180 drawn=25926 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-app5-fan0: F-app5: type6 25926 px hash=dfd49feef3adec35 | triangles with index0 first 25926 px hash=dfd49feef3adec35 wholesurface=match
+meas prim-trifan/F-appd: mode=ee000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210021002300 idx=[32,33,33,35] drawn=16771 bbox x 26..229 y 35..188 A=ff0607f8 B=ff13b5d9 C=ff60db40 D=11111111 E=ff631ae5 r=10495 g=6216 b=0 hash=35405ead5563b28d
+meas prim-trifan/F-appd: F-appd: type=6 (tri-enc-6) params=ee000000 dp=00300000 n=4 off=0 seq=[32,33,33,35] slot=180 drawn=16771 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-appd: sample apex clip +0.000,+0.450 px 127,168 = ff100ff0 (drawn)
+meas prim-trifan/F-appd: sample axis-mid clip +0.000,+0.100 px 127,124 = ff686798 (drawn)
+meas prim-trifan/F-appd-app0: mode=ed000000 im=2 first=0 dp=00400000 count=5 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210021002300 idx=[32,33,33,35,0] drawn=6553 bbox x 26..228 y 37..188 A=ff0607f8 B=11111111 C=11111111 D=11111111 E=ff631ae5 r=4903 g=1625 b=0 hash=92327e6acf1efea3
+meas prim-trifan/F-appd-app0: F-appd-app0: type=5 (tri-enc-5) params=ed000000 dp=00400000 n=5 off=0 seq=[32,33,33,35,0] slot=180 drawn=6553 distinct=64 colours=[ff7fec13*1 ff7fea15*1 ff7eea15*1 ff7ff10e*1 ff7fef10*1 ff7eef10*1 ff7fee11*1 ff7ded12*1 ...]
+meas prim-trifan/F-appd-app0: F-appd: type6 16771 px hash=35405ead5563b28d | strip+index0 6553 px hash=92327e6acf1efea3 wholesurface=differ
+meas prim-trifan/F-appd-app0: F-appd-app0: differs at 26,35 now 11111111 saved ff00bffe
+meas prim-trifan/F-appd-app0: F-appd-app0: differs at 27,35 now 11111111 saved ff01bffd
+meas prim-trifan/F-appd-app0: F-appd-app0: differs at 28,35 now 11111111 saved ff02bffc
+meas prim-trifan/F-appd-app0: F-appd-app0: differs at 29,35 now 11111111 saved ff02c0fa
+meas prim-trifan/F-appd-app0: F-appd-app0: differs at 30,35 now 11111111 saved ff03c0f9
+meas prim-trifan/F-appd-app0: F-appd-app0: differs at 31,35 now 11111111 saved ff04c0f8
+meas prim-trifan/F-appd-app0: F-appd-app0: 10218 pixels differ (list truncated)
+meas prim-trifan/F-appd-fan0: mode=ec000000 im=2 first=0 dp=00800000 count=9 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=0000200021000000 idx=[0,32,33,0,33,33,0,33,35] drawn=16771 bbox x 26..229 y 35..188 A=ff0607f8 B=ff13b5d9 C=ff60db40 D=11111111 E=ff631ae5 r=10495 g=6216 b=0 hash=35405ead5563b28d
+meas prim-trifan/F-appd-fan0: F-appd-fan0: type=4 (triangles) params=ec000000 dp=00800000 n=9 off=0 seq=[0,32,33,0,33,33,0,33,35] slot=180 drawn=16771 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-trifan/F-appd-fan0: F-appd: type6 16771 px hash=35405ead5563b28d | triangles with index0 first 16771 px hash=35405ead5563b28d wholesurface=match
+meas prim-trifan/summary: health=ok submissions=33
+summary: 11 checks, 0 failed
+=== prim-order
+Looking for Tegra DRM interface...not found
+Looking for L4T interface...found
+SoC ID: Tegra20
+meas health/solid-red: mode=0000104d in=0000803f00000000000000000000803f words=8192 -> ff0000ff (r=ff g=00 b=00 a=ff) uniform
+ok health/solid-red: solid red reads back as ff0000ff
+meas prim-order/?: layout: bo=49152 bytes pos=0000..401f col=4100..811f idx=8200..82ff records=1026
+meas prim-order/?: record 16: pos=bf400000 bf19999a 00000000 3f800000 col=3f800000 00000000 00000000 3f800000
+meas prim-order/?: record 17: pos=be800000 bf19999a 00000000 3f800000 col=00000000 3f800000 00000000 3f800000
+meas prim-order/?: record 18: pos=be800000 00000000 00000000 3f800000 col=00000000 00000000 3f800000 3f800000
+meas prim-order/?: record 19: pos=3e800000 00000000 00000000 3f800000 col=3f800000 3f800000 00000000 3f800000
+meas prim-order/?: record 20: pos=bf000000 bf000000 00000000 3f800000 col=3f800000 3f000000 3f000000 3f800000
+meas prim-order/?: record 21: pos=00000000 00000000 00000000 3f800000 col=3f000000 3f800000 3f800000 3f800000
+meas prim-order/?: record 22: pos=3f000000 3f000000 00000000 3f800000 col=3f000000 3f000000 3f800000 3f800000
+meas prim-order/?: record 23: pos=be800000 bf19999a 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-order/?: record 24: pos=bf4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f800000 3f800000 3f800000
+meas prim-order/?: record 25: pos=be4ccccd bf0ccccd 00000000 3f800000 col=3f800000 00000000 3f800000 3f800000
+meas prim-order/?: record 26: pos=bf000000 3dcccccd 00000000 3f800000 col=3f800000 3f000000 00000000 3f800000
+meas prim-order/?: record 27: pos=3e4ccccd bf0ccccd 00000000 3f800000 col=3f000000 00000000 3f800000 3f800000
+meas prim-order/?: record 28: pos=3f4ccccd bf0ccccd 00000000 3f800000 col=00000000 3f000000 3f800000 3f800000
+meas prim-order/?: record 29: pos=3f000000 3dcccccd 00000000 3f800000 col=3f000000 3f800000 00000000 3f800000
+meas prim-order/?: record 30: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3f000000 3f000000 3f000000 3f800000
+meas prim-order/?: record 32: pos=bf4ccccd bf19999a 00000000 3f800000 col=3f800000 3f400000 00000000 3f800000
+meas prim-order/?: record 33: pos=3f4ccccd bf19999a 00000000 3f800000 col=00000000 3f800000 3f000000 3f800000
+meas prim-order/?: record 34: pos=3f4ccccd 3f19999a 00000000 3f800000 col=3e800000 00000000 3f800000 3f800000
+meas prim-order/?: record 35: pos=bf4ccccd 3f19999a 00000000 3f800000 col=3f800000 00000000 3f000000 3f800000
+meas prim-order/?: record 36: pos=00000000 00000000 00000000 3f800000 col=00000000 3f000000 3f000000 3f800000
+meas prim-order/L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=100011000000803d idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-order/L-AB: L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-order/L-BC: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=110012000000803d idx=[17,18] drawn=77 bbox x 95..95 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=38 b=38 hash=55bbe83dc0c39c10
+meas prim-order/L-BC: L-BC: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,18] slot=180 drawn=77 distinct=64 colours=[ff01fe00*1 ff04fb00*1 ff08f700*1 ff0bf400*1 ff0ef100*1 ff12ed00*1 ff15ea00*1 ff18e700*1 ...]
+meas prim-order/L-BC: mapping from L-AB/L-BC: x = 126.000*clipx +127.000, y = 126.667*clipy +111.500 (rec16 -> 32.5,35.5; rec34 -> 227.8,187.5)
+meas prim-order/L-CD: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=120013000000803d idx=[18,19] drawn=64 bbox x 96..159 y 111..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=0 g=0 b=32 hash=15e7507d948b3c83
+meas prim-order/L-CD: L-CD: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[18,19] slot=180 drawn=64 distinct=64 colours=[fffd0202*1 fff90606*1 fff50a0a*1 fff10e0e*1 ffed1212*1 ffe91616*1 ffe51a1a*1 ffe11e1e*1 ...]
+ok prim-order/L-CD: L-CD drew 64 pixels, bbox x 96..159 y 111..111
+meas prim-order/L-DA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=130010000000803d idx=[19,16] drawn=128 bbox x 32..159 y 35..111 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=128 g=0 b=0 hash=aa6129440c36b043
+meas prim-order/L-DA: L-DA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[19,16] slot=180 drawn=128 distinct=64 colours=[ff0001ff*1 ff0003ff*1 ff0005ff*1 ff0007ff*1 ff0009ff*1 ff000bff*1 ff000dff*1 ff000fff*1 ...]
+ok prim-order/L-DA: L-DA drew 128 pixels, bbox x 32..159 y 35..111
+meas prim-order/TRI-L: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a00803d idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-order/TRI-L: TRI-L: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+ok prim-order/TRI-L: TRI-L drew 3168 pixels, bbox x 26..101 y 42..123
+meas prim-order/TRI-R: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1b001c001d00803d idx=[27,28,29] drawn=3168 bbox x 154..229 y 42..123 A=11111111 B=11111111 C=ffe74e4a D=11111111 E=11111111 r=0 g=1062 b=2097 hash=157648cdbb23962d
+meas prim-order/TRI-R: TRI-R: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[27,28,29] slot=180 drawn=3168 distinct=64 colours=[fffc037f*1 fffc057e*1 fff9067f*1 fff9077e*1 fff60a7f*1 fff30c7f*1 fffc077c*1 fffc087a*1 ...]
+ok prim-order/TRI-R: TRI-R drew 3168 pixels, bbox x 154..229 y 42..123
+meas prim-order/Q-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002200803d idx=[32,33,34] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25b4d2 C=ff72da39 D=11111111 E=11111111 r=3039 g=7103 b=5478 hash=2c727b00338567c4
+meas prim-order/Q-ABC: Q-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,34] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-order/Q-ABC: Q-ABC drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-order/Q-ACD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200022002300803d idx=[32,34,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb2149f B=11111111 C=11111111 D=ffd41769 E=ff8b17d6 r=11619 g=0 b=4050 hash=2e9b0241d73aca51
+meas prim-order/Q-ACD: Q-ACD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,34,35] slot=180 drawn=15708 distinct=64 colours=[ff02bdfe*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ff04bafe*1 ff05bafd*1 ff05b8fe*1 ...]
+ok prim-order/Q-ACD: Q-ACD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-order/Q-CBD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=220021002300803d idx=[34,33,35] drawn=15708 bbox x 26..229 y 36..188 A=ffb21b98 B=11111111 C=11111111 D=ffd41f62 E=ff8b1fce r=3132 g=2584 b=9884 hash=d521e3242a12618d
+meas prim-order/Q-CBD: Q-CBD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[34,33,35] slot=180 drawn=15708 distinct=64 colours=[ff7fec13*1 ff7fea14*1 ff80ea13*1 ff7ff10e*1 ff7fef0f*1 ff80ef0e*1 ff80ee10*1 ff80ee0f*1 ...]
+ok prim-order/Q-CBD: Q-CBD drew 15708 pixels, bbox x 26..229 y 36..188
+meas prim-order/Q-ABD: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=200021002300803d idx=[32,33,35] drawn=15708 bbox x 26..229 y 35..187 A=11111111 B=ff25bacc C=ff72e033 D=11111111 E=11111111 r=9384 g=6324 b=0 hash=0579290d7d4eb2c2
+meas prim-order/Q-ABD: Q-ABD: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[32,33,35] slot=180 drawn=15708 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02befe*1 ff02befd*1 ff02bcfe*1 ff03bdfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-order/Q-ABD: Q-ABD drew 15708 pixels, bbox x 26..229 y 35..187
+meas prim-order/Q-STRIP6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002200 idx=[32,33,34,34,33,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-order/Q-STRIP6: Q-STRIP6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,34,33,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+ok prim-order/Q-STRIP6: Q-STRIP6 drew 23614 pixels, bbox x 26..229 y 35..188
+meas prim-order/Q-FAN6: mode=ec000000 im=2 first=0 dp=00500000 count=6 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002000 idx=[32,33,34,32,34,35] drawn=31416 bbox x 26..229 y 35..188 A=ffb2149f B=ff25b4d2 C=ff72da39 D=ffd41769 E=ff8b17d6 r=14658 g=7103 b=9528 hash=332d35c911a13166
+meas prim-order/Q-FAN6: Q-FAN6: type=4 (triangles) params=ec000000 dp=00500000 n=6 off=0 seq=[32,33,34,32,34,35] slot=180 drawn=31416 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfe*1 ff02bdfd*1 ff02bcfe*1 ff03bcfd*1 ff03bbfe*1 ff04bbfd*1 ...]
+ok prim-order/Q-FAN6: Q-FAN6 drew 31416 pixels, bbox x 26..229 y 35..188
+meas prim-order/Q-FAN6: references=12 submissions=12
+meas prim-order/ORD-L-AB: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1000110022002000 idx=[16,17] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-order/ORD-L-AB: ORD-L-AB: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[16,17] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-order/ORD-L-BA: mode=e9000000 im=2 first=0 dp=00100000 count=2 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=1100100022002000 idx=[17,16] drawn=64 bbox x 32..95 y 35..35 A=11111111 B=11111111 C=11111111 D=11111111 E=11111111 r=32 g=32 b=0 hash=8c03fd28c8936843
+meas prim-order/ORD-L-BA: ORD-L-BA: type=1 (lines) params=e9000000 dp=00100000 n=2 off=0 seq=[17,16] slot=180 drawn=64 distinct=64 colours=[ff0002fd*1 ff0006f9*1 ff000af5*1 ff000ef1*1 ff0012ed*1 ff0016e9*1 ff001ae5*1 ff001ee1*1 ...]
+meas prim-order/ORD-L-BA: ORD-L-BA vs ORD-L-AB: identical (memcmp equal, hash 8c03fd28c8936843 vs 8c03fd28c8936843)
+meas prim-order/ORD-T-ABC: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=180019001a002000 idx=[24,25,26] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-order/ORD-T-ABC: ORD-T-ABC: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,25,26] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-order/ORD-T-ABC: ORD-T-ABC: cmp expected=TRI-L L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:match TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=TRI-L
+meas prim-order/ORD-T-ACB: mode=ec000000 im=2 first=0 dp=00200000 count=3 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=18001a0019002000 idx=[24,26,25] drawn=3168 bbox x 26..101 y 42..123 A=11111111 B=ffe77893 C=11111111 D=11111111 E=11111111 r=1486 g=420 b=1237 hash=756264c99c56c30b
+meas prim-order/ORD-T-ACB: ORD-T-ACB: type=4 (triangles) params=ec000000 dp=00200000 n=3 off=0 seq=[24,26,25] slot=180 drawn=3168 distinct=64 colours=[fffcfc04*1 fffcf908*1 fff9fc06*1 fff9f909*1 fff6f90b*1 fff3f90c*1 fffcf50b*1 fffcf20e*1 ...]
+meas prim-order/ORD-T-ACB: ORD-T-ACB: cmp expected=TRI-L L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:match TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:differ Q-FAN6:differ matched=TRI-L note=[24,26,25]: the same triangle with the opposite winding
+meas prim-order/ORD-S: mode=ed000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=5954 g=7627 b=9884 hash=7d47cfc04d424d0b
+meas prim-order/ORD-S: ORD-S: type=5 (tri-enc-5) params=ed000000 dp=00300000 n=4 off=0 seq=[32,33,34,35] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-order/ORD-S: ORD-S: cmp expected=Q-STRIP6 L-AB:differ L-BC:differ L-CD:differ L-DA:differ TRI-L:differ TRI-R:differ Q-ABC:differ Q-ACD:differ Q-CBD:differ Q-ABD:differ Q-STRIP6:match Q-FAN6:differ matched=Q-STRIP6
+meas prim-order/ORD-S: sample B-inside-ABC clip +0.500,-0.300 px 190,73 = ff86bf35 (drawn)
+meas prim-order/ORD-S: sample B-outside-ABC clip +0.700,-0.100 px 215,98 = ffaa9628 (drawn)
+meas prim-order/ORD-S: sample C-inside-ABC clip +0.500,+0.300 px 190,149 = ffc54255 (drawn)
+meas prim-order/ORD-S: sample C-outside-ABC clip +0.700,+0.100 px 215,124 = ffc06b33 (drawn)
+meas prim-order/ORD-Sr: mode=ed000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2300220021002000 idx=[35,34,33,32] drawn=23614 bbox x 26..229 y 35..188 A=ffb21b98 B=ff25b4d2 C=ff72da39 D=ffd41f62 E=ff8b1fce r=6171 g=7103 b=10191 hash=7ca32a15fa57d284
+meas prim-order/ORD-Sr: ORD-Sr: type=5 (tri-enc-5) params=ed000000 dp=00300000 n=4 off=0 seq=[35,34,33,32] slot=180 drawn=23614 distinct=64 colours=[ff01bffe*1 ff01bffd*1 ff02bdfd*1 ff02bffc*1 ff03c0fa*1 ff03c0f9*1 ff04c0f8*1 ff03befc*1 ...]
+meas prim-order/ORD-Sr: ORD-Sr [35,34,33,32]: 23614 px hash=7ca32a15fa57d284 vs ORD-S 23614 px hash=7d47cfc04d424d0b wholesurface=differ
+meas prim-order/ORD-F: mode=ee000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2000210022002300 idx=[32,33,34,35] drawn=23613 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=12340 g=7538 b=3654 hash=6f6c2a508bbcea37
+meas prim-order/ORD-F: ORD-F: type=6 (tri-enc-6) params=ee000000 dp=00300000 n=4 off=0 seq=[32,33,34,35] slot=180 drawn=23613 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-order/ORD-F-ctl: mode=ec000000 im=2 first=0 dp=00800000 count=9 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=0000200021000000 idx=[0,32,33,0,33,34,0,34,35] drawn=23613 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=12340 g=7538 b=3654 hash=6f6c2a508bbcea37
+meas prim-order/ORD-F-ctl: ORD-F-ctl: type=4 (triangles) params=ec000000 dp=00800000 n=9 off=0 seq=[0,32,33,0,33,34,0,34,35] slot=180 drawn=23613 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-order/ORD-F-ctl: ORD-F (fan): 23613 px hash=6f6c2a508bbcea37 | triangles with index0 first 23613 px hash=6f6c2a508bbcea37 wholesurface=match
+meas prim-order/ORD-Fr: mode=ee000000 im=2 first=0 dp=00300000 count=4 off=0 pos=0000:0000104d col=4100:0000104d idxptr=8380 gpu=00008380 pb=2300220021002000 idx=[35,34,33,32] drawn=23613 bbox x 26..229 y 35..188 A=ff0206fb B=ff13b5d9 C=ff60db40 D=ff87158c E=11111111 r=12340 g=7536 b=3654 hash=2af4844f30428978
+meas prim-order/ORD-Fr: ORD-Fr: type=6 (tri-enc-6) params=ee000000 dp=00300000 n=4 off=0 seq=[35,34,33,32] slot=180 drawn=23613 distinct=64 colours=[ff00bffe*1 ff01bffd*1 ff01befe*1 ff00bcff*1 ff02bffc*1 ff02c0fa*1 ff03c0f9*1 ff04c0f8*1 ...]
+meas prim-order/ORD-Fr: ORD-Fr [35,34,33,32]: 23613 px hash=2af4844f30428978 vs ORD-F 23613 px hash=6f6c2a508bbcea37 wholesurface=differ
+meas prim-order/summary: health=ok submissions=21
+summary: 11 checks, 0 failed
+=== done
+recorded in /home/freebuff/src/grate/tests/host1x/primitive-probe.log

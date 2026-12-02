@@ -742,6 +742,136 @@ buffer is used.
 | 27 | flat-shade last |
 | 28..29 | index buffer type |
 
+### 4.1 Primitive assembly (measured)
+
+The type field was varied with everything else held at the known-good indexed
+configuration of §3.1: `DRAW_PARAMS` = `0xe8000000 | type << 24`,
+`DRAW_PRIMITIVES` = `0x00200000` for three elements (`OFFSET` 0, count in bits
+20..31 stored minus one), U16 indices at `0x8380`, the tiled RGBA8888 target and
+the same shaders, VPE, linker, QRast and PSEQ setup. `PROVOKING_VERTEX` (bit 27)
+was not touched and is not investigated here. Each case is one submission in its
+own process, preceded by the §3.1 gate and by twelve controls drawn through the
+same path; a case counts as identified only when the whole-surface FNV-1a hash
+matches a control drawn from the same records in the same process.
+
+The session is `tests/host1x/primitive-probe.log`, produced by
+`sh tests/host1x/idx-probe.sh run primitive`. For every case it carries the
+`DRAW_PARAMS` word, the full `DRAW_PRIMITIVES` word, the pushbuffer words, the
+exact index sequence and its raw bytes, the record table, the samples, the
+pixel count, bounding box, checksum and verdict. Two consecutive runs of the
+session are identical apart from the date line.
+
+| type | assembly measured | evidence |
+|--:|:--|:--|
+| 0 points | one point per submitted vertex | 14 single-vertex draws and counts 1..7 |
+| 1 lines | consecutive pairs `(0,1),(2,3),…` | `[16,17,18]` reads back as `[16,17]` |
+| 2 line-enc-2 | consecutive pairs, then one segment from the last vertex to the vertex at **index 0** | `[16]` ≡ `[16,0]`, `[16,17]` ≡ `[16,17,17,0]`, `[16,17,18]` ≡ `[16,17,17,18,18,0]`, `[16,17,18,19]` ≡ `[…,19,0]`, whole surface each time |
+| 3 line-enc-3 | open polyline `(0,1),(1,2),…`, nothing appended | `[16,17,18]` ≡ `[16,17]+[17,18]`, `[16,17,18,19]` ≡ its three segments, `[16,17,18,19,16]` ≡ its four |
+| 4 triangles | groups of three | `[24,25]` draws nothing, `[24,25,26]` is TRI-L, `[24,25,26,27]` and `[…,28]` are TRI-L again |
+| 5 tri-enc-5 | strip `(0,1,2),(2,1,3),(2,3,4),…` | four vertices = Q-STRIP6 exactly; five = `[32,33,34,34,33,35,34,35,36]` exactly |
+| 6 tri-enc-6 | fan around **index 0**, `(0,0,1),(0,1,2),(0,2,3),…` | two, three, four and five vertices and the degenerate case are each whole-surface equal to the triangle list that puts index 0 first in every triangle |
+
+**Encodings 2 and 6 read a vertex that was never submitted.** Both assemble
+around index 0, and it is the literal index, not the first index of the draw:
+`[16]` through encoding 2 draws a segment from record 16 to record 0 (141
+pixels, whole surface equal to the explicit line `[16,0]`), and encoding 6 with
+two vertices draws the triangle `(0,32,33)` (14458 pixels, equal to that
+triangle drawn as a list). The value does not come from the index buffer beyond
+the submitted count: pre-loading the slot with `[24,25,26]` and then submitting
+the single index 16 reproduced the same surface and hash
+(`7abcde42eda6cb35`). `OFFSET` was 0 in every case here, so whether the base
+vertex applies to that implicit index is untested; record 0 in these runs is the
+record-table default fill at `(0, 0.5)`, which is where the segment ends, at
+pixel 127,175.
+
+`grate`'s `<tgr_3d.xml.h>` names encoding 2 `LINE_LOOP` and 3 `LINE_STRIP`. The
+measurement agrees with the second name and not with the first: encoding 3 is the
+open polyline, while encoding 2 closes not onto the first submitted vertex but
+onto the vertex at index 0. The probe therefore logs them as `line-enc-2` and
+`line-enc-3` rather than by header name.
+
+#### Counts
+
+| type | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|--:|--:|--:|--:|--:|--:|--:|--:|
+| 0 points | 1 px | 1 px | 1 px | 2 px | 2 px | – | 2 px |
+| 1 lines | 0 | 64 | 64 | 128 | 128 | – | – |
+| 2 line-enc-2 | 141 | 205 | 204 | 268 | 468 | – | – |
+| 3 line-enc-3 | 0 | 64 | 140 | 204 | 328 | – | – |
+| 4 triangles | 0 | 0 | 3168 | 3168 | 3168 | 6336 | 6336 |
+| 5 tri-enc-5 | 0 | 0 | 15708 | 23614 | 23614 | – | – |
+| 6 tri-enc-6 | 0 | 14458 | 22261 | 23613 | 25926 | – | – |
+
+Counts are the number of elements, stored minus one, on every type. An
+incomplete group never draws a partial primitive: one or two vertices draw
+nothing as a triangle, an odd trailing vertex draws no half line, and the
+seventh vertex of a triangle list adds nothing. The point counts in the table are
+the pixels that actually rasterised, which is fewer than the number of vertices
+submitted (below). The five-vertex strip draws the same number of pixels as the
+four-vertex one but not the same surface: its third triangle `(34,35,36)` lies
+inside the second and rewrites part of it, which is why the surface matches the
+explicit three-triangle list and not Q-STRIP6.
+
+#### Degenerate input
+
+A primitive whose vertices coincide rasterises no pixels and does not disturb the
+others in the same draw: `[16,16,18,19]` draws exactly the `[18,19]` surface,
+`[24,24,26,27,28,29]` exactly TRI-R, `[32,33,34,34]` exactly Q-ABC, and
+`[32,33,33,35]` draws nothing in both the strip and the fan encoding. A collinear
+triangle draws nothing: `[20,21,22]`, three points on the line `y = x`, gives 0
+pixels, and appended after a valid triangle it leaves that triangle's surface
+unchanged. Degenerate submissions are not failures: every one of them completed,
+passed the health check and read back the expected surface.
+
+#### Points
+
+Each rasterised point is a single pixel at the vertex's own position, in the
+vertex's own colour:
+
+| record | position (clip) | pixel | word |
+|--:|:--|:--|:--|
+| 16 | -0.75, -0.60 | 31,35 | `ff0000ff` |
+| 19 | 0.25, 0.00 | 159,111 | `ff00ffff` |
+| 20 | -0.50, -0.50 | 63,47 | `ff7f7fff` |
+| 26 | -0.50, 0.10 | 63,124 | `ff007fff` |
+| 32 | -0.80, -0.60 | 25,35 | `ff00bfff` |
+| 35 | -0.80, 0.60 | 25,188 | `ff7f00ff` |
+
+Six of fourteen single-vertex draws rasterised; the other eight drew nothing, and
+the misses follow the position rather than the record: records 23 and 30 were
+added on records 17's and 34's positions with different colours and missed in the
+same way. With the point-size configuration left at the baseline, the point
+footprint is therefore not known to cover a pixel at every subpixel phase, so
+this session cannot count vertices by counting points; what it does establish is
+that each rasterised point is drawn from the vertex's own record, repeated
+indices add no coverage (`[16,16,18,18]` = `[16]`, and the counts 4, 5 and 7 over
+the same four vertices all give the same two pixels), and no group structure
+appears at any count. Point-size registers were not varied, so the phase rule
+behind the eight misses stays **unknown**.
+
+#### Ordering, winding and shared vertices
+
+Culling was left unconfigured, as in every earlier measurement here, so
+orientation is not observable through coverage: `[24,26,25]` reproduces TRI-L
+byte for byte, and reversing a strip or fan to `[35,34,33,32]` keeps the pixel
+count and leaves a surface that differs only in the last bit of interpolated
+colour channels, which is rounding rather than geometry. Reversing a line,
+`[17,16]` against `[16,17]`, is byte-identical, `memcmp` included. Colour is
+smooth-shaded from the vertex records, so no per-primitive colour exists that
+could reveal the provoking vertex; flat shading and `PROVOKING_VERTEX` were not
+changed and are not covered by this section.
+
+A four-vertex strip reproduces Q-STRIP6 exactly (`7d47cfc04d424d0b`), the same two
+triangles drawn as an independent list from the same records: a shared index
+carries identical attributes into both primitives and leaves no seam. The samples
+across the shared edge, at clip `0.5,-0.3` and `0.7,-0.1`, read `ff86bf35` and
+`ffaa9628`, a continuous part of the same gradient.
+
+Not settled: what `DRAW_PARAMS.FIRST` does (§3.1, §3.2), the point rasterisation
+phase above, whether the base vertex shifts encoding 2's and 6's implicit index
+0, the header's naming of encoding 2, and everything behind the masks, primitive
+restart, flat shading and provoking vertex, which this session did not vary.
+
 ## 5. Element count (`0x123`)
 
 | Bits | Meaning |

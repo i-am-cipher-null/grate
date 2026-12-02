@@ -130,6 +130,21 @@ divide by `2^n - 1`, the normalised signed formats convert as
 as stored. The full table with the sweep evidence is [[Geometry Submission]]
 §1.1, and the measured `sshort-norm` transition points are in §1.3.
 
+**Primitive type is measured, and two of its encodings read a vertex that was
+never submitted.** With `0xe8000000 | type << 24`, U16 indices and the same
+records: 0 is one point per vertex, 1 pairs the vertices `(0,1),(2,3),…`, 3 is
+the open polyline `(0,1),(1,2),…`, 4 is groups of three, and 5 is the strip
+`(0,1,2),(2,1,3),…`. Encoding 2 is the same polyline with one extra segment from
+the last vertex to the vertex at index 0, and encoding 6 is a fan anchored at
+that same index 0, so both assemble around a vertex the draw did not submit; the
+index is the literal 0 and does not come from the index buffer past the count
+(pre-loading the slot with other indices changes nothing). The header calls 2
+`LINE_LOOP` and 3 `LINE_STRIP`; the measurement matches the second name and not
+the first. No type draws a partial primitive for an incomplete group, a
+degenerate group draws no pixels without disturbing the rest of the draw, and
+the count field is the element count stored minus one on every type.
+[[Geometry Submission]] §4.1.
+
 **Index fetch is measured except for index order.** U8 (`0xdc000000`) and U16
 (`0xec000000`) both decode, an index names its attribute record, and
 `DRAW_PRIMITIVES` counts elements: 2 draw nothing, 3 draw one triangle, 4 and 5
