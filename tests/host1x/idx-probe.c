@@ -222,6 +222,28 @@ static const uint32_t vs_attr1_to_position[8] = {
 	0x401f9c6c, 0x0040010d, 0x8106c083, 0x6041ff9d,
 };
 
+/*
+ * The colour link instruction at 0x300, as the two words the FIFO receives.
+ * word0 names the export and carries the per-component "constant across
+ * length" flags in bits 17, 21, 25 and 29; word1 names the TRAM row and carries
+ * the per-component triangle-interpolation-disable flags in bits 16..19. The
+ * smooth pair is the known-good one, so leaving the selection alone reproduces
+ * every earlier session word for word.
+ */
+struct interp_cfg {
+	const char *name;
+	uint32_t w0, w1;
+};
+
+static const struct interp_cfg interp_cfgs[] = {
+	{ "smooth",   0x00000008, 0x0000fecd },
+	{ "flat-cl",  0x22220008, 0x0000fecd },
+	{ "flat-dis", 0x00000008, 0x000ffecd },
+};
+
+enum { INTERP_SMOOTH = 0, INTERP_FLAT_CL, INTERP_FLAT_DIS };
+static unsigned interp = INTERP_SMOOTH;
+
 struct draw_cfg {
 	unsigned pos_off;
 	uint32_t pos_mode;
@@ -235,6 +257,7 @@ struct draw_cfg {
 	const uint32_t *vs;
 	struct host1x_bo *pos_bo;
 	struct host1x_bo *col_bo;
+	uint32_t link0, link1;   /* the colour link instruction at 0x300 */
 };
 
 /*
@@ -343,8 +366,8 @@ static void build_job_cfg(const struct draw_cfg *cfg)
 	push_incr(0x343, 1);
 	push(0xb8e00000);
 	push_incr(0x300, 2);
-	push(0x00000008);
-	push(0x0000fecd);
+	push(cfg->link0);
+	push(cfg->link1);
 
 	push_incr(0xe20, 1);
 	push(0x58000000);
@@ -454,6 +477,8 @@ static void known_good_cfg(struct draw_cfg *cfg)
 	cfg->vs = vs_passthrough;
 	cfg->pos_bo = gr3d->attributes;
 	cfg->col_bo = gr3d->attributes;
+	cfg->link0 = interp_cfgs[interp].w0;
+	cfg->link1 = interp_cfgs[interp].w1;
 }
 
 /* Submits the job for cfg; the attribute buffers must already be written. */
@@ -4316,6 +4341,925 @@ static void test_prim_order(void)
 	MEAS("health=ok submissions=%u", submissions);
 }
 
+/* ------------------------------------------------------------------ */
+/* Provoking vertex and flat-shaded attributes                         */
+/* ------------------------------------------------------------------ */
+
+/*
+ * The provoking-vertex cases are the measured topologies with the colour link
+ * instruction swapped for a flat one; nothing else in the stream moves.
+ * DRAW_PARAMS keeps its index mode, its type field and bits 30..31, and only
+ * bit 27 changes: PV_PARAMS(type, 1) reproduces the assignment's 0xe9..0xee
+ * words and PV_PARAMS(type, 0) its 0xe1..0xe6 words.
+ */
+#define PV_PARAMS(type, last)						    \
+	(0xe0000000u | ((uint32_t) (type) << 24) | ((last) ? 0x08000000u : 0u))
+
+#define CPVRED		0x3f800000, 0x00000000, 0x00000000, 0x3f800000
+#define CPVGREEN	0x00000000, 0x3f800000, 0x00000000, 0x3f800000
+#define CPVBLUE		0x00000000, 0x00000000, 0x3f800000, 0x3f800000
+#define CPVCYAN		0x00000000, 0x3f800000, 0x3f800000, 0x3f800000
+#define CPVMAGENTA	0x3f800000, 0x00000000, 0x3f800000, 0x3f800000
+#define CPVYELLOW	0x3f800000, 0x3f800000, 0x00000000, 0x3f800000
+#define CPVWHITE	0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000
+
+/*
+ * Colour records for this experiment. 40..45 carry the geometry of 24..26 and
+ * 27..29, 46..49 the geometry of 32..35, with the colours the assignment names
+ * for those triangles and that quad. Keeping them on their own records leaves
+ * the recorded topology session's colours and hashes untouched.
+ *
+ * Record 0 is the anchor every type-6 triangle is assembled around, so it takes
+ * part in those draws without being submitted. It is recoloured white here so
+ * that it cannot be mistaken for one of the submitted vertices; its position
+ * stays (0, 0.5).
+ */
+static void write_pv_records(void)
+{
+	/* Two spatially separate triangles. */
+	ipos(40, -0.80f, -0.55f, 0.0f, 1.0f);
+	ipos(41, -0.20f, -0.55f, 0.0f, 1.0f);
+	ipos(42, -0.50f, 0.10f, 0.0f, 1.0f);
+	ipos(43, 0.20f, -0.55f, 0.0f, 1.0f);
+	ipos(44, 0.80f, -0.55f, 0.0f, 1.0f);
+	ipos(45, 0.50f, 0.10f, 0.0f, 1.0f);
+
+	icol(40, CPVRED);
+	icol(41, CPVGREEN);
+	icol(42, CPVBLUE);
+	icol(43, CPVCYAN);
+	icol(44, CPVMAGENTA);
+	icol(45, CPVYELLOW);
+
+	/* Quadrilateral A (bottom-left) B (bottom-right) C (top-right) D (top-left). */
+	ipos(46, -0.80f, -0.60f, 0.0f, 1.0f);
+	ipos(47, 0.80f, -0.60f, 0.0f, 1.0f);
+	ipos(48, 0.80f, 0.60f, 0.0f, 1.0f);
+	ipos(49, -0.80f, 0.60f, 0.0f, 1.0f);
+
+	icol(46, CPVRED);
+	icol(47, CPVGREEN);
+	icol(48, CPVBLUE);
+	icol(49, CPVYELLOW);
+}
+
+/*
+ * The word a flat fragment carrying this record's colour reads back as. The
+ * target is RGBA8888 and the fragment program passes the varying through, so
+ * the record's own float components reappear in the pixel.
+ */
+static uint32_t pv_word(unsigned rec)
+{
+	const uint8_t *col = (const uint8_t *) gr3d->attributes->ptr + ICOL_OFF;
+	const float *c = (const float *) (col + (unsigned long) rec * IREC_SIZE);
+	unsigned r = (unsigned) (c[0] * 255.0f + 0.5f);
+	unsigned g = (unsigned) (c[1] * 255.0f + 0.5f);
+	unsigned b = (unsigned) (c[2] * 255.0f + 0.5f);
+	unsigned a = (unsigned) (c[3] * 255.0f + 0.5f);
+
+	return (a << 24) | (b << 16) | (g << 8) | r;
+}
+
+/*
+ * The type-6 anchor takes part in every fan triangle without being submitted,
+ * so it needs a colour no submitted record uses. Record 0 is red by default
+ * and is also the apex of the known-good gate triangle, so the screen is
+ * applied by the fan tests only, never by pv_setup().
+ */
+static void pv_anchor_white(void)
+{
+	current_case = "anchor";
+	icol(0, CPVWHITE);
+	MEAS("record 0, the type-6 anchor at 0,0.5, recoloured white "
+	     "fragment=%08x", pv_word(0));
+}
+
+static void dump_pv_records(void)
+{
+	static const unsigned recs[] = { 0, 16, 17, 18, 19, 40, 41, 42, 43, 44,
+					 45, 46, 47, 48, 49 };
+	const uint8_t *pos = (const uint8_t *) gr3d->attributes->ptr + IPOS_OFF;
+	const uint8_t *col = (const uint8_t *) gr3d->attributes->ptr + ICOL_OFF;
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(recs); i++) {
+		const uint32_t *p = (const uint32_t *)
+			(pos + (unsigned long) recs[i] * IREC_SIZE);
+		const uint32_t *c = (const uint32_t *)
+			(col + (unsigned long) recs[i] * IREC_SIZE);
+
+		MEAS("record %u: pos=%08x %08x %08x %08x "
+		     "col=%08x %08x %08x %08x fragment=%08x", recs[i], p[0],
+		     p[1], p[2], p[3], c[0], c[1], c[2], c[3],
+		     pv_word(recs[i]));
+	}
+}
+
+static int pv_setup(void)
+{
+	interp = INTERP_SMOOTH;
+
+	if (!tp_setup())
+		return 0;
+
+	write_pv_records();
+	dump_pv_records();
+
+	/* The twelve controls, and with them the clip-to-pixel mapping. */
+	return tp_refs();
+}
+
+/*
+ * The histogram of the last draw. A flat primitive is one vertex's colour over
+ * its whole area, so a single-bin histogram is the uniform result the
+ * assignment asks for, and the bin's value names the selected record.
+ */
+static struct scan_result pv_last;
+
+static void pv_histogram(const char *label)
+{
+	char buf[320];
+	unsigned i, used = 0;
+
+	scan(&pv_last);
+
+	buf[0] = '\0';
+	for (i = 0; i < pv_last.distinct && i < 8; i++)
+		used += snprintf(buf + used, sizeof(buf) - used, "%s%08x*%u",
+				 i ? " " : "", pv_last.value[i],
+				 pv_last.count[i]);
+
+	MEAS("%s: %u px, %u distinct colours%s: %s%s", label, pv_last.drawn,
+	     pv_last.distinct,
+	     pv_last.distinct >= MAX_DISTINCT ? " (capped)" : "", buf,
+	     pv_last.distinct > 8 ? " ..." : "");
+}
+
+/* The submitted record whose colour this word is, or -1. */
+static int pv_find(uint32_t v, const uint16_t *cand, unsigned n)
+{
+	unsigned i;
+
+	for (i = 0; i < n; i++)
+		if (pv_word(cand[i]) == v)
+			return (int) cand[i];
+
+	return -1;
+}
+
+static int pv_draw(const char *label, unsigned type, int last,
+		   const uint16_t *idx, unsigned n, struct vsig *out)
+{
+	const struct interp_cfg *ic = &interp_cfgs[interp];
+	uint32_t params = PV_PARAMS(type, last);
+	char seq[80];
+	unsigned i, used = 0;
+
+	current_case = label;
+
+	seq[0] = '\0';
+	for (i = 0; i < n; i++)
+		used += snprintf(seq + used, sizeof(seq) - used, "%s%u",
+				 i ? "," : "", idx[i]);
+
+	iwrite_u16(TP_SLOT, idx, n, label);
+
+	MEAS("type=%u (%s) bit27=%d params=%08x interp=%s "
+	     "linker 0x300=%08x 0x301=%08x idx=[%s]", type, tp_name(type),
+	     last, params, ic->name, ic->w0, ic->w1, seq);
+
+	if (vsig_draw(label, params, COUNT_WORD(n), TP_SLOT, 0, 0, idx, n,
+		      out) < 0)
+		return -1;
+
+	pv_histogram(label);
+
+	return 0;
+}
+
+/*
+ * Samples the mapped pixel and reports the record whose colour it carries.
+ * When the mapped point misses a thin primitive by a pixel the nearest drawn
+ * pixel is reported instead, so a line sample is a value rather than a hole.
+ * Returns the record, -1 for an interpolated or background sample and -2 when
+ * the point is off the viewport.
+ */
+static int pv_point(const char *what, float cx, float cy,
+		    const uint16_t *cand, unsigned n)
+{
+	unsigned sx, sy, ox, oy, r;
+	uint32_t v;
+	int rec, moved = 0;
+
+	if (!tp_screen(cx, cy, &sx, &sy)) {
+		MEAS("sample %s clip %+.3f,%+.3f: outside the mapped viewport",
+		     what, cx, cy);
+		return -2;
+	}
+
+	ox = sx;
+	oy = sy;
+	v = pixel_at(sx, sy);
+
+	for (r = 1; r <= 2 && v == background; r++) {
+		int dx, dy;
+
+		for (dy = -(int) r; dy <= (int) r && v == background; dy++) {
+			for (dx = -(int) r; dx <= (int) r; dx++) {
+				int px = (int) ox + dx, py = (int) oy + dy;
+				uint32_t w;
+
+				if (px < 0 || py < 0 ||
+				    px >= TARGET_WIDTH || py >= TARGET_HEIGHT)
+					continue;
+
+				w = pixel_at((unsigned) px, (unsigned) py);
+				if (w == background)
+					continue;
+
+				sx = (unsigned) px;
+				sy = (unsigned) py;
+				v = w;
+				moved = 1;
+				break;
+			}
+		}
+	}
+
+	rec = pv_find(v, cand, n);
+
+	MEAS("sample %s clip %+.3f,%+.3f px %u,%u%s = %08x %s", what, cx, cy,
+	     sx, sy, moved ? " (nearest drawn pixel)" : "", v,
+	     rec >= 0 ? "record" : (v == background ? "background" :
+				    "interpolated"));
+	if (rec >= 0)
+		MEAS("sample %s: %08x is the colour of record %d", what, v, rec);
+
+	return rec;
+}
+
+/* The sequences the provoking-vertex cases submit. */
+static const uint16_t pv_ab[2] = { 16, 17 };
+static const uint16_t pv_l4[4] = { 16, 17, 18, 19 };
+static const uint16_t pv_l4r[4] = { 19, 18, 17, 16 };
+static const uint16_t pv_tl[3] = { 40, 41, 42 };
+static const uint16_t pv_tr[3] = { 43, 44, 45 };
+static const uint16_t pv_t6[6] = { 40, 41, 42, 43, 44, 45 };
+static const uint16_t pv_tl_rev[3] = { 40, 42, 41 };
+static const uint16_t pv_tr_rev[3] = { 43, 45, 44 };
+static const uint16_t pv_q4[4] = { 46, 47, 48, 49 };
+static const uint16_t pv_q4r[4] = { 49, 48, 47, 46 };
+/* The same quad with the fan anchor first, for the sample candidate list. */
+static const uint16_t pv_q4a[5] = { 0, 46, 47, 48, 49 };
+/* The line records with the type-2 anchor, for the closing-segment sample. */
+static const uint16_t pv_l4a[5] = { 0, 16, 17, 18, 19 };
+static const uint16_t pv_l_rep[4] = { 16, 17, 17, 19 };
+static const uint16_t pv_t_rep[6] = { 40, 40, 42, 43, 44, 45 };
+static const uint16_t pv_q_deg[4] = { 46, 47, 47, 49 };
+
+/*
+ * §3 gates. Each family's flat configuration must produce a uniform primitive
+ * before any bit-27 comparison in that family is interpreted.
+ */
+static int pv_flat_triangle(const char *label, const uint16_t *idx,
+			    float cx, float cy)
+{
+	struct vsig s;
+	int from, ok;
+
+	if (pv_draw(label, TP_TRIS, 1, idx, 3, &s) < 0)
+		return 0;
+
+	from = pv_find(pv_last.dominant, idx, 3);
+	pv_point("interior", cx, cy, idx, 3);
+
+	ok = s.drawn && pv_last.distinct == 1 && from >= 0;
+	check(ok, "%s: %u px, %u distinct colours, dominant %08x = record %d",
+	      label, s.drawn, pv_last.distinct, pv_last.dominant, from);
+
+	return ok;
+}
+
+static int pv_flat_line(const char *label, const uint16_t *idx)
+{
+	struct vsig s;
+	int from;
+
+	if (pv_draw(label, TP_LINES, 1, idx, 2, &s) < 0)
+		return 0;
+
+	from = pv_find(pv_last.dominant, idx, 2);
+
+	check(s.drawn && pv_last.distinct == 1 && from >= 0,
+	      "%s: %u px, %u distinct colours, dominant %08x = record %d",
+	      label, s.drawn, pv_last.distinct, pv_last.dominant, from);
+
+	return s.drawn && pv_last.distinct == 1 && from >= 0;
+}
+
+static int pv_flat_strip(const char *label, const uint16_t *idx)
+{
+	struct vsig s;
+	int a, b, ok;
+
+	if (pv_draw(label, TP_TENC5, 1, idx, 4, &s) < 0)
+		return 0;
+
+	a = pv_point("ABC-area", 0.267f, -0.200f, idx, 4);
+	b = pv_point("CBD-area", 0.267f, 0.200f, idx, 4);
+	ok = s.drawn && a >= 0 && b >= 0;
+
+	check(ok, "%s: %u px, %u distinct colours, samples %d and %d", label,
+	      s.drawn, pv_last.distinct, a, b);
+
+	return ok;
+}
+
+static int pv_flat_fan(const char *label, const uint16_t *idx)
+{
+	struct vsig s;
+	int a, b, c, ok;
+
+	if (pv_draw(label, TP_TENC6, 1, idx, 4, &s) < 0)
+		return 0;
+
+	a = pv_point("lower", 0.000f, -0.233f, pv_q4a, 5);
+	b = pv_point("right", 0.533f, 0.167f, pv_q4a, 5);
+	c = pv_point("upper", 0.000f, 0.567f, pv_q4a, 5);
+	ok = s.drawn && a >= 0 && b >= 0 && c >= 0;
+
+	check(ok, "%s: %u px, %u distinct colours, samples %d %d %d", label,
+	      s.drawn, pv_last.distinct, a, b, c);
+
+	return ok;
+}
+
+static void test_pv_gate(void)
+{
+	struct vsig s;
+
+	if (!pv_setup())
+		return;
+
+	if (pv_draw("GATE", TP_TRIS, 1, nidx_012, 3, &s) < 0)
+		return;
+
+	check(s.drawn == 8192 && s.hash == 0x5eaef4479bdb63c3ull,
+	      "known-good triangle: %u px bbox x %u..%u y %u..%u "
+	      "hash=%016llx (expect 8192 px 5eaef4479bdb63c3)", s.drawn,
+	      s.b.minx, s.b.maxx, s.b.miny, s.b.maxy,
+	      (unsigned long long) s.hash);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/*
+ * §3: the flat paths for independent triangles. The assignment names the
+ * constant-across-length words for this family; on triangles they are measured
+ * to change nothing, so the check is that the surface is byte-identical to the
+ * smooth one, and the triangle-interpolation-disable words are then validated
+ * as the flat path the comparisons actually use.
+ */
+static void pv_cl_inert_case(const char *tag, const uint16_t *idx,
+			     float cx, float cy)
+{
+	struct vsig sm, cl;
+
+	interp = INTERP_SMOOTH;
+	if (pv_draw("SMOOTH", TP_TRIS, 1, idx, 3, &sm) < 0)
+		return;
+	pv_point("centroid", cx, cy, idx, 3);
+	check(pv_last.distinct > 1, "%s smooth: %u px, %u distinct colours",
+	      tag, sm.drawn, pv_last.distinct);
+
+	interp = INTERP_FLAT_CL;
+	if (pv_draw("CL", TP_TRIS, 1, idx, 3, &cl) < 0)
+		return;
+	pv_point("centroid", cx, cy, idx, 3);
+
+	MEAS("%s: constant-across-length vs smooth: %u px hash=%016llx | "
+	     "%u px hash=%016llx wholesurface=%s", tag, cl.drawn,
+	     (unsigned long long) cl.hash, sm.drawn,
+	     (unsigned long long) sm.hash,
+	     cl.hash == sm.hash ? "match" : "differ");
+	check(cl.hash == sm.hash && cl.drawn == sm.drawn,
+	      "%s: constant-across-length leaves the triangle interpolated", tag);
+}
+
+static void pv_flat_triangle_case(const char *tag, const uint16_t *idx,
+				  float cx, float cy)
+{
+	interp = INTERP_FLAT_DIS;
+	pv_flat_triangle(tag, idx, cx, cy);
+}
+
+static void test_pv_flat_tri(void)
+{
+	if (!pv_setup())
+		return;
+
+	pv_cl_inert_case("L", pv_tl, -0.500f, -0.333f);
+	pv_cl_inert_case("R", pv_tr, 0.500f, -0.333f);
+
+	pv_flat_triangle_case("FLAT-L", pv_tl, -0.500f, -0.333f);
+	pv_flat_triangle_case("FLAT-R", pv_tr, 0.500f, -0.333f);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §3: the flat path for lines, with the smooth control beside it. */
+static void test_pv_flat_line(void)
+{
+	struct vsig s;
+
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_SMOOTH;
+	if (pv_draw("SMOOTH-AB", TP_LINES, 1, pv_ab, 2, &s) < 0)
+		return;
+	pv_point("AB-mid", -0.500f, -0.600f, pv_ab, 2);
+	check(pv_last.distinct > 1,
+	      "SMOOTH-AB: %u px, %u distinct colours (interpolated control)",
+	      s.drawn, pv_last.distinct);
+
+	interp = INTERP_FLAT_CL;
+	if (!pv_flat_line("FLAT-AB", pv_ab))
+		return;
+	pv_point("AB-t25", -0.625f, -0.600f, pv_ab, 2);
+	pv_point("AB-t75", -0.375f, -0.600f, pv_ab, 2);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/*
+ * §3: the strip and the fan with triangle interpolation disabled. Each
+ * generated triangle must have its own stable value, taken from one of its own
+ * vertices.
+ */
+static void test_pv_flat_stripfan(void)
+{
+	struct vsig s;
+
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_SMOOTH;
+	if (pv_draw("SMOOTH-STRIP", TP_TENC5, 1, pv_q4, 4, &s) < 0)
+		return;
+	pv_point("ABC-area", 0.267f, -0.200f, pv_q4, 4);
+	check(pv_last.distinct > 2,
+	      "SMOOTH-STRIP: %u px, %u distinct colours (interpolated control)",
+	      s.drawn, pv_last.distinct);
+
+	pv_anchor_white();
+	if (pv_draw("SMOOTH-FAN", TP_TENC6, 1, pv_q4, 4, &s) < 0)
+		return;
+	pv_point("lower", 0.000f, -0.233f, pv_q4a, 5);
+	check(pv_last.distinct > 3,
+	      "SMOOTH-FAN: %u px, %u distinct colours (interpolated "
+	      "control)", s.drawn, pv_last.distinct);
+
+	interp = INTERP_FLAT_DIS;
+	pv_flat_strip("FLAT-STRIP", pv_q4);
+	pv_flat_fan("FLAT-FAN", pv_q4);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §5: independent lines, records 16..19 in both bindings and bit settings. */
+static void pv_lines_case(const char *tag, const uint16_t *idx, int last)
+{
+	struct vsig s;
+	char label[40];
+
+	snprintf(label, sizeof(label), "%s-bit27-%d", tag, last);
+	if (pv_draw(label, TP_LINES, last, idx, 4, &s) < 0)
+		return;
+
+	pv_point("line1-t25", -0.625f, -0.600f, idx, 4);
+	pv_point("line1-mid", -0.500f, -0.600f, idx, 4);
+	pv_point("line1-t75", -0.375f, -0.600f, idx, 4);
+	pv_point("line2-t25", -0.125f, 0.000f, idx, 4);
+	pv_point("line2-mid", 0.000f, 0.000f, idx, 4);
+	pv_point("line2-t75", 0.125f, 0.000f, idx, 4);
+
+	check(pv_last.distinct == 2,
+	      "%s: %u px, %u distinct colours for two uniform lines", label,
+	      s.drawn, pv_last.distinct);
+}
+
+static void test_pv_lines(void)
+{
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_FLAT_CL;
+	if (!pv_flat_line("GATE-LINE", pv_ab))
+		return;
+
+	pv_lines_case("L-ABCD", pv_l4, 1);
+	pv_lines_case("L-ABCD", pv_l4, 0);
+	pv_lines_case("L-BADC", pv_l4r, 1);
+	pv_lines_case("L-BADC", pv_l4r, 0);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/*
+ * §6: the closed and the open polyline over the same four records. The
+ * closing segment exists only in type 2, and its sample point is a quarter of
+ * the way along it, away from the shared corner.
+ */
+static void pv_loop_case(const char *tag, const uint16_t *idx, int last,
+			 float close_x, float close_y)
+{
+	struct vsig s;
+	char label[40];
+
+	snprintf(label, sizeof(label), "%s-bit27-%d", tag, last);
+	if (pv_draw(label, TP_LENC2, last, idx, 4, &s) < 0)
+		return;
+
+	pv_point("AB-mid", -0.500f, -0.600f, pv_l4a, 5);
+	pv_point("BC-mid", -0.250f, -0.300f, pv_l4a, 5);
+	pv_point("CD-mid", 0.000f, 0.000f, pv_l4a, 5);
+	pv_point("close-mid", close_x, close_y, pv_l4a, 5);
+
+	check(pv_last.distinct == 4,
+	      "%s: %u px, %u distinct colours for four segments", label,
+	      s.drawn, pv_last.distinct);
+}
+
+static void pv_open_case(const char *tag, const uint16_t *idx, int last)
+{
+	struct vsig s;
+	char label[40];
+
+	snprintf(label, sizeof(label), "%s-bit27-%d", tag, last);
+	if (pv_draw(label, TP_LENC3, last, idx, 4, &s) < 0)
+		return;
+
+	pv_point("AB-mid", -0.500f, -0.600f, idx, 4);
+	pv_point("BC-mid", -0.250f, -0.300f, idx, 4);
+	pv_point("CD-mid", 0.000f, 0.000f, idx, 4);
+
+	check(pv_last.distinct == 3,
+	      "%s: %u px, %u distinct colours for three segments", label,
+	      s.drawn, pv_last.distinct);
+}
+
+static void test_pv_loop(void)
+{
+	if (!pv_setup())
+		return;
+
+	/*
+	 * The measured closure is the last vertex to record 0, not to the first
+	 * submitted vertex, so the anchor is screened white and the closing sample
+	 * sits on that segment: 19 -> (0,0.5) forward, 16 -> (0,0.5) reversed.
+	 */
+	pv_anchor_white();
+	interp = INTERP_FLAT_CL;
+	if (!pv_flat_line("GATE-LINE", pv_ab))
+		return;
+
+	pv_loop_case("P2-ABCD", pv_l4, 1, 0.125f, 0.250f);
+	pv_loop_case("P2-ABCD", pv_l4, 0, 0.125f, 0.250f);
+	pv_loop_case("P2-DCBA", pv_l4r, 1, -0.375f, -0.050f);
+	pv_loop_case("P2-DCBA", pv_l4r, 0, -0.375f, -0.050f);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+static void test_pv_openlines(void)
+{
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_FLAT_CL;
+	if (!pv_flat_line("GATE-LINE", pv_ab))
+		return;
+
+	pv_open_case("P3-ABCD", pv_l4, 1);
+	pv_open_case("P3-ABCD", pv_l4, 0);
+	pv_open_case("P3-DCBA", pv_l4r, 1);
+	pv_open_case("P3-DCBA", pv_l4r, 0);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §7: two independent triangles in one draw. */
+static void test_pv_tris(void)
+{
+	struct vsig s;
+	int a, b;
+
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_FLAT_DIS;
+	if (!pv_flat_triangle("GATE-TRI", pv_tl, -0.500f, -0.333f))
+		return;
+
+	if (pv_draw("T6-bit27-1", TP_TRIS, 1, pv_t6, 6, &s) < 0)
+		return;
+	a = pv_point("L-centroid", -0.500f, -0.333f, pv_t6, 6);
+	b = pv_point("R-centroid", 0.500f, -0.333f, pv_t6, 6);
+	check(a >= 0 && b >= 0 && pv_last.distinct == 2,
+	      "T6-bit27-1: %u px, %u distinct colours, L=%d R=%d", s.drawn,
+	      pv_last.distinct, a, b);
+
+	if (pv_draw("T6-bit27-0", TP_TRIS, 0, pv_t6, 6, &s) < 0)
+		return;
+	a = pv_point("L-centroid", -0.500f, -0.333f, pv_t6, 6);
+	b = pv_point("R-centroid", 0.500f, -0.333f, pv_t6, 6);
+	check(a >= 0 && b >= 0 && pv_last.distinct == 2,
+	      "T6-bit27-0: %u px, %u distinct colours, L=%d R=%d", s.drawn,
+	      pv_last.distinct, a, b);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §7: one triangle with its last two vertices swapped. */
+static void pv_rev_case(const char *tag, const uint16_t *idx, int last,
+			float cx, float cy)
+{
+	struct vsig s;
+	char label[40];
+	int rec;
+
+	snprintf(label, sizeof(label), "%s-bit27-%d", tag, last);
+	if (pv_draw(label, TP_TRIS, last, idx, 3, &s) < 0)
+		return;
+
+	rec = pv_point("centroid", cx, cy, idx, 3);
+
+	check(rec >= 0, "%s: %u px, %u distinct colours, selected record %d",
+	      label, s.drawn, pv_last.distinct, rec);
+}
+
+static void test_pv_trisrev(void)
+{
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_FLAT_DIS;
+	if (!pv_flat_triangle("GATE-TRI", pv_tl, -0.500f, -0.333f))
+		return;
+
+	pv_rev_case("L-ACB", pv_tl_rev, 1, -0.500f, -0.333f);
+	pv_rev_case("L-ACB", pv_tl_rev, 0, -0.500f, -0.333f);
+	pv_rev_case("R-ACB", pv_tr_rev, 1, 0.500f, -0.333f);
+	pv_rev_case("R-ACB", pv_tr_rev, 0, 0.500f, -0.333f);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §8: the strip, forward and reversed. */
+static void pv_strip_case(const char *tag, const uint16_t *idx, int last)
+{
+	struct vsig s;
+	char label[40];
+	int a, b;
+
+	snprintf(label, sizeof(label), "%s-bit27-%d", tag, last);
+	if (pv_draw(label, TP_TENC5, last, idx, 4, &s) < 0)
+		return;
+
+	a = pv_point("ABC-area", 0.267f, -0.200f, idx, 4);
+	b = pv_point("CBD-area", 0.267f, 0.200f, idx, 4);
+
+	check(a >= 0 && b >= 0,
+	      "%s: %u px, %u distinct colours, ABC-area=%d CBD-area=%d",
+	      label, s.drawn, pv_last.distinct, a, b);
+}
+
+static void test_pv_strip(void)
+{
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_FLAT_DIS;
+	if (!pv_flat_strip("GATE-STRIP", pv_q4))
+		return;
+
+	pv_strip_case("S-ABCD", pv_q4, 1);
+	pv_strip_case("S-ABCD", pv_q4, 0);
+	pv_strip_case("S-DCBA", pv_q4r, 1);
+	pv_strip_case("S-DCBA", pv_q4r, 0);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §9: the fan, forward and reversed. */
+static void pv_fan_case(const char *tag, const uint16_t *idx, int last)
+{
+	struct vsig s;
+	char label[40];
+	int a, b, c;
+
+	snprintf(label, sizeof(label), "%s-bit27-%d", tag, last);
+	if (pv_draw(label, TP_TENC6, last, idx, 4, &s) < 0)
+		return;
+
+	a = pv_point("lower", 0.000f, -0.233f, pv_q4a, 5);
+	b = pv_point("right", 0.533f, 0.167f, pv_q4a, 5);
+	c = pv_point("upper", 0.000f, 0.567f, pv_q4a, 5);
+
+	check(a >= 0 && b >= 0 && c >= 0,
+	      "%s: %u px, %u distinct colours, lower=%d right=%d upper=%d",
+	      label, s.drawn, pv_last.distinct, a, b, c);
+}
+
+static void test_pv_fan(void)
+{
+	if (!pv_setup())
+		return;
+
+	pv_anchor_white();
+	interp = INTERP_FLAT_DIS;
+	if (!pv_flat_fan("GATE-FAN", pv_q4))
+		return;
+
+	pv_fan_case("F-ABCD", pv_q4, 1);
+	pv_fan_case("F-ABCD", pv_q4, 0);
+	pv_fan_case("F-DCBA", pv_q4r, 1);
+	pv_fan_case("F-DCBA", pv_q4r, 0);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §10: repeated and shared vertices. */
+static void pv_rep_lines(const char *tag, const uint16_t *idx, int last)
+{
+	struct vsig s;
+	char label[40];
+
+	snprintf(label, sizeof(label), "%s-bit27-%d", tag, last);
+	if (pv_draw(label, TP_LINES, last, idx, 4, &s) < 0)
+		return;
+
+	pv_point("line1-mid", -0.500f, -0.600f, idx, 4);
+	pv_point("line2-mid", 0.000f, -0.300f, idx, 4);
+
+	check(pv_last.distinct == 2,
+	      "%s: %u px, %u distinct colours for two lines", label, s.drawn,
+	      pv_last.distinct);
+}
+
+static void pv_rep_open(const char *tag, const uint16_t *idx, int last)
+{
+	struct vsig s;
+	char label[40];
+
+	snprintf(label, sizeof(label), "%s-bit27-%d", tag, last);
+	if (pv_draw(label, TP_LENC3, last, idx, 4, &s) < 0)
+		return;
+
+	pv_point("AB-mid", -0.500f, -0.600f, idx, 4);
+	pv_point("BD-mid", 0.000f, -0.300f, idx, 4);
+
+	check(pv_last.distinct == 2,
+	      "%s: %u px, %u distinct colours, the repeated segment draws "
+	      "nothing", label, s.drawn, pv_last.distinct);
+}
+
+static void pv_rep_tris(int last)
+{
+	struct vsig s;
+	char label[40];
+	int rec;
+
+	snprintf(label, sizeof(label), "R-T6-bit27-%d", last);
+	if (pv_draw(label, TP_TRIS, last, pv_t_rep, 6, &s) < 0)
+		return;
+
+	rec = pv_point("R-centroid", 0.500f, -0.333f, pv_t_rep, 6);
+
+	check(rec >= 0 && pv_last.distinct == 1,
+	      "%s: %u px, %u distinct colours, the surviving triangle selects "
+	      "record %d", label, s.drawn, pv_last.distinct, rec);
+}
+
+static void pv_rep_strip(int last)
+{
+	struct vsig s;
+	char label[40];
+
+	snprintf(label, sizeof(label), "R-S-bit27-%d", last);
+	if (pv_draw(label, TP_TENC5, last, pv_q_deg, 4, &s) < 0)
+		return;
+
+	check(s.drawn == 0, "%s: [46,47,47,49] drawn=%u (both generated "
+	      "triangles degenerate)", label, s.drawn);
+}
+
+static void pv_rep_fan(int last)
+{
+	struct vsig s;
+	char label[40];
+	int a, b;
+
+	snprintf(label, sizeof(label), "R-F-bit27-%d", last);
+	if (pv_draw(label, TP_TENC6, last, pv_q_deg, 4, &s) < 0)
+		return;
+
+	a = pv_point("lower", 0.000f, -0.233f, pv_q4a, 5);
+	b = pv_point("upper-low", 0.000f, 0.167f, pv_q4a, 5);
+
+	check(a >= 0 && b >= 0,
+	      "%s: %u px, %u distinct colours, lower=%d upper-low=%d "
+	      "(the zero-area triangle draws nothing)", label, s.drawn,
+	      pv_last.distinct, a, b);
+}
+
+static void test_pv_repeat(void)
+{
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_FLAT_CL;
+	if (!pv_flat_line("GATE-LINE", pv_ab))
+		return;
+
+	pv_rep_lines("R-LINES", pv_l_rep, 1);
+	pv_rep_lines("R-LINES", pv_l_rep, 0);
+
+	pv_rep_open("R-P3", pv_l_rep, 1);
+	pv_rep_open("R-P3", pv_l_rep, 0);
+
+	interp = INTERP_FLAT_DIS;
+	pv_rep_tris(1);
+	pv_rep_tris(0);
+
+	pv_anchor_white();
+	if (!pv_flat_strip("GATE-STRIP", pv_q4))
+		return;
+
+	pv_rep_strip(1);
+	pv_rep_strip(0);
+	pv_rep_fan(1);
+	pv_rep_fan(0);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §11: bit-27 independence from the interpolation mode. */
+static void pv_mode_case(const char *label, int last, float cx, float cy,
+			 int smooth)
+{
+	struct vsig s;
+	int rec;
+
+	if (pv_draw(label, TP_TRIS, last, pv_tl, 3, &s) < 0)
+		return;
+
+	rec = pv_point("centroid", cx, cy, pv_tl, 3);
+
+	if (smooth)
+		check(pv_last.distinct > 1,
+		      "%s: %u px, %u distinct colours (interpolated control)",
+		      label, s.drawn, pv_last.distinct);
+	else
+		check(rec >= 0 && pv_last.distinct == 1,
+		      "%s: %u px, %u distinct colours, selected record %d",
+		      label, s.drawn, pv_last.distinct, rec);
+}
+
+static void test_pv_mode(void)
+{
+	if (!pv_setup())
+		return;
+
+	interp = INTERP_SMOOTH;
+	pv_mode_case("SMOOTH-bit27-1", 1, -0.500f, -0.333f, 1);
+	pv_mode_case("SMOOTH-bit27-0", 0, -0.500f, -0.333f, 1);
+
+	interp = INTERP_FLAT_CL;
+	pv_mode_case("CL-bit27-1", 1, -0.500f, -0.333f, 1);
+	pv_mode_case("CL-bit27-0", 0, -0.500f, -0.333f, 1);
+
+	interp = INTERP_FLAT_DIS;
+	pv_mode_case("FLAT-bit27-1", 1, -0.500f, -0.333f, 0);
+	pv_mode_case("FLAT-bit27-0", 0, -0.500f, -0.333f, 0);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
 static const struct test tests[] = {
 	{ "stock", test_stock },
 	{ "baseline", test_baseline },
@@ -4348,6 +5292,19 @@ static const struct test tests[] = {
 	{ "prim-tristrip", test_prim_tristrip },
 	{ "prim-trifan", test_prim_trifan },
 	{ "prim-order", test_prim_order },
+	{ "pv-gate", test_pv_gate },
+	{ "pv-flat-tri", test_pv_flat_tri },
+	{ "pv-flat-line", test_pv_flat_line },
+	{ "pv-flat-stripfan", test_pv_flat_stripfan },
+	{ "pv-lines", test_pv_lines },
+	{ "pv-loop", test_pv_loop },
+	{ "pv-openlines", test_pv_openlines },
+	{ "pv-tris", test_pv_tris },
+	{ "pv-trisrev", test_pv_trisrev },
+	{ "pv-strip", test_pv_strip },
+	{ "pv-fan", test_pv_fan },
+	{ "pv-repeat", test_pv_repeat },
+	{ "pv-mode", test_pv_mode },
 	{ "index-base", test_index_base },
 	{ "index", test_index },
 	{ "calibration", test_calibration },

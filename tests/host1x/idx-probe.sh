@@ -16,14 +16,18 @@
 #   sh tests/host1x/idx-probe.sh run [test ...]      (default: every test)
 #   sh tests/host1x/idx-probe.sh run nonindexed      (non-indexed session)
 #   sh tests/host1x/idx-probe.sh run primitive       (topology session)
+#   sh tests/host1x/idx-probe.sh run provoking       (flat/provoking session)
 #
 # `run nonindexed` is the recorded non-indexed vertex-selection session: its
 # gate runs first and stops the session if the non-indexed FIRST=0 draw does
 # not reproduce the indexed REF0, and it writes tests/host1x/nonindexed-probe.log
 # instead of idx-probe.log. `run primitive` is the recorded primitive-assembly
 # session: prim-gate must reproduce the known-good indexed triangle or the
-# session stops, and it writes tests/host1x/primitive-probe.log. The earlier
-# logs are never rewritten.
+# session stops, and it writes tests/host1x/primitive-probe.log. `run
+# provoking` is the recorded flat-shading and provoking-vertex session: its
+# gate is pv-gate, the same known-good triangle, and it writes
+# tests/host1x/provoking-vertex-probe.log. The earlier logs are never
+# rewritten.
 #
 # `run` with no arguments is the recorded session: it writes
 # tests/host1x/idx-probe.log and exits nonzero if a check failed. Each test
@@ -108,6 +112,9 @@ run()
 	elif [ "${1:-}" = primitive ]; then
 		session=primitive
 		shift
+	elif [ "${1:-}" = provoking ]; then
+		session=provoking
+		shift
 	fi
 
 	if [ ! -x "$probe" ]; then
@@ -133,6 +140,13 @@ run()
 			       prim-lines prim-linestrip prim-lineloop \
 			       prim-tris prim-tristrip prim-trifan \
 			       prim-order
+		elif [ "$session" = provoking ]; then
+			log="$here/provoking-vertex-probe.log"
+			gate=pv-gate
+			set -- pv-gate pv-flat-tri pv-flat-line \
+			       pv-flat-stripfan pv-lines pv-loop \
+			       pv-openlines pv-tris pv-trisrev pv-strip \
+			       pv-fan pv-repeat pv-mode
 		else
 			log="$here/idx-probe.log"
 			set -- stock baseline calibration \
