@@ -2497,7 +2497,7 @@ static const uint16_t nidx_six[6] = { 0, 1, 2, 3, 4, 5 };
 static void iwrite_u16(unsigned rel, const uint16_t *idx, unsigned n,
 		       const char *what)
 {
-	unsigned char buf[16];
+	unsigned char buf[32];
 	unsigned i;
 
 	if (n > ARRAY_SIZE(buf) / 2) {
@@ -2572,7 +2572,7 @@ struct vsig {
 	uint64_t hash;
 };
 
-#define MAX_REFS	8
+#define MAX_REFS	16
 static struct {
 	const char *name;
 	struct vsig sig;
@@ -3187,6 +3187,1135 @@ static void test_nonindexed_idxptr(void)
 	MEAS("health=ok submissions=%u", submissions);
 }
 
+/* ------------------------------------------------------------------ */
+/* Primitive assembly and topology                                     */
+/* ------------------------------------------------------------------ */
+
+/*
+ * DRAW_PARAMS bits 24..26 carry the primitive type (tgr_3d.xml.h
+ * TGR3D_DRAW_PARAMS_PRIMITIVE_TYPE, mask 0x07000000). The indexed known-good
+ * word 0xec000000 is index mode 2, provoking vertex last in bit 27 and type 4,
+ * so a topology case changes those three bits and nothing else; TP_PARAMS(4)
+ * is the gate word, which the gate test checks rather than assumes.
+ */
+#define TP_POINTS	0u
+#define TP_LINES	1u
+#define TP_LENC2	2u
+#define TP_LENC3	3u
+#define TP_TRIS		4u
+#define TP_TENC5	5u
+#define TP_TENC6	6u
+
+#define TP_PARAMS(type)	(0xe8000000u | ((uint32_t) (type) << 24))
+
+/*
+ * The two line encodings are named by number, not by name: tgr_3d.xml.h calls
+ * 2 LINE_LOOP and 3 LINE_STRIP, the assignment's table calls 2 line strip and
+ * 3 line loop. Which encoding closed the loop is measured, not assumed.
+ */
+static const char *tp_name(unsigned type)
+{
+	static const char *names[] = { "points", "lines", "line-enc-2",
+				       "line-enc-3", "triangles",
+				       "tri-enc-5", "tri-enc-6" };
+
+	return type < ARRAY_SIZE(names) ? names[type] : "?";
+}
+
+/*
+ * §4 record table. Records 16..36 are not used by any earlier probe. Records
+ * 20..22 are collinear so that a collinear triangle can be drawn, and record
+ * 36 gives the strip and fan count-5 cases a fifth vertex.
+ */
+static void write_topology_records(void)
+{
+	write_index_records();
+
+	/* Line and point path A -> B -> C -> D. */
+	ipos(16, -0.75f, -0.60f, 0.0f, 1.0f);
+	ipos(17, -0.25f, -0.60f, 0.0f, 1.0f);
+	ipos(18, -0.25f, 0.00f, 0.0f, 1.0f);
+	ipos(19, 0.25f, 0.00f, 0.0f, 1.0f);
+	 icol(16, CRED);
+	 icol(17, CGREEN);
+	 icol(18, CBLUE);
+	 icol(19, CYELLOW);
+
+	/* Collinear help: (-0.5,-0.5), (0,0), (0.5,0.5). */
+	ipos(20, -0.50f, -0.50f, 0.0f, 1.0f);
+	ipos(21, 0.00f, 0.00f, 0.0f, 1.0f);
+	ipos(22, 0.50f, 0.50f, 0.0f, 1.0f);
+	 icol(20, 0x3f800000, 0x3f000000, 0x3f000000, 0x3f800000);
+	 icol(21, 0x3f000000, 0x3f800000, 0x3f800000, 0x3f800000);
+	 icol(22, 0x3f000000, 0x3f000000, 0x3f800000, 0x3f800000);
+
+	/*
+	 * Duplicate positions with different colours: 23 sits on 17's position
+	 * and 30 on 34's, so a single-point draw of either pair shows whether
+	 * the outcome follows the position or the record.
+	 */
+	ipos(23, -0.25f, -0.60f, 0.0f, 1.0f);
+	 icol(23, 0x3f000000, 0x00000000, 0x3f800000, 0x3f800000);
+	ipos(30, 0.80f, 0.60f, 0.0f, 1.0f);
+	 icol(30, 0x3f000000, 0x3f000000, 0x3f000000, 0x3f800000);
+
+	/* Two spatially separate triangles. */
+	ipos(24, -0.80f, -0.55f, 0.0f, 1.0f);
+	ipos(25, -0.20f, -0.55f, 0.0f, 1.0f);
+	ipos(26, -0.50f, 0.10f, 0.0f, 1.0f);
+	ipos(27, 0.20f, -0.55f, 0.0f, 1.0f);
+	ipos(28, 0.80f, -0.55f, 0.0f, 1.0f);
+	ipos(29, 0.50f, 0.10f, 0.0f, 1.0f);
+	 icol(24, CCYAN);
+	 icol(25, CMAGENTA);
+	 icol(26, CORANGE);
+	 icol(27, CVIOLET);
+	 icol(28, CAZURE);
+	 icol(29, 0x3f000000, 0x3f800000, 0x00000000, 0x3f800000);
+
+	/* Quadrilateral A (bottom-left) B (bottom-right) C (top-right) D (top-left). */
+	ipos(32, -0.80f, -0.60f, 0.0f, 1.0f);
+	ipos(33, 0.80f, -0.60f, 0.0f, 1.0f);
+	ipos(34, 0.80f, 0.60f, 0.0f, 1.0f);
+	ipos(35, -0.80f, 0.60f, 0.0f, 1.0f);
+	 icol(32, 0x3f800000, 0x3f400000, 0x00000000, 0x3f800000);
+	 icol(33, 0x00000000, 0x3f800000, 0x3f000000, 0x3f800000);
+	 icol(34, 0x3e800000, 0x00000000, 0x3f800000, 0x3f800000);
+	 icol(35, 0x3f800000, 0x00000000, 0x3f000000, 0x3f800000);
+
+	/* Fifth vertex for the count-5 strip and fan cases, at the quad centre. */
+	ipos(36, 0.00f, 0.00f, 0.0f, 1.0f);
+	 icol(36, 0x00000000, 0x3f000000, 0x3f000000, 0x3f800000);
+}
+
+/* Every sequence the topology tests submit. */
+static const uint16_t tp_l_ab[2] = { 16, 17 };
+static const uint16_t tp_l_bc[2] = { 17, 18 };
+static const uint16_t tp_l_cd[2] = { 18, 19 };
+static const uint16_t tp_l_da[2] = { 19, 16 };
+static const uint16_t tp_l_rev[2] = { 17, 16 };
+static const uint16_t tp_l_rep[4] = { 16, 16, 18, 19 };
+static const uint16_t tp_l_rep2[4] = { 16, 17, 17, 19 };
+
+static const uint16_t tp_p1[1] = { 16 };
+static const uint16_t tp_p2[2] = { 16, 17 };
+static const uint16_t tp_p3[3] = { 16, 17, 18 };
+static const uint16_t tp_p4[4] = { 16, 17, 18, 19 };
+static const uint16_t tp_p_rep[4] = { 16, 16, 18, 18 };
+static const uint16_t tp_p5[5] = { 16, 17, 18, 19, 16 };
+static const uint16_t tp_p7[7] = { 16, 17, 18, 19, 16, 17, 18 };
+
+static const uint16_t tp_l1[1] = { 16 };
+static const uint16_t tp_l2[2] = { 16, 17 };
+static const uint16_t tp_l3[3] = { 16, 17, 18 };
+static const uint16_t tp_l4[4] = { 16, 17, 18, 19 };
+static const uint16_t tp_l5[5] = { 16, 17, 18, 19, 16 };
+
+static const uint16_t tp_tri_l[3] = { 24, 25, 26 };
+static const uint16_t tp_tri_r[3] = { 27, 28, 29 };
+static const uint16_t tp_tri_swap[3] = { 24, 26, 25 };
+static const uint16_t tp_tri4[4] = { 24, 25, 26, 27 };
+static const uint16_t tp_tri5[5] = { 24, 25, 26, 27, 28 };
+static const uint16_t tp_tri6[6] = { 24, 25, 26, 27, 28, 29 };
+/* The six-element sequence plus record 36 as the seventh, trailing vertex. */
+static const uint16_t tp_tri7[7] = { 24, 25, 26, 27, 28, 29, 36 };
+static const uint16_t tp_tri_rep[6] = { 24, 24, 26, 27, 28, 29 };
+static const uint16_t tp_tri_col[3] = { 20, 21, 22 };
+static const uint16_t tp_tri_col2[6] = { 24, 25, 26, 20, 21, 22 };
+
+static const uint16_t tp_q_abc[3] = { 32, 33, 34 };
+static const uint16_t tp_q_acd[3] = { 32, 34, 35 };
+static const uint16_t tp_q_cbd[3] = { 34, 33, 35 };
+static const uint16_t tp_q_abd[3] = { 32, 33, 35 };
+static const uint16_t tp_q_strip6[6] = { 32, 33, 34, 34, 33, 35 };
+static const uint16_t tp_q_fan6[6] = { 32, 33, 34, 32, 34, 35 };
+
+static const uint16_t tp_q1[1] = { 32 };
+static const uint16_t tp_q2[2] = { 32, 33 };
+static const uint16_t tp_q3[3] = { 32, 33, 34 };
+static const uint16_t tp_q4[4] = { 32, 33, 34, 35 };
+static const uint16_t tp_q5[5] = { 32, 33, 34, 35, 36 };
+static const uint16_t tp_q4r[4] = { 35, 34, 33, 32 };
+static const uint16_t tp_q_deg_a[4] = { 32, 33, 33, 35 };
+static const uint16_t tp_q_deg_b[4] = { 32, 33, 34, 34 };
+
+/*
+ * The sequences a type-6 draw produces if it appends index 0, which is what
+ * the type-6 results are compared against as a type-5 draw.
+ */
+static const uint16_t tp_f_app2[3] = { 32, 33, 0 };
+static const uint16_t tp_f_app3[4] = { 32, 33, 34, 0 };
+static const uint16_t tp_f_app4[5] = { 32, 33, 34, 35, 0 };
+static const uint16_t tp_f_app5[6] = { 32, 33, 34, 35, 36, 0 };
+static const uint16_t tp_f_appd[5] = { 32, 33, 33, 35, 0 };
+
+/* Triangle lists with index 0 as the first vertex of every triangle. */
+static const uint16_t tp_f_0_2[3] = { 0, 32, 33 };
+static const uint16_t tp_f_0_3[6] = { 0, 32, 33, 0, 33, 34 };
+static const uint16_t tp_f_0_4[9] = { 0, 32, 33, 0, 33, 34, 0, 34, 35 };
+static const uint16_t tp_f_0_5[12] = { 0, 32, 33, 0, 33, 34, 0, 34, 35,
+				     0, 35, 36 };
+static const uint16_t tp_f_0_d[9] = { 0, 32, 33, 0, 33, 33, 0, 33, 35 };
+
+/* Raw words of every topology record, so the log carries the input data. */
+static void dump_topology_records(void)
+{
+	static const unsigned recs[] = { 16, 17, 18, 19, 20, 21, 22, 23, 24,
+					 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36 };
+	const uint8_t *pos = (const uint8_t *) gr3d->attributes->ptr + IPOS_OFF;
+	const uint8_t *col = (const uint8_t *) gr3d->attributes->ptr + ICOL_OFF;
+	unsigned i;
+
+	for (i = 0; i < ARRAY_SIZE(recs); i++) {
+		const uint32_t *p = (const uint32_t *)
+			(pos + (unsigned long) recs[i] * IREC_SIZE);
+		const uint32_t *c = (const uint32_t *)
+			(col + (unsigned long) recs[i] * IREC_SIZE);
+
+		MEAS("record %u: pos=%08x %08x %08x %08x "
+		     "col=%08x %08x %08x %08x", recs[i], p[0], p[1], p[2],
+		     p[3], c[0], c[1], c[2], c[3]);
+	}
+}
+
+static int tp_setup(void)
+{
+	if (!index_ready())
+		return 0;
+
+	write_topology_records();
+	dump_topology_records();
+
+	return 1;
+}
+
+/*
+ * Sampling. The clip-to-pixel mapping is fitted from two measured line
+ * bounding boxes rather than from assumed viewport registers, so a sample
+ * point is only used once the two controls that define it have drawn.
+ */
+static float map_ax = 1.0f, map_bx, map_ay, map_by;
+static int map_ok;
+
+static int tp_screen(float cx, float cy, unsigned *sx, unsigned *sy)
+{
+	float px = map_ax * cx + map_bx;
+	float py = map_ay * cy + map_by;
+
+	if (!map_ok || px < 0.0f || py < 0.0f ||
+	    px >= (float) TARGET_WIDTH || py >= (float) TARGET_HEIGHT)
+		return 0;
+
+	*sx = (unsigned) px;
+	*sy = (unsigned) py;
+
+	return 1;
+}
+
+static void tp_probe(const char *what, float cx, float cy)
+{
+	uint32_t v;
+	unsigned sx, sy;
+
+	if (!tp_screen(cx, cy, &sx, &sy)) {
+		MEAS("sample %s clip %+.3f,%+.3f: outside the mapped viewport",
+		     what, cx, cy);
+		return;
+	}
+
+	v = pixel_at(sx, sy);
+	MEAS("sample %s clip %+.3f,%+.3f px %u,%u = %08x %s", what, cx, cy,
+	     sx, sy, v, v == background ? "(background)" : "(drawn)");
+}
+
+/* Compares the current surface with the saved one at one clip position. */
+static void tp_probe_saved(const char *what, float cx, float cy)
+{
+	uint32_t now, was;
+	unsigned sx, sy;
+
+	if (!tp_screen(cx, cy, &sx, &sy)) {
+		MEAS("sample %s clip %+.3f,%+.3f: outside the mapped viewport",
+		     what, cx, cy);
+		return;
+	}
+
+	now = pixel_at(sx, sy);
+	was = pixel_in(surface_snap, sx, sy);
+
+	MEAS("sample %s clip %+.3f,%+.3f px %u,%u: now %08x, saved %08x %s",
+	     what, cx, cy, sx, sy, now, was,
+	     now == was ? "(same)" : "(DIFFERENT)");
+}
+
+/*
+ * Lists the pixels that changed since the last surface_save(), so two draws
+ * that cover the same area but hash differently can be told apart.
+ */
+static void tp_diff_saved(const char *label, unsigned max)
+{
+	unsigned x, y, n = 0;
+
+	for (y = 0; y < target->height; y++) {
+		for (x = 0; x < target->width; x++) {
+			uint32_t now = pixel_at(x, y);
+			uint32_t was = pixel_in(surface_snap, x, y);
+
+			if (now == was)
+				continue;
+
+			if (n < max)
+				MEAS("%s: differs at %u,%u now %08x saved %08x",
+				     label, x, y, now, was);
+			n++;
+		}
+	}
+
+	MEAS("%s: %u pixels differ%s", label, n,
+	     n > max ? " (list truncated)" : "");
+}
+
+/*
+ * Lists every non-background pixel up to max. Used where the whole result is a
+ * handful of pixels (points), so the log carries the exact locations and
+ * colours instead of only a bounding box.
+ */
+static void tp_dump_pixels(const char *label, unsigned max)
+{
+	unsigned x, y, n = 0;
+
+	for (y = 0; y < target->height; y++) {
+		for (x = 0; x < target->width; x++) {
+			uint32_t v = pixel_at(x, y);
+
+			if (v == background)
+				continue;
+
+			if (n < max)
+				MEAS("%s: pixel %u,%u = %08x", label, x, y, v);
+			n++;
+		}
+	}
+
+	MEAS("%s: %u pixels%s", label, n, n > max ? " (list truncated)" : "");
+}
+
+/*
+ * The per-case name printed after each report line is the label buffer of the
+ * draw that produced it, so a summary line printed after those buffers have
+ * gone out of scope needs a stable name of its own.
+ */
+static void tp_summary(void)
+{
+	current_case = "summary";
+}
+
+/*
+ * The index sequences all go through one slot: the payload for a case is part
+ * of what that case submits, and rewriting it per draw keeps the log's raw
+ * bytes describing the current draw only.
+ */
+#define TP_SLOT	0x180
+
+static int tp_draw(const char *label, unsigned type, const uint16_t *idx,
+		   unsigned n, uint32_t offset, struct vsig *out)
+{
+	struct scan_result sc;
+	uint32_t params = TP_PARAMS(type);
+	uint32_t draw_word = COUNT_WORD(n) | offset;
+	char colours[220];
+	char seq[80];
+	unsigned i, used;
+
+	iwrite_u16(TP_SLOT, idx, n, label);
+
+	if (vsig_draw(label, params, draw_word, TP_SLOT, 0, 0, idx, n, out) < 0)
+		return -1;
+
+	scan(&sc);
+
+	used = 0;
+	seq[0] = '\0';
+	for (i = 0; i < n; i++)
+		used += snprintf(seq + used, sizeof(seq) - used, "%s%u",
+				 i ? "," : "", idx[i]);
+
+	used = 0;
+	colours[0] = '\0';
+	for (i = 0; i < sc.distinct && i < 8; i++)
+		used += snprintf(colours + used, sizeof(colours) - used,
+				 "%s%08x*%u", i ? " " : "", sc.value[i],
+				 sc.count[i]);
+
+	MEAS("%s: type=%u (%s) params=%08x dp=%08x n=%u off=%u seq=[%s] "
+	     "slot=%03x drawn=%u distinct=%u colours=[%s%s]", label, type,
+	     tp_name(type), params, draw_word, n, offset, seq, TP_SLOT,
+	     out->drawn, sc.distinct, colours, sc.distinct > 8 ? " ..." : "");
+
+	return 0;
+}
+
+/*
+ * Fits clip -> pixel x from L-AB (clip -0.75 .. -0.25) and y from L-BC
+ * (clip -0.60 .. 0.00). Pixel centres: the leftmost lit pixel of a line is
+ * floor(x) and the rightmost ceil(x)-1, so +0.5 puts both back on the
+ * continuous coordinate.
+ */
+static void tp_map_from(const struct vsig *hab, const struct vsig *vbc)
+{
+	float xa, xb, ya, yb;
+
+	if (!hab->drawn || !vbc->drawn || hab->b.maxx <= hab->b.minx ||
+	    vbc->b.maxy <= vbc->b.miny) {
+		MEAS("mapping: controls L-AB drawn=%u x %u..%u, L-BC drawn=%u "
+		     "y %u..%u; midpoint sampling disabled", hab->drawn,
+		     hab->b.minx, hab->b.maxx, vbc->drawn, vbc->b.miny,
+		     vbc->b.maxy);
+		return;
+	}
+
+	xa = (float) hab->b.minx + 0.5f;
+	xb = (float) hab->b.maxx + 0.5f;
+	ya = (float) vbc->b.miny + 0.5f;
+	yb = (float) vbc->b.maxy + 0.5f;
+
+	map_ax = (xb - xa) / 0.50f;
+	map_bx = xa - map_ax * -0.75f;
+	map_ay = (yb - ya) / 0.60f;
+	map_by = ya - map_ay * -0.60f;
+	map_ok = 1;
+
+	MEAS("mapping from L-AB/L-BC: x = %.3f*clipx %+.3f, y = %.3f*clipy %+.3f "
+	     "(rec16 -> %.1f,%.1f; rec34 -> %.1f,%.1f)", map_ax, map_bx, map_ay,
+	     map_by, map_ax * -0.75f + map_bx, map_ay * -0.60f + map_by,
+	     map_ax * 0.80f + map_bx, map_ay * 0.60f + map_by);
+}
+
+static int tp_ref(const char *name, unsigned type, const uint16_t *idx,
+		  unsigned n)
+{
+	struct vsig s;
+
+	if (tp_draw(name, type, idx, n, 0, &s) < 0)
+		return -1;
+
+	check(s.drawn > 0, "%s drew %u pixels, bbox x %u..%u y %u..%u", name,
+	      s.drawn, s.b.minx, s.b.maxx, s.b.miny, s.b.maxy);
+
+	return ref_keep(name, &s);
+}
+
+/*
+ * §5 controls, drawn before any topology result is interpreted. TRI-L and
+ * TRI-R are single triangles, Q-* the quadrilateral's candidate triangles, and
+ * Q-STRIP6/Q-FAN6 are the two candidate triangulations as one triangle-list
+ * draw, which is what a strip or fan result is compared against.
+ */
+static int tp_refs(void)
+{
+	struct vsig ab, bc;
+
+	ref_clear();
+
+	if (tp_draw("L-AB", TP_LINES, tp_l_ab, 2, 0, &ab) < 0)
+		return 0;
+	if (tp_draw("L-BC", TP_LINES, tp_l_bc, 2, 0, &bc) < 0)
+		return 0;
+
+	tp_map_from(&ab, &bc);
+	ref_keep("L-AB", &ab);
+	ref_keep("L-BC", &bc);
+
+	if (tp_ref("L-CD", TP_LINES, tp_l_cd, 2) < 0)
+		return 0;
+	if (tp_ref("L-DA", TP_LINES, tp_l_da, 2) < 0)
+		return 0;
+
+	if (tp_ref("TRI-L", TP_TRIS, tp_tri_l, 3) < 0)
+		return 0;
+	if (tp_ref("TRI-R", TP_TRIS, tp_tri_r, 3) < 0)
+		return 0;
+
+	if (tp_ref("Q-ABC", TP_TRIS, tp_q_abc, 3) < 0)
+		return 0;
+	if (tp_ref("Q-ACD", TP_TRIS, tp_q_acd, 3) < 0)
+		return 0;
+	if (tp_ref("Q-CBD", TP_TRIS, tp_q_cbd, 3) < 0)
+		return 0;
+	if (tp_ref("Q-ABD", TP_TRIS, tp_q_abd, 3) < 0)
+		return 0;
+
+	if (tp_ref("Q-STRIP6", TP_TRIS, tp_q_strip6, 6) < 0)
+		return 0;
+	if (tp_ref("Q-FAN6", TP_TRIS, tp_q_fan6, 6) < 0)
+		return 0;
+
+	MEAS("references=%u submissions=%u", ref_count, submissions);
+
+	return 1;
+}
+
+/* §3: the known-good indexed triangle, before any topology result. */
+static void test_prim_gate(void)
+{
+	struct vsig s;
+	int pass;
+
+	if (!tp_setup())
+		return;
+
+	check(TP_PARAMS(TP_TRIS) == DRAW_PARAMS,
+	      "TP_PARAMS(4) is the known-good DRAW_PARAMS %08x",
+	      TP_PARAMS(TP_TRIS));
+
+	ref_clear();
+	if (tp_draw("GATE", TP_TRIS, nidx_012, 3, 0, &s) < 0)
+		return;
+
+	pass = s.drawn == 8192 && s.b.minx == 64 && s.b.maxx == 191 &&
+	       s.b.miny == 48 && s.b.maxy == 174 &&
+	       s.hash == 0x5eaef4479bdb63c3ull;
+
+	check(pass, "baseline: drawn=%u bbox x %u..%u y %u..%u "
+	      "hash=%016llx (expected 8192, x 64..191, y 48..174, "
+	      "5eaef4479bdb63c3)", s.drawn, s.b.minx, s.b.maxx, s.b.miny,
+	      s.b.maxy, (unsigned long long) s.hash);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u gate=%s", submissions,
+	     pass ? "pass" : "fail");
+}
+
+static void test_prim_refs(void)
+{
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	tp_summary();
+	MEAS("health=ok submissions=%u refs=%u", submissions, ref_count);
+}
+
+/* §6: points. */
+static void tp_point_case(const char *label, const uint16_t *idx,
+			  unsigned n)
+{
+	struct vsig s;
+	struct scan_result sc;
+
+	if (tp_draw(label, TP_POINTS, idx, n, 0, &s) < 0)
+		return;
+
+	scan(&sc);
+	MEAS("%s: drawn=%u distinct=%u bbox x %u..%u y %u..%u", label, s.drawn,
+	     sc.distinct, s.b.minx, s.b.maxx, s.b.miny, s.b.maxy);
+
+	tp_dump_pixels(label, 12);
+}
+
+static void test_prim_points(void)
+{
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	/*
+	 * One vertex at a time, over records spread across the surface: a point
+	 * is a single-pixel primitive, so every record shows whether that vertex
+	 * rasterised, where, and with which colour.
+	 */
+	{
+		static const uint16_t singles[] = { 16, 17, 18, 19, 20, 21, 23, 24,
+						    26, 28, 30, 32, 34, 35 };
+		char label[16];
+		unsigned i;
+
+		for (i = 0; i < ARRAY_SIZE(singles); i++) {
+			snprintf(label, sizeof(label), "PT-r%u", singles[i]);
+			tp_point_case(label, &singles[i], 1);
+		}
+	}
+
+	/* Prefixes of the four-vertex sequence. */
+	tp_point_case("PT-n1", tp_p1, 1);
+	tp_point_case("PT-n2", tp_p2, 2);
+	tp_point_case("PT-n3", tp_p3, 3);
+	tp_point_case("PT-n4", tp_p4, 4);
+
+	/* Above four vertices, to see how the sequence is grouped. */
+	tp_point_case("PT-n5", tp_p5, 5);
+	tp_point_case("PT-n7", tp_p7, 7);
+
+	/* Repeated vertices. */
+	tp_point_case("PT-rep", tp_p_rep, 4);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §7: independent lines. */
+static void test_prim_lines(void)
+{
+	struct vsig s;
+
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	if (tp_draw("L-n1", TP_LINES, tp_l1, 1, 0, &s) < 0)
+		return;
+	MEAS("L-n1: drawn=%u", s.drawn);
+
+	if (tp_draw("L-n2", TP_LINES, tp_l2, 2, 0, &s) < 0)
+		return;
+	compare("L-n2", &s, "L-AB", "two vertices, one line");
+
+	if (tp_draw("L-n3", TP_LINES, tp_l3, 3, 0, &s) < 0)
+		return;
+	compare("L-n3", &s, "L-AB", "third vertex is a trailing half-line");
+
+	if (tp_draw("L-n4", TP_LINES, tp_l4, 4, 0, &s) < 0)
+		return;
+	compare("L-n4", &s, "L-AB and L-CD, no single-control hash match",
+		"the pairing is measured by the samples below");
+	tp_probe("AB-mid", -0.50f, -0.60f);
+	tp_probe("BC-mid", -0.25f, -0.15f);
+	tp_probe("CD-mid", 0.00f, 0.00f);
+
+	if (tp_draw("L-n5", TP_LINES, tp_l5, 5, 0, &s) < 0)
+		return;
+	compare("L-n5", &s, "L-AB and L-CD",
+		"fifth vertex is a trailing half-line");
+
+	if (tp_draw("L-rep", TP_LINES, tp_l_rep, 4, 0, &s) < 0)
+		return;
+	compare("L-rep", &s, "L-CD",
+		"[16,16] is a degenerate line, [18,19] must still draw");
+
+	if (tp_draw("L-rev", TP_LINES, tp_l_rev, 2, 0, &s) < 0)
+		return;
+	compare("L-rev", &s, "L-AB",
+		"[17,16] against [16,17]: interpolation is symmetric");
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/*
+ * The same path drawn as independent lines in path order, which is what a
+ * strip or loop has to reproduce pixel for pixel. With close set, the edge
+ * from the last vertex back to the first is appended in its own position, so
+ * the closing edge is only present in the control that asks for it.
+ */
+static int tp_path_union(const char *label, const uint16_t *path, unsigned n,
+			 int close, struct vsig *out)
+{
+	uint16_t buf[8];
+	unsigned i, k = 0;
+
+	if (n < 2)
+		return -1;
+
+	for (i = 0; i + 1 < n; i++) {
+		if (k + 2 > ARRAY_SIZE(buf))
+			return -1;
+		buf[k++] = path[i];
+		buf[k++] = path[i + 1];
+	}
+	if (close) {
+		if (k + 2 > ARRAY_SIZE(buf))
+			return -1;
+		buf[k++] = path[n - 1];
+		buf[k++] = path[0];
+	}
+
+	return tp_draw(label, TP_LINES, buf, k, 0, out);
+}
+
+static void tp_line_verdict(const char *label, const struct vsig *s,
+			    const struct vsig *open,
+			    const struct vsig *closed)
+{
+	MEAS("%s: drawn=%u bbox x %u..%u y %u..%u hash=%016llx "
+	     "open=%s closed=%s", label, s->drawn, s->b.minx, s->b.maxx,
+	     s->b.miny, s->b.maxy, (unsigned long long) s->hash,
+	     open ? (open->hash == s->hash ? "match" : "differ") : "-",
+	     closed ? (closed->hash == s->hash ? "match" : "differ") : "-");
+}
+
+/* §8 and §9: one line-strip/loop encoding, run with the same data. */
+static void tp_line_case(const char *tag, unsigned type)
+{
+	struct vsig s, uo, uc;
+	char label[32], ulab[32];
+
+	snprintf(label, sizeof(label), "%s-n2", tag);
+	if (tp_draw(label, type, tp_l2, 2, 0, &s) < 0)
+		return;
+	compare(label, &s, "L-AB", "two vertices, one segment");
+	tp_probe("AB-mid", -0.50f, -0.60f);
+
+	snprintf(label, sizeof(label), "%s-n3", tag);
+	if (tp_draw(label, type, tp_l3, 3, 0, &s) < 0)
+		return;
+	tp_probe("AB-mid", -0.50f, -0.60f);
+	tp_probe("BC-mid", -0.25f, -0.30f);
+	tp_probe("CA-mid", -0.50f, -0.30f);
+	snprintf(ulab, sizeof(ulab), "%s-u3o", tag);
+	if (tp_path_union(ulab, tp_l3, 3, 0, &uo) < 0)
+		return;
+	snprintf(ulab, sizeof(ulab), "%s-u3c", tag);
+	if (tp_path_union(ulab, tp_l3, 3, 1, &uc) < 0)
+		return;
+	tp_line_verdict(label, &s, &uo, &uc);
+
+	snprintf(label, sizeof(label), "%s-n4", tag);
+	if (tp_draw(label, type, tp_l4, 4, 0, &s) < 0)
+		return;
+	tp_probe("AB-mid", -0.50f, -0.60f);
+	tp_probe("BC-mid", -0.25f, -0.30f);
+	tp_probe("CD-mid", 0.00f, 0.00f);
+	tp_probe("DA-mid", 0.00f, -0.15f);
+	tp_probe("centre", 0.00f, -0.30f);
+	/*
+	 * Halfway from each vertex to record 0's position (0, 0.5), the default
+	 * fill of the record table: a segment to index 0 shows up here.
+	 */
+	tp_probe("X-A0", -0.375f, -0.05f);
+	tp_probe("X-B0", -0.125f, -0.05f);
+	tp_probe("X-C0", -0.125f, 0.25f);
+	tp_probe("X-D0", 0.125f, 0.25f);
+	snprintf(ulab, sizeof(ulab), "%s-u4o", tag);
+	if (tp_path_union(ulab, tp_l4, 4, 0, &uo) < 0)
+		return;
+	snprintf(ulab, sizeof(ulab), "%s-u4c", tag);
+	if (tp_path_union(ulab, tp_l4, 4, 1, &uc) < 0)
+		return;
+	tp_line_verdict(label, &s, &uo, &uc);
+
+	/* Five vertices, the fifth back at A. */
+	snprintf(label, sizeof(label), "%s-n5", tag);
+	if (tp_draw(label, type, tp_l5, 5, 0, &s) < 0)
+		return;
+	tp_probe("DA-mid", 0.00f, -0.15f);
+	tp_probe("X-A0", -0.375f, -0.05f);
+	snprintf(ulab, sizeof(ulab), "%s-u5", tag);
+	if (tp_path_union(ulab, tp_l5, 5, 0, &uo) < 0)
+		return;
+	tp_line_verdict(label, &s, &uo, NULL);
+
+	snprintf(label, sizeof(label), "%s-n1", tag);
+	if (tp_draw(label, type, tp_l1, 1, 0, &s) < 0)
+		return;
+	MEAS("%s: drawn=%u", label, s.drawn);
+	tp_dump_pixels(label, 48);
+
+	/* [16,17,17,19]: a repeated adjacent vertex, then B to D. */
+	snprintf(label, sizeof(label), "%s-rep", tag);
+	if (tp_draw(label, type, tp_l_rep2, 4, 0, &s) < 0)
+		return;
+	tp_probe("AB-mid", -0.50f, -0.60f);
+	tp_probe("BD-mid", 0.00f, -0.30f);
+	{
+		static const uint16_t bd[3] = { 16, 17, 19 };
+
+		snprintf(ulab, sizeof(ulab), "%s-urep", tag);
+		if (tp_path_union(ulab, bd, 3, 0, &uo) < 0)
+			return;
+	}
+	tp_line_verdict(label, &s, &uo, NULL);
+}
+
+static void test_prim_linestrip(void)
+{
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	tp_line_case("ENC2", TP_LENC2);
+
+	/*
+	 * A one-vertex type-2 draw rasterises a line to a vertex that was never
+	 * submitted. Pre-loading the slot with a known sequence and then
+	 * submitting a single index shows whether the extra vertex is read from
+	 * the index slot past the submitted count.
+	 */
+	{
+		static const uint16_t pre[3] = { 24, 25, 26 };
+		struct vsig s;
+
+		iwrite_u16(TP_SLOT, pre, 3, "ENC2-pre");
+		if (tp_draw("ENC2-n1-stale", TP_LENC2, tp_l1, 1, 0, &s) < 0)
+			return;
+		tp_dump_pixels("ENC2-n1-stale", 48);
+	}
+
+	/*
+	 * The same three sequences beside an explicit lines-mode control that
+	 * appends the segment from the last vertex to record 0, so the grouping
+	 * is decided by a whole-surface hash and not by a pixel count.
+	 */
+	{
+		static const uint16_t w1[2] = { 16, 0 };
+		static const uint16_t w2[4] = { 16, 17, 17, 0 };
+		static const uint16_t w3[6] = { 16, 17, 17, 18, 18, 0 };
+		static const uint16_t w4[8] = { 16, 17, 17, 18, 18, 19, 19, 0 };
+		static const uint16_t *w[4] = { w1, w2, w3, w4 };
+		static const unsigned wn[4] = { 2, 4, 6, 8 };
+		static const uint16_t *e[4] = { tp_l1, tp_l2, tp_l3, tp_l4 };
+		static const unsigned en[4] = { 1, 2, 3, 4 };
+		struct vsig a, b;
+		char la[32], lb[32];
+		unsigned i;
+
+		for (i = 0; i < 4; i++) {
+			snprintf(la, sizeof(la), "ENC2-g%u", i + 1);
+			if (tp_draw(la, TP_LENC2, e[i], en[i], 0, &a) < 0)
+				return;
+			snprintf(lb, sizeof(lb), "ENC2-c%u", i + 1);
+			if (tp_draw(lb, TP_LINES, w[i], wn[i], 0, &b) < 0)
+				return;
+			MEAS("%s: %u px hash=%016llx | %s: %u px "
+			     "hash=%016llx wholesurface=%s", la, a.drawn,
+			     (unsigned long long) a.hash, lb, b.drawn,
+			     (unsigned long long) b.hash,
+			     a.hash == b.hash ? "match" : "differ");
+		}
+	}
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+static void test_prim_lineloop(void)
+{
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	tp_line_case("ENC3", TP_LENC3);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §10: independent triangles. */
+static void test_prim_tris(void)
+{
+	struct vsig s, pair;
+	uint64_t pair_hash;
+	unsigned pair_drawn;
+
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	if (tp_draw("T-n1", TP_TRIS, tp_tri_l, 1, 0, &s) < 0)
+		return;
+	MEAS("T-n1: drawn=%u", s.drawn);
+
+	if (tp_draw("T-n2", TP_TRIS, tp_tri_l, 2, 0, &s) < 0)
+		return;
+	MEAS("T-n2: drawn=%u", s.drawn);
+
+	if (tp_draw("T-n3", TP_TRIS, tp_tri_l, 3, 0, &s) < 0)
+		return;
+	compare("T-n3", &s, "TRI-L", "three vertices, one triangle");
+
+	if (tp_draw("T-n4", TP_TRIS, tp_tri4, 4, 0, &s) < 0)
+		return;
+	compare("T-n4", &s, "TRI-L", "one triangle plus one trailing vertex");
+
+	if (tp_draw("T-n5", TP_TRIS, tp_tri5, 5, 0, &s) < 0)
+		return;
+	compare("T-n5", &s, "TRI-L", "one triangle plus two trailing vertices");
+
+	/* Both triangles in one draw: the saved surface is the union. */
+	if (tp_draw("T-n6", TP_TRIS, tp_tri6, 6, 0, &pair) < 0)
+		return;
+	surface_save();
+	pair_hash = pair.hash;
+	pair_drawn = pair.drawn;
+	MEAS("T-n6: drawn=%u bbox x %u..%u y %u..%u hash=%016llx", pair.drawn,
+	     pair.b.minx, pair.b.maxx, pair.b.miny, pair.b.maxy,
+	     (unsigned long long) pair.hash);
+
+	/* Each triangle alone must reproduce its half of the union. */
+	if (tp_draw("TRI-L-ctrl", TP_TRIS, tp_tri_l, 3, 0, &s) < 0)
+		return;
+	tp_probe_saved("TRI-L-centroid", -0.500f, -0.333f);
+
+	if (tp_draw("TRI-R-ctrl", TP_TRIS, tp_tri_r, 3, 0, &s) < 0)
+		return;
+	tp_probe_saved("TRI-R-centroid", 0.500f, -0.333f);
+
+	if (tp_draw("T-n7", TP_TRIS, tp_tri7, 7, 0, &s) < 0)
+		return;
+	MEAS("T-n7 [six vertices plus record 36]: drawn=%u hash=%016llx, T-n6 "
+	     "drawn=%u hash=%016llx -> %s", s.drawn,
+	     (unsigned long long) s.hash, pair_drawn,
+	     (unsigned long long) pair_hash,
+	     s.hash == pair_hash && s.drawn == pair_drawn ? "unchanged" :
+	     "changed");
+
+	if (tp_draw("T-rep", TP_TRIS, tp_tri_rep, 6, 0, &s) < 0)
+		return;
+	compare("T-rep", &s, "TRI-R",
+		"[24,24,26] is degenerate, [27,28,29] must still draw");
+
+	if (tp_draw("T-col", TP_TRIS, tp_tri_col, 3, 0, &s) < 0)
+		return;
+	MEAS("T-col [20,21,22] collinear: drawn=%u bbox x %u..%u y %u..%u",
+	     s.drawn, s.b.minx, s.b.maxx, s.b.miny, s.b.maxy);
+
+	if (tp_draw("T-col2", TP_TRIS, tp_tri_col2, 6, 0, &s) < 0)
+		return;
+	compare("T-col2", &s, "TRI-L",
+		"a collinear group after a valid triangle draws nothing");
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §11: the triangle encoding 5. */
+static void test_prim_tristrip(void)
+{
+	struct vsig s;
+
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	if (tp_draw("S-n1", TP_TENC5, tp_q1, 1, 0, &s) < 0)
+		return;
+	MEAS("S-n1: drawn=%u", s.drawn);
+
+	if (tp_draw("S-n2", TP_TENC5, tp_q2, 2, 0, &s) < 0)
+		return;
+	MEAS("S-n2: drawn=%u", s.drawn);
+
+	if (tp_draw("S-n3", TP_TENC5, tp_q3, 3, 0, &s) < 0)
+		return;
+	compare("S-n3", &s, "Q-ABC", "three vertices, the first triangle");
+
+	if (tp_draw("S-n4", TP_TENC5, tp_q4, 4, 0, &s) < 0)
+		return;
+	compare("S-n4", &s, "Q-STRIP6 (ABC+CBD) or Q-FAN6 (ABC+ACD)",
+		"four vertices, two triangles");
+	tp_probe("ABC-centroid", 0.267f, -0.200f);
+	tp_probe("CBD-centroid", 0.267f, 0.200f);
+	tp_probe("left-gap", -0.500f, 0.000f);
+
+	if (tp_draw("S-n5", TP_TENC5, tp_q5, 5, 0, &s) < 0)
+		return;
+	compare("S-n5", &s, "Q-STRIP6 plus record 36 as a fifth vertex",
+		"five vertices");
+
+	if (tp_draw("S-deg-a", TP_TENC5, tp_q_deg_a, 4, 0, &s) < 0)
+		return;
+	MEAS("S-deg-a [32,33,33,35]: drawn=%u bbox x %u..%u y %u..%u",
+	     s.drawn, s.b.minx, s.b.maxx, s.b.miny, s.b.maxy);
+
+	if (tp_draw("S-deg-b", TP_TENC5, tp_q_deg_b, 4, 0, &s) < 0)
+		return;
+	compare("S-deg-b", &s, "Q-ABC",
+		"[32,33,34,34]: second triangle degenerate, first must survive");
+
+	/*
+	 * The five-vertex strip adds (34,35,36), which lies inside the second
+	 * triangle and so rewrites its pixels instead of covering new ones. The
+	 * control draws that third triangle after the two-triangle reference.
+	 */
+	{
+		struct vsig a, b;
+
+		/* All three triangles in one draw, as the strip assembles them. */
+		static const uint16_t three[9] = { 32, 33, 34, 34, 33, 35, 34, 35, 36 };
+
+		if (tp_draw("S-n5r", TP_TENC5, tp_q5, 5, 0, &a) < 0)
+			return;
+		if (tp_draw("S-n5c", TP_TRIS, three, 9, 0, &b) < 0)
+			return;
+		MEAS("S-n5: strip %u px hash=%016llx | ABC,CBD,CDE as one "
+		     "list %u px hash=%016llx wholesurface=%s", a.drawn,
+		     (unsigned long long) a.hash, b.drawn,
+		     (unsigned long long) b.hash,
+		     a.hash == b.hash ? "match" : "differ");
+	}
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §12: the triangle encoding 6. */
+/*
+ * Draws one type-6 case beside the two candidate assemblies as single draws:
+ * a type-5 strip with index 0 appended, and a triangle list that puts index 0
+ * first in every triangle. The whole surface decides between them.
+ */
+static void tp_fan_case(const char *label, const uint16_t *fan, unsigned fn,
+			const uint16_t *app, unsigned an,
+			const uint16_t *fan0, unsigned f0n)
+{
+	struct vsig a, b;
+	char lb[32];
+
+	if (tp_draw(label, TP_TENC6, fan, fn, 0, &a) < 0)
+		return;
+	tp_probe("apex", 0.0f, 0.45f);
+	tp_probe("axis-mid", 0.0f, 0.10f);
+
+	surface_save();
+	snprintf(lb, sizeof(lb), "%s-app0", label);
+	if (tp_draw(lb, TP_TENC5, app, an, 0, &b) < 0)
+		return;
+	MEAS("%s: type6 %u px hash=%016llx | strip+index0 %u px "
+	     "hash=%016llx wholesurface=%s", label, a.drawn,
+	     (unsigned long long) a.hash, b.drawn, (unsigned long long) b.hash,
+	     a.hash == b.hash ? "match" : "differ");
+	tp_diff_saved(lb, 6);
+
+	surface_save();
+	snprintf(lb, sizeof(lb), "%s-fan0", label);
+	if (tp_draw(lb, TP_TRIS, fan0, f0n, 0, &b) < 0)
+		return;
+	MEAS("%s: type6 %u px hash=%016llx | triangles with index0 "
+	     "first %u px hash=%016llx wholesurface=%s", label, a.drawn,
+	     (unsigned long long) a.hash, b.drawn, (unsigned long long) b.hash,
+	     a.hash == b.hash ? "match" : "differ");
+}
+
+static void test_prim_trifan(void)
+{
+	struct vsig s;
+
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	if (tp_draw("F-n1", TP_TENC6, tp_q1, 1, 0, &s) < 0)
+		return;
+	MEAS("F-n1: drawn=%u", s.drawn);
+
+	if (tp_draw("F-n2", TP_TENC6, tp_q2, 2, 0, &s) < 0)
+		return;
+	MEAS("F-n2: drawn=%u bbox x %u..%u y %u..%u (no reference draws "
+	     "a triangle from two vertices)", s.drawn, s.b.minx, s.b.maxx,
+	     s.b.miny, s.b.maxy);
+
+	if (tp_draw("F-n3", TP_TENC6, tp_q3, 3, 0, &s) < 0)
+		return;
+	MEAS("F-n3: drawn=%u bbox x %u..%u y %u..%u (Q-ABC alone is %u)",
+	     s.drawn, s.b.minx, s.b.maxx, s.b.miny, s.b.maxy,
+	     refs[6].sig.drawn);
+
+	if (tp_draw("F-n4", TP_TENC6, tp_q4, 4, 0, &s) < 0)
+		return;
+	MEAS("F-n4: drawn=%u bbox x %u..%u y %u..%u (Q-STRIP6 %u)",
+	     s.drawn, s.b.minx, s.b.maxx, s.b.miny, s.b.maxy,
+	     refs[10].sig.drawn);
+	tp_probe("ABC-centroid", 0.267f, -0.200f);
+	tp_probe("ACD-centroid", -0.267f, 0.200f);
+	tp_probe("left-gap", -0.500f, 0.000f);
+
+	if (tp_draw("F-n5", TP_TENC6, tp_q5, 5, 0, &s) < 0)
+		return;
+	MEAS("F-n5: drawn=%u bbox x %u..%u y %u..%u", s.drawn, s.b.minx,
+	     s.b.maxx, s.b.miny, s.b.maxy);
+
+	if (tp_draw("F-deg", TP_TENC6, tp_q_deg_a, 4, 0, &s) < 0)
+		return;
+	MEAS("F-deg [32,33,33,35]: drawn=%u bbox x %u..%u y %u..%u",
+	     s.drawn, s.b.minx, s.b.maxx, s.b.miny, s.b.maxy);
+
+	/* Does type 6 equal type 5 with index 0 appended? */
+	tp_fan_case("F-app2", tp_q2, 2, tp_f_app2, 3, tp_f_0_2, 3);
+	tp_fan_case("F-app3", tp_q3, 3, tp_f_app3, 4, tp_f_0_3, 6);
+	tp_fan_case("F-app4", tp_q4, 4, tp_f_app4, 5, tp_f_0_4, 9);
+	tp_fan_case("F-app5", tp_q5, 5, tp_f_app5, 6, tp_f_0_5, 12);
+	tp_fan_case("F-appd", tp_q_deg_a, 4, tp_f_appd, 5, tp_f_0_d, 9);
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
+/* §13 and §14: ordering and shared vertices. */
+static void test_prim_order(void)
+{
+	struct vsig s, ab, sr;
+	int same;
+
+	if (!tp_setup())
+		return;
+	if (!tp_refs())
+		return;
+
+	if (tp_draw("ORD-L-AB", TP_LINES, tp_l_ab, 2, 0, &ab) < 0)
+		return;
+	surface_save();
+
+	if (tp_draw("ORD-L-BA", TP_LINES, tp_l_rev, 2, 0, &s) < 0)
+		return;
+	same = surface_same();
+	MEAS("ORD-L-BA vs ORD-L-AB: %s (memcmp %s, hash %016llx vs %016llx)",
+	     sig_same(&s, &ab) ? "identical" : "different",
+	     same ? "equal" : "unequal", (unsigned long long) s.hash,
+	     (unsigned long long) ab.hash);
+
+	if (tp_draw("ORD-T-ABC", TP_TRIS, tp_tri_l, 3, 0, &s) < 0)
+		return;
+	compare("ORD-T-ABC", &s, "TRI-L", NULL);
+
+	if (tp_draw("ORD-T-ACB", TP_TRIS, tp_tri_swap, 3, 0, &s) < 0)
+		return;
+	compare("ORD-T-ACB", &s, "TRI-L",
+		"[24,26,25]: the same triangle with the opposite winding");
+
+	/* Shared vertices of the two-triangle draw: 33 and 34, across edge BC. */
+	if (tp_draw("ORD-S", TP_TENC5, tp_q4, 4, 0, &s) < 0)
+		return;
+	compare("ORD-S", &s, "Q-STRIP6", NULL);
+	tp_probe("B-inside-ABC", 0.500f, -0.300f);
+	tp_probe("B-outside-ABC", 0.700f, -0.100f);
+	tp_probe("C-inside-ABC", 0.500f, 0.300f);
+	tp_probe("C-outside-ABC", 0.700f, 0.100f);
+
+	/* The same four vertices in reverse order: binding order is the question. */
+	if (tp_draw("ORD-Sr", TP_TENC5, tp_q4r, 4, 0, &sr) < 0)
+		return;
+	MEAS("ORD-Sr [35,34,33,32]: %u px hash=%016llx vs ORD-S %u px "
+	     "hash=%016llx wholesurface=%s", sr.drawn,
+	     (unsigned long long) sr.hash, s.drawn,
+	     (unsigned long long) s.hash, sr.hash == s.hash ? "match" : "differ");
+
+	if (tp_draw("ORD-F", TP_TENC6, tp_q4, 4, 0, &s) < 0)
+		return;
+	if (tp_draw("ORD-F-ctl", TP_TRIS, tp_f_0_4, 9, 0, &ab) < 0)
+		return;
+	MEAS("ORD-F (fan): %u px hash=%016llx | triangles with index0 first "
+	     "%u px hash=%016llx wholesurface=%s", s.drawn,
+	     (unsigned long long) s.hash, ab.drawn,
+	     (unsigned long long) ab.hash, s.hash == ab.hash ? "match" : "differ");
+
+	if (tp_draw("ORD-Fr", TP_TENC6, tp_q4r, 4, 0, &sr) < 0)
+		return;
+	MEAS("ORD-Fr [35,34,33,32]: %u px hash=%016llx vs ORD-F %u px "
+	     "hash=%016llx wholesurface=%s", sr.drawn,
+	     (unsigned long long) sr.hash, s.drawn,
+	     (unsigned long long) s.hash, sr.hash == s.hash ? "match" : "differ");
+
+	tp_summary();
+	MEAS("health=ok submissions=%u", submissions);
+}
+
 static const struct test tests[] = {
 	{ "stock", test_stock },
 	{ "baseline", test_baseline },
@@ -3209,6 +4338,16 @@ static const struct test tests[] = {
 	{ "nonindexed-ptrs", test_nonindexed_ptrs },
 	{ "nonindexed-count", test_nonindexed_count },
 	{ "nonindexed-idxptr", test_nonindexed_idxptr },
+	{ "prim-gate", test_prim_gate },
+	{ "prim-refs", test_prim_refs },
+	{ "prim-points", test_prim_points },
+	{ "prim-lines", test_prim_lines },
+	{ "prim-linestrip", test_prim_linestrip },
+	{ "prim-lineloop", test_prim_lineloop },
+	{ "prim-tris", test_prim_tris },
+	{ "prim-tristrip", test_prim_tristrip },
+	{ "prim-trifan", test_prim_trifan },
+	{ "prim-order", test_prim_order },
 	{ "index-base", test_index_base },
 	{ "index", test_index },
 	{ "calibration", test_calibration },

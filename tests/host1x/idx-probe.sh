@@ -15,11 +15,15 @@
 #   sh tests/host1x/idx-probe.sh build
 #   sh tests/host1x/idx-probe.sh run [test ...]      (default: every test)
 #   sh tests/host1x/idx-probe.sh run nonindexed      (non-indexed session)
+#   sh tests/host1x/idx-probe.sh run primitive       (topology session)
 #
 # `run nonindexed` is the recorded non-indexed vertex-selection session: its
 # gate runs first and stops the session if the non-indexed FIRST=0 draw does
 # not reproduce the indexed REF0, and it writes tests/host1x/nonindexed-probe.log
-# instead of idx-probe.log. The earlier logs are never rewritten.
+# instead of idx-probe.log. `run primitive` is the recorded primitive-assembly
+# session: prim-gate must reproduce the known-good indexed triangle or the
+# session stops, and it writes tests/host1x/primitive-probe.log. The earlier
+# logs are never rewritten.
 #
 # `run` with no arguments is the recorded session: it writes
 # tests/host1x/idx-probe.log and exits nonzero if a check failed. Each test
@@ -101,6 +105,9 @@ run()
 	if [ "${1:-}" = nonindexed ]; then
 		session=nonindexed
 		shift
+	elif [ "${1:-}" = primitive ]; then
+		session=primitive
+		shift
 	fi
 
 	if [ ! -x "$probe" ]; then
@@ -119,6 +126,13 @@ run()
 			       nonindexed-first nonindexed-offset \
 			       nonindexed-combo nonindexed-ptrs \
 			       nonindexed-count nonindexed-idxptr
+		elif [ "$session" = primitive ]; then
+			log="$here/primitive-probe.log"
+			gate=prim-gate
+			set -- prim-gate prim-refs prim-points \
+			       prim-lines prim-linestrip prim-lineloop \
+			       prim-tris prim-tristrip prim-trifan \
+			       prim-order
 		else
 			log="$here/idx-probe.log"
 			set -- stock baseline calibration \
