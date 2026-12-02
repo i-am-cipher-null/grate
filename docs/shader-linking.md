@@ -85,6 +85,27 @@ Disabling triangle interpolation takes the value from the third vertex when
 drawing triangles. That suits triangle strips and fans, but not independent
 triangles, where the "constant across length" flag is the one to use.
 
+### 2.3 What each flat control does, measured
+
+The two controls are not interchangeable, and only one of them flattens a
+triangle. On AR20, with a colour export linked as above:
+
+| words | `0x300`/`0x301` | effect |
+|:--|:--|:--|
+| smooth | `00000008` / `0000fecd` | interpolates |
+| constant across length | `22220008` / `0000fecd` | flattens lines and polyline segments to one endpoint colour; a triangle is byte for byte identical to the smooth one |
+| triangle interpolation disable | `00000008` / `000ffecd` | one colour per generated triangle |
+
+The constant-across-length flags are live in the same session that shows them
+inert on a triangle: a line `[16,17]` becomes one colour over all 64 of its
+pixels while `[40,41,42]` keeps all 64 of its interpolated colours and the same
+surface hash. The "third vertex" above is the provoking vertex under the reset
+`DRAW_PARAMS` bit 27, not a property of the flag: bit 27 set selects the latest
+submitted vertex of the primitive and cleared the earliest, so a triangle
+`[40,41,42]` is flat 42 or flat 40, and a strip's second triangle `[48,47,49]`
+is flat 49 or flat 47. [[Geometry Submission]] §4.2 has the per-primitive
+table and the session log.
+
 ## 3. Verification from the posted words
 
 Every field above is reproduced by the words the engine actually receives. Each

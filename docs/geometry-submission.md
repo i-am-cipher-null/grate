@@ -872,6 +872,93 @@ phase above, whether the base vertex shifts encoding 2's and 6's implicit index
 0, the header's naming of encoding 2, and everything behind the masks, primitive
 restart, flat shading and provoking vertex, which this session did not vary.
 
+### 4.2 Flat shading and the provoking vertex (measured)
+
+The colour link instruction at `0x300` was swapped for the two documented flat
+configurations, with everything else left at §3.1 and §4.1. The session is
+`tests/host1x/provoking-vertex-probe.log` (`sh tests/host1x/idx-probe.sh run
+provoking`); every case logs both linker words, the `DRAW_PARAMS` word, the
+index bytes, the histogram of the whole surface and the record behind every
+sampled colour. Two consecutive runs are identical apart from the date line.
+
+| configuration | `0x300` | `0x301` | effect measured |
+|:--|--:|--:|:--|
+| smooth | `00000008` | `0000fecd` | interpolated; the known-good words |
+| constant across length | `22220008` | `0000fecd` | flattens lines and polyline segments, **no effect on triangles** |
+| triangle interpolation disable | `00000008` | `000ffecd` | one colour per generated triangle |
+
+**The constant-across-length words do nothing to a triangle.** [40,41,42] under
+the smooth words and under `22220008` reads back byte for byte identical - 3168
+px, hash `41a66b36f3eeb925`, 64 distinct colours - while the same first word
+flattens the line [16,17] to a single colour in the line gate of the same
+session. The flag is live; the triangle path ignores it. The triangle families
+below therefore use the disable words and the line families the constant words,
+and each family's configuration is gated by a validated single-primitive draw
+before any bit-27 comparison is interpreted.
+
+**Bit 27 selects between the earliest and the latest submitted vertex of each
+primitive.** Each cell is the record whose colour covers the whole primitive: a
+flat line is one colour over all of its 64 pixels, a flat triangle one colour
+over all 3168, and the strip and fan show exactly one colour per generated
+triangle.
+
+| submitted | assembled | bit 27 = 1 (latest) | bit 27 = 0 (earliest) |
+|:--|:--|:--|:--|
+| `[16,17,18,19]` lines | (16,17), (18,19) | 17, 19 | 16, 18 |
+| `[17,16,19,18]` lines | (17,16), (19,18) | 16, 18 | 17, 19 |
+| `[16,17,18,19]` type 3 | (16,17), (17,18), (18,19) | 17, 18, 19 | 16, 17, 18 |
+| `[19,18,17,16]` type 3 | (19,18), (18,17), (17,16) | 18, 17, 16 | 19, 18, 17 |
+| `[16,17,18,19]` type 2 | the above plus (19, 0) | 17, 18, 19, **0** | 16, 17, 18, 19 |
+| `[19,18,17,16]` type 2 | (19,18), (18,17), (17,16), (16, 0) | 18, 17, 16, **0** | 19, 18, 17, 16 |
+| `[40,41,42,43,44,45]` | (40,41,42), (43,44,45) | 42, 45 | 40, 43 |
+| `[40,42,41]`, `[43,45,44]` | (40,42,41), (43,45,44) | 41, 44 | 40, 43 |
+| `[46,47,48,49]` type 5 | (46,47,48), (48,47,49) | 48, 49 | 46, 47 |
+| `[49,48,47,46]` type 5 | (49,48,47), (47,48,46) | 47, 46 | 49, 48 |
+| `[46,47,48,49]` type 6 | {0,46,47}, {0,47,48}, {0,48,49} | 47, 48, 49 | 46, 47, 48 |
+| `[49,48,47,46]` type 6 | {0,49,48}, {0,48,47}, {0,47,46} | 48, 47, 46 | 49, 48, 47 |
+
+**It is submitted position, not winding and not record identity.** The strip's
+second triangle is the case that separates the two: {48,47,49} comes from index
+3, 2 and 4 of the stream, and bit 27 = 0 selects 47, the earliest submitted of
+the three, not 48, which is the first vertex of the assembled winding (48,47,49).
+Reversing a triangle's last two vertices moves the selection with the position:
+[40,42,41] gives 41 with bit 27 set and 40 with it clear, where [40,41,42] gives
+42 and 40. Reversing a line pair swaps its two endpoints the same way, and the
+four-segment polyline selects independently per segment.
+
+**The implicit index-0 anchor.** The type-2 closing segment is (last submitted
+vertex, 0), as §4.1 measured, and it behaves like any other segment: with bit 27
+set the closing segment carries record 0's colour, with it clear the colour of
+the last submitted vertex. Record 0 is screened white in those cases so that it
+cannot be confused with record 16, which is red. In the fan the anchor is in
+every triangle's vertex set but is never selected - neither bit-27 setting
+produces its colour - so the anchor is neither the earliest nor the latest
+vertex of a fan triangle and the two submitted vertices carry first and last
+between them.
+
+**Repeated indices.** [16,17,17,19] lines give (16,17) and (17,19), selecting
+17 then 19 or 16 then 17; the same sequence through type 3 draws the same two
+segments and the repeated one contributes nothing. [40,40,42,43,44,45] leaves
+the first triangle degenerate and the second selects 45 with bit 27 set and 43
+with it clear, 3168 px, one colour. [46,47,47,49] is 0 px on both settings as a
+strip, because both generated triangles are zero-area, and as a fan it keeps
+(46,0,47) and (47,0,49), selecting 47 then 49 or 46 then 47. Degenerate
+primitives never disturb the selection of the primitives beside them.
+
+**Bit 27 is independent of the interpolation mode.** With the smooth words
+[40,41,42] reads back interpolated at both bit-27 settings - 64 distinct
+colours, the same surface - and with the constant words it also stays
+interpolated at both. Only the disable words make the value a single vertex, and
+only then does bit 27 change it, 42 against 40. The change is therefore
+associated with bit 27 rather than with the linker configuration.
+
+Not settled here: provoking selection for points, and everything behind the
+masks, depth and stencil, culling, primitive restart and the SU/TRAM
+interpolation sweep. Nothing here says anything about API semantics - the
+frames show which vertex's *colour* reached the fragment shader under the two
+bit-27 settings, and the internal vertex order of a strip's second triangle is
+inferred from that selection, not read directly.
+
 ## 5. Element count (`0x123`)
 
 | Bits | Meaning |

@@ -145,6 +145,20 @@ degenerate group draws no pixels without disturbing the rest of the draw, and
 the count field is the element count stored minus one on every type.
 [[Geometry Submission]] §4.1.
 
+**`PROVOKING_VERTEX` (bit 27) is measured, and it selects between the earliest
+and the latest submitted vertex of each assembled primitive.** With a flat
+colour link instruction, bit 27 set gives every line, triangle, strip triangle
+and fan triangle the colour of the latest vertex of that primitive, and bit 27
+clear the colour of the earliest, by position in the index stream: `[16,17,18,19]`
+as lines selects 17 and 19 against 16 and 18, `[40,41,42]` selects 42 against 40,
+and a strip's second triangle `[48,47,49]` selects 49 against 47 - position, not
+record identity and not the assembled winding, so reversing the last two indices
+of a triangle moves the selection. The implicit index-0 anchor of a fan is never
+selected, while the closing segment of the type-2 polyline, which ends at index
+0, does select it. The bit is observable only where the link instruction is
+flat: under smooth interpolation the frame does not change. [[Geometry
+Submission]] §4.2.
+
 **Index fetch is measured except for index order.** U8 (`0xdc000000`) and U16
 (`0xec000000`) both decode, an index names its attribute record, and
 `DRAW_PRIMITIVES` counts elements: 2 draw nothing, 3 draw one triangle, 4 and 5
