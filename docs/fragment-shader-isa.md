@@ -152,6 +152,25 @@ match the sign rule above; those are recorded in
 `tests/grate/asm_characterize.experiments.md` and are the reason the rule is
 stated as measured for positive products only.
 
+The six rD bits were then probed one at a time on a register holding
+`r4.l = 0.5` and `r4.h = 0.75` as fx10 halves, with a positive product keeping
+the false branch selected (68-variant set, three repeats, pinned):
+
+|   Bit | Meaning | Status |
+|------:|:--|:--|
+|     5 | selector | measured: the same operands submitted as `rB` and `rC` differ (0.375 against 0.25) |
+|     4 | sub-register | measured with bit 0: `.h` reads the high fx10 half (0.75), `.l` the low one (0.5) |
+|     3 | fixed10 minus one | measured inert: `rB - 1` and `rB.l - 1` return the unmodified product |
+|     2 | enable | measured: off is `rC * 1`, on is `rC * rD` |
+|     1 | absolute value | measured: a positive register passes through, a negative one flips sign |
+|     0 | fixed10 | measured only together with bit 4 (see above) |
+
+The absolute bit acting on a positive value rules out it being a negate, and
+the field has no negate or scale bit to test. rD reads the selected **register**:
+`-rC` or `abs(rC)` on the third operand leaves the product at `rC * rD` with the
+register's own sign, which is how `rC = -0.75` with `-rC` still multiplies by
+-0.75.
+
 The MIN/MAX pseudo-code entries describe the tested form with the fourth
 source set to `#1`. The first term is multiplied by `rB`, while the second
 term is `rC`; both operations compare signed values, and result scaling

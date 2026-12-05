@@ -469,6 +469,10 @@ ALU registers:
 - posy - 8192.0 + (target height - 1) - Fragment position Y
 - pface - Polygon face direction
 - rB / rC - Only applicable to the rD. The rD source is a copy of either ALU source register rB or rC.
+  The rD source accepts the `.l`/`.h` postfix, `abs(rB)`/`abs(rC)` and the
+  `- 1` suffix, which reach its fixed10, sub-register, absolute-value and
+  fixed10-minus-one bits. It has no negate and no `* 2` modifier: those two
+  bits do not exist in its field.
 - kill - discard the fragment
 
 Example:
