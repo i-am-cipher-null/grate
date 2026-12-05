@@ -2354,7 +2354,7 @@ words differed between runs, so they could not be pinned.
 
 ## 13. ALU control: CSEL, condition codes and send
 
-`asm_characterize.alu_control.json` (30 variants), template
+`asm_characterize.alu_control.json` (51 variants), template
 `asm/alu_control.in`. Three packets, four scalar slots each, with an MFU and a
 TEX slot before the ALU in the last two packets. The primes put 0.25 in `r2.lo`
 and 0.75 in `r3.lo`; a consumer writes `r3.l*` so the stored word is
@@ -2375,14 +2375,59 @@ refinements the earlier three-row table did not fix:
 | `csel-zero` | 0*0.5 vs 0.75*1 | `0x00BF0000` | 0.75 - a **zero product takes the false branch** |
 | `csel-rd-off` | rD omitted | `0x00BF0000` | same as rD = 1.0: rC is used as-is |
 | `csel-rd-one` | rD = #1 | `0x00BF0000` | rC*1 |
+| `csel-rd-rc` | 0.75*0.75 (rD = rC) | `0x008F0000` | 0.5625 = **rC*rD** |
+| `csel-rd-rb` | 0.5*rD, rD = rB = 0.75 | `0x00600000` | 0.375 = rC*rB |
+| `csel-rd-rc-same` | the same operands, rD = rC = 0.5 | `0x00400000` | 0.25 = rC*rC - the selector bit, not the value, picks the register |
+| `csel-rd-mid` | rC = 0.625, rD = rC | `0x00640000` | 0.390625 = 0.625^2 |
+| `csel-rd-small-rc` | rC = 0.0625, rD = rC | `0x00010000` | 0.00390625 |
+| `csel-rd-small-rb` | rC = 0.0625, rD = rB = 0.125 | `0x00020000` | 0.0078125 |
+| `csel-rd-small-one` | rC = 0.0625, rD = #1 | `0x00100000` | 0.0625 - the unmultiplied control |
+| `csel-rd-large-rc` | rC = 2.0, rD = rC, then scaled by 0.125 | `0xFF7F0000` | 0.5 = 4.0 * 0.125 |
+| `csel-rd-large-rb` | rC = 2.0, rD = rB = 1.5, scaled | `0xFF600000` | 0.375 = 3.0 * 0.125 |
+| `csel-rd-large-one` | rC = 2.0, rD = #1, scaled | `0xFF400000` | 0.25 = 2.0 * 0.125 |
+| `csel-rd-true-rb` | product -0.125, rD = rB | `0x007F0000` | 0.5 = rB |
+| `csel-rd-true-rc` | the same, rD = rC | `0x007F0000` | identical - the true branch never reads rD |
+| `csel-rd-neg-rc` | rC = -0.75 (register r4), rD = rC | `0x008F0000` | 0.5625 = (-0.75)^2 |
+| `csel-rd-neg-off` | the same rC, rD = #1 | `0x00000000` | -0.75, and the readback shows no sign |
+| `csel-rd-neg-cal` | `MAD r4, r4` control for the row above | `0x008F0000` | 0.5625 - the prime and the multiply agree |
 | `csel-cc-eq` | positive result, `(eq)` | `0x00000000` | the condition post-processes CSEL like any ALU result: 0.75 != 0 -> 0 |
 | `csel-cc-gt` | positive result, `(gt)` | `0x00FF0000` | 0.75 > 0 -> 1.0 |
 
-Two grammar facts fall out of this: the fourth operand can only be the constant
-`#1` (a uniform or register there is "Invalid src register"), and `#0` in that
-position is the same error - disabling rD means omitting it. So a backend can
-only choose between `rC` and `rC*1`, which are the same value; the only useful
-fourth operand is none.
+The fourth operand is the rD field of the encoding: a **one-bit choice between
+the rB and rC source registers**, with its own absolute-value, fx10 and
+sub-register bits but no negate of its own. The assembler spells the two
+registers `rB` and `rC`; `#1` and an omitted fourth operand both encode the
+disabled form, and `#0` there is a parse error ("Invalid src register").
+`csel-rd-rb` and `csel-rd-rc-same` submit the identical rC and rB values and
+differ only in that token - 0.375 against 0.25 - which is what makes the
+selector a measurement rather than a reading of a single run.
+
+Three properties are visible in the table above:
+
+* rD really multiplies: 0.75^2, 0.625^2, 0.0625^2 and (-0.75)^2 all come back as
+the square, over three orders of magnitude, and 2.0^2 and 2.0*1.5 survive as
+4.0 and 3.0 once the result is scaled into the readback's range;
+* the selector names the **register**, so it is the unmodified register value
+that multiplies: `csel-rd-neg-rc` multiplies the register holding -0.75 by
+itself, not the rC operand with its modifiers;
+* the true branch returns rB and never reads rD - both `csel-rd-true-*` rows
+agree at 0.5.
+
+The readback needs care, and the `csel-cal-*` rows are there for it: an fx10
+destination clips anything at or above 1.0 to `0xFF` (`csel-cal-two`), so the
+large rows write fp20 into `r3.h` and scale by 0.125 in the next packet
+(`csel-cal-lh`, `csel-cal-lh-scale`), and a negative result stores no sign
+(`csel-rd-neg-off`).
+
+**What this set does not settle.** With a negative product the branch is picked
+as the earlier table describes, but two arrangements here did not reproduce that
+rule: `CSEL r3.l*, -u2, r6, r4, rC` (product +0.125, measured 0 rather than
+0.5625) and `CSEL r3.l*, -u2, -u4, u6, #1` (product +0.125, measured 0 rather
+than 0.75). Both read as if the true branch had run. They are not in this
+manifest - three repeats agreed on the words, so they would pin, but the rule
+they contradict needs its own set before anything is claimed about it. The rD
+findings above were all measured with a positive branch product, and the one
+negative rC row has a positive product.
 
 ### Condition codes and registers
 

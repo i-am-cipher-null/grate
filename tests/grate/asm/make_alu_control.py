@@ -9,7 +9,10 @@ Groups:
 
   csel-*    CSEL's two data paths. rA and rB form one product, rC and rD the
             other; the sign of rA*rB picks the branch, and the operand order
-            separates "returns rB" from "returns rA*rB".
+            separates "returns rB" from "returns rA*rB". The rD operand is
+            the fourth slot's `rB`/`rC` token, a one-bit choice between the
+            two source registers with its own abs/negate/fx10 bits, plus the
+            disabled form (`#1` or no operand).
   cr-*      condition-register writes and reads: next packet, same packet,
             the two sub-registers, two slots writing different registers, and
             a conditional write.
@@ -41,6 +44,13 @@ PRIME = ["MAD  r2.l*,  u2,  #1,  #0",
          NOP,
          NOP]
 
+# Negative primes: r4 = -0.75 and r6 = -0.5 as fp20 halves, so an rD that
+# names a register still reads a negative value (rD has no negate of its own).
+NEG = ["MAD  r4.lh,  -u6,  #1,  #0",
+       "MAD  r6.lh,  -u4,  #1,  #0",
+       NOP,
+       NOP]
+
 
 def variant(name, p=None, a=None, b=None,
             m1=NOP, t1=NOP, m2=NOP, t2=NOP, store=STORE, args=None):
@@ -65,12 +75,62 @@ def variants():
         variant("csel-neg-rb", a=["CSEL r3.l*,  -u2,  u4,  u6,  #1", NOP, NOP, NOP]),
         variant("csel-neg-a", a=["CSEL r3.l*,  -u2,  #1,  u6,  #1", NOP, NOP, NOP]),
         variant("csel-zero", a=["CSEL r3.l*,  #0,  u4,  u6,  #1", NOP, NOP, NOP]),
-        # rD is only spellable as the constant 1.0, and `#0` there is a parse
-        # error ("Invalid src register"): disabling rD means omitting the
-        # fourth operand. So CSEL's rC path is tested with rD absent and with
-        # rD = 1.0.
+        # rD is a one-bit choice between the rB and rC source registers, with
+        # its own absolute-value, fx10 and sub-register bits but no negate of
+        # its own. `rB` and `rC` are the fourth slot's spellings; `#1` and no
+        # fourth operand both encode the disabled form, and `#0` there is a
+        # parse error ("Invalid src register"). The first pair chooses the rC
+        # path with rD absent and with rD = 1.0.
         variant("csel-rd-off", a=["CSEL r3.l*,  u2,  u4,  u6", NOP, NOP, NOP]),
         variant("csel-rd-one", a=["CSEL r3.l*,  u2,  u4,  u6,  #1", NOP, NOP, NOP]),
+
+        # rD = rC or rD = rB, positive operands. The middle two rows use the
+        # same rC and rB values, so their readings differ only in which
+        # register rD names: rC*rC = 0.25 against rC*rB = 0.375.
+        variant("csel-rd-rc", a=["CSEL r3.l*,  u2,  #1,  u6,  rC", NOP, NOP, NOP]),
+        variant("csel-rd-rb", a=["CSEL r3.l*,  u2,  u6,  u4,  rB", NOP, NOP, NOP]),
+        variant("csel-rd-rc-same", a=["CSEL r3.l*,  u2,  u6,  u4,  rC", NOP, NOP, NOP]),
+        variant("csel-rd-mid", a=["CSEL r3.l*,  u2,  #1,  u5,  rC", NOP, NOP, NOP]),
+
+        # The true branch must not read rD at all: the product is negative, so
+        # both rows return rB = 0.5 whatever rD names.
+        variant("csel-rd-true-rb", a=["CSEL r3.l*,  -u2,  u4,  u6,  rB", NOP, NOP, NOP]),
+        variant("csel-rd-true-rc", a=["CSEL r3.l*,  -u2,  u4,  u6,  rC", NOP, NOP, NOP]),
+
+        # Small operands: 0.0625^2 and 0.0625*0.125, against the unmultiplied
+        # rC = 0.0625 control.
+        variant("csel-rd-small-rc", a=["CSEL r3.l*,  u2,  #1,  u0,  rC", NOP, NOP, NOP]),
+        variant("csel-rd-small-rb", a=["CSEL r3.l*,  u2,  u1,  u0,  rB", NOP, NOP, NOP]),
+        variant("csel-rd-small-one", a=["CSEL r3.l*,  u2,  u1,  u0,  #1", NOP, NOP, NOP]),
+
+        # Large operands exceed the fx10 range the readback shows, so the
+        # packet A result is written as fp20 into r3.h and scaled by 0.125 in
+        # packet B: 4.0, 3.0 and 2.0 become 0.5, 0.375 and 0.25.
+        variant("csel-rd-large-rc", a=["CSEL r3.lh,  u2,  #1,  u9,  rC", NOP, NOP, NOP],
+                b=["MAD  r3.l*,  r3,  u1,  #0", NOP, NOP, NOP]),
+        variant("csel-rd-large-rb", a=["CSEL r3.lh,  u2,  u8,  u9,  rB", NOP, NOP, NOP],
+                b=["MAD  r3.l*,  r3,  u1,  #0", NOP, NOP, NOP]),
+        variant("csel-rd-large-one", a=["CSEL r3.lh,  u2,  u8,  u9,  #1", NOP, NOP, NOP],
+                b=["MAD  r3.l*,  r3,  u1,  #0", NOP, NOP, NOP]),
+
+        # A negative rC: rD names a register, not an operand, and the primes
+        # give r4 = -0.75. With a positive product the false branch multiplies
+        # rC by itself, so the reading is +0.5625 for rD = rC and a clipped
+        # zero for the disabled rD.
+        variant("csel-rd-neg-rc", p=NEG, a=["CSEL r3.l*,  u2,  #1,  r4,  rC", NOP, NOP, NOP]),
+        variant("csel-rd-neg-off", p=NEG, a=["CSEL r3.l*,  u2,  #1,  r4,  #1", NOP, NOP, NOP]),
+        variant("csel-rd-neg-cal", p=NEG, a=["MAD  r3.l*,  r4,  r4,  #0", NOP, NOP, NOP]),
+
+        # Calibration for the rows above: plain MADs that store each operand
+        # and each readback path, so an unexpected word can be traced to the
+        # conversion rather than to CSEL.
+        variant("csel-cal-rc", a=["MAD  r3.l*,  u6,  #1,  #0", NOP, NOP, NOP]),
+        variant("csel-cal-two", a=["MAD  r3.l*,  u9,  #1,  #0", NOP, NOP, NOP]),
+        variant("csel-cal-small", a=["MAD  r3.l*,  u0,  #1,  #0", NOP, NOP, NOP]),
+        variant("csel-cal-lh", a=["MAD  r3.lh,  u9,  #1,  #0", NOP, NOP, NOP]),
+        variant("csel-cal-lh-scale", a=["MAD  r3.lh,  u9,  #1,  #0", NOP, NOP, NOP],
+                b=["MAD  r3.l*,  r3,  u1,  #0", NOP, NOP, NOP]),
+        variant("csel-cal-primes", p=NEG, a=["MAD  r3.l*,  r4,  r6,  #0", NOP, NOP, NOP]),
         variant("csel-cc-eq", a=["CSEL r3.l*,  u2,  u4,  u6,  #1 (eq)", NOP, NOP, NOP]),
         variant("csel-cc-gt", a=["CSEL r3.l*,  u2,  u4,  u6,  #1 (gt)", NOP, NOP, NOP]),
 
