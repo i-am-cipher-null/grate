@@ -130,13 +130,33 @@ Unlike a regular ALU instruction, the ALU3 instruction words, constituting immed
 CSEL tests the sign of `rA * rB`. It returns the unmultiplied `rB` when that
 product is negative and returns `rC * rD` otherwise. A zero product takes the
 latter branch.
-Negative values in the `rC * rD` candidate and negative zero have not been
-tested.
+
+The fourth source `rD` is a **one-bit choice between the rB and rC source
+registers**, not a free register field: the six bits are enable, register
+select, absolute value, fx10 and sub-register bits, and there is no negate.
+Disabled (either `#1` or no fourth operand) it reads the constant 1.0, so the
+candidate is `rC` itself. Enabled, the candidate is the product of `rC` and the
+**unmodified value of the named register** - operand modifiers belong to the
+operand, not to the register the selector names.
+
+Measured on the `alu_control` set (51 variants, three repeats, all pinned):
+0.75^2 = 0.5625 for `rD = rC`, 0.625^2 = 0.390625, 0.0625^2 = 0.00390625 and
+(-0.75)^2 = 0.5625 from a register holding a negative; the same rC and rB
+values submitted with `rB` and with `rC` return 0.375 and 0.25, and 2.0^2 and
+2.0*1.5 survive as 4.0 and 3.0 when scaled into the readback's range. The true
+branch ignores `rD` entirely: two rows that differ only in the selector return
+the same 0.5. Negative values in the `rC * rD` candidate and negative zero that
+*stay negative* are still untested - the readback stores no sign, so they read
+0. A set with three repeats also measured two arrangements whose branch did not
+match the sign rule above; those are recorded in
+`tests/grate/asm_characterize.experiments.md` and are the reason the rule is
+stated as measured for positive products only.
 
 The MIN/MAX pseudo-code entries describe the tested form with the fourth
 source set to `#1`. The first term is multiplied by `rB`, while the second
 term is `rC`; both operations compare signed values, and result scaling
-follows the selected result. Other fourth-source encodings are not established.
+follows the selected result. Only CSEL's fourth source has been measured (above);
+MIN/MAX were tested with `#1` only.
 
 #### Scale result:
 
