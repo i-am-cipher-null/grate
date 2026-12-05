@@ -1520,6 +1520,58 @@ ALU_REG:
 		yyval.alu_reg.minus_one = 0;
 		yyval.alu_reg.rD = 1;
 	}
+	|
+	T_ABS '(' T_ALU_rB ALU_SRC_FLOAT_TYPE ')'
+	{
+		memset(&yyval.alu_reg, 0, sizeof(yyval.alu_reg));
+		yyval.alu_reg.index = 0;
+		yyval.alu_reg.lowp.enable = $4.lowp.enable;
+		yyval.alu_reg.lowp.high = $4.lowp.high;
+		yyval.alu_reg.absolute = 1;
+		yyval.alu_reg.minus_one = 0;
+		yyval.alu_reg.rD = 1;
+	}
+	|
+	T_ABS '(' T_ALU_rC ALU_SRC_FLOAT_TYPE ')'
+	{
+		memset(&yyval.alu_reg, 0, sizeof(yyval.alu_reg));
+		yyval.alu_reg.index = 1;
+		yyval.alu_reg.lowp.enable = $4.lowp.enable;
+		yyval.alu_reg.lowp.high = $4.lowp.high;
+		yyval.alu_reg.absolute = 1;
+		yyval.alu_reg.minus_one = 0;
+		yyval.alu_reg.rD = 1;
+	}
+	|
+	T_ALU_rB ALU_SRC_FLOAT_TYPE '-' T_NUMBER
+	{
+		if ($4 != 1) {
+			PARSE_ERROR("Only decrement by 1 is possible");
+		}
+
+		memset(&yyval.alu_reg, 0, sizeof(yyval.alu_reg));
+		yyval.alu_reg.index = 0;
+		yyval.alu_reg.lowp.enable = $2.lowp.enable;
+		yyval.alu_reg.lowp.high = $2.lowp.high;
+		yyval.alu_reg.absolute = 0;
+		yyval.alu_reg.minus_one = 1;
+		yyval.alu_reg.rD = 1;
+	}
+	|
+	T_ALU_rC ALU_SRC_FLOAT_TYPE '-' T_NUMBER
+	{
+		if ($4 != 1) {
+			PARSE_ERROR("Only decrement by 1 is possible");
+		}
+
+		memset(&yyval.alu_reg, 0, sizeof(yyval.alu_reg));
+		yyval.alu_reg.index = 1;
+		yyval.alu_reg.lowp.enable = $2.lowp.enable;
+		yyval.alu_reg.lowp.high = $2.lowp.high;
+		yyval.alu_reg.absolute = 0;
+		yyval.alu_reg.minus_one = 1;
+		yyval.alu_reg.rD = 1;
+	}
 	;
 
 ALU_SRC_D:

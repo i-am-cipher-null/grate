@@ -51,6 +51,14 @@ NEG = ["MAD  r4.lh,  -u6,  #1,  #0",
        NOP,
        NOP]
 
+# Two different fx10 halves in one register: r4.l = 0.5 and r4.h = 0.75. The
+# fp20 read of the same register is whatever those bits form, which the
+# csel-rdmod-cal-plain row measures rather than assumes.
+HALVES = ["MAD  r4.l*,  u4,  #1,  #0",
+          "MAD  r4.*h,  u6,  #1,  #0",
+          NOP,
+          NOP]
+
 
 def variant(name, p=None, a=None, b=None,
             m1=NOP, t1=NOP, m2=NOP, t2=NOP, store=STORE, args=None):
@@ -120,6 +128,40 @@ def variants():
         variant("csel-rd-neg-rc", p=NEG, a=["CSEL r3.l*,  u2,  #1,  r4,  rC", NOP, NOP, NOP]),
         variant("csel-rd-neg-off", p=NEG, a=["CSEL r3.l*,  u2,  #1,  r4,  #1", NOP, NOP, NOP]),
         variant("csel-rd-neg-cal", p=NEG, a=["MAD  r3.l*,  r4,  r4,  #0", NOP, NOP, NOP]),
+
+        # rD's own modifier bits, each row paired with the MAD that reads the
+        # same source through the normal rA path. rA*rB = 0.25 keeps the false
+        # branch selected in every row.
+        variant("csel-rdmod-cal-plain", p=HALVES, a=["MAD  r3.l*,  r4,  #1,  #0", NOP, NOP, NOP]),
+        variant("csel-rdmod-cal-low", p=HALVES, a=["MAD  r3.l*,  r4.l,  #1,  #0", NOP, NOP, NOP]),
+        variant("csel-rdmod-cal-high", p=HALVES, a=["MAD  r3.l*,  r4.h,  #1,  #0", NOP, NOP, NOP]),
+        variant("csel-rdmod-rc", p=HALVES, a=["CSEL r3.l*,  u2,  #1,  r4,  rC", NOP, NOP, NOP]),
+        variant("csel-rdmod-rc-low", p=HALVES, a=["CSEL r3.l*,  u2,  #1,  r4,  rC.l", NOP, NOP, NOP]),
+        variant("csel-rdmod-rc-high", p=HALVES, a=["CSEL r3.l*,  u2,  #1,  r4,  rC.h", NOP, NOP, NOP]),
+        variant("csel-rdmod-rb-low", p=HALVES, a=["CSEL r3.l*,  u2,  r4,  u6,  rB.l", NOP, NOP, NOP]),
+        variant("csel-rdmod-rb-high", p=HALVES, a=["CSEL r3.l*,  u2,  r4,  u6,  rB.h", NOP, NOP, NOP]),
+
+        # The absolute bit on rD. Three rows: a positive register must pass
+        # through unchanged (a negate bit would flip it), a negative register
+        # must flip sign, and the sign flip is shown on a positive product.
+        variant("csel-rdmod-abs-pos", a=["CSEL r3.l*,  u2,  u4,  u6,  abs(rB)", NOP, NOP, NOP]),
+        variant("csel-rdmod-abs", p=NEG, a=["CSEL r3.l*,  u2,  #1,  r4,  abs(rC)", NOP, NOP, NOP]),
+        variant("csel-rdmod-abs-src", p=NEG, a=["CSEL r3.l*,  u2,  #1,  -r4,  abs(rC)", NOP, NOP, NOP]),
+
+        # Does rD read the register or the modified operand? The rC operand is
+        # negated and wholly positive, so an rD that copies the operand would
+        # return +0.5625 while an rD that reads the register returns -0.5625.
+        variant("csel-rdmod-src-neg", p=NEG, a=["CSEL r3.l*,  u2,  #1,  -r4,  rC", NOP, NOP, NOP]),
+        variant("csel-rdmod-src-abs", p=NEG, a=["CSEL r3.l*,  u2,  #1,  abs(r4),  rC", NOP, NOP, NOP]),
+
+        # The fixed10 minus-one bit, with and without the fx10 read it is named
+        # for, each against a row that drops only the minus one.
+        # The control keeps the product positive, so the minus one turns a
+        # readable 0.375 into a clipped zero instead of zero into zero.
+        variant("csel-rdmod-fx10", p=HALVES, a=["CSEL r3.l*,  u2,  r4,  u6,  rB.l", NOP, NOP, NOP]),
+        variant("csel-rdmod-min1-fx10", p=HALVES, a=["CSEL r3.l*,  u2,  r4,  u6,  rB.l - 1", NOP, NOP, NOP]),
+        variant("csel-rdmod-fp20", a=["CSEL r3.l*,  u2,  u4,  u6,  rB", NOP, NOP, NOP]),
+        variant("csel-rdmod-min1-fp20", a=["CSEL r3.l*,  u2,  u4,  u6,  rB - 1", NOP, NOP, NOP]),
 
         # Calibration for the rows above: plain MADs that store each operand
         # and each readback path, so an unexpected word can be traced to the

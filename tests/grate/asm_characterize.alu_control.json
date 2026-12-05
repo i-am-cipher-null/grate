@@ -571,6 +571,431 @@
 			"expected": "0x008F0000"
 		},
 		{
+			"name": "csel-rdmod-cal-plain",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "MAD  r3.l*,  r4,  #1,  #0",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00020000"
+		},
+		{
+			"name": "csel-rdmod-cal-low",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "MAD  r3.l*,  r4.l,  #1,  #0",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x007F0000"
+		},
+		{
+			"name": "csel-rdmod-cal-high",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "MAD  r3.l*,  r4.h,  #1,  #0",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00BF0000"
+		},
+		{
+			"name": "csel-rdmod-rc",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  #1,  r4,  rC",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00000000"
+		},
+		{
+			"name": "csel-rdmod-rc-low",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  #1,  r4,  rC.l",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00010000"
+		},
+		{
+			"name": "csel-rdmod-rc-high",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  #1,  r4,  rC.h",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00020000"
+		},
+		{
+			"name": "csel-rdmod-rb-low",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  r4,  u6,  rB.l",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00600000"
+		},
+		{
+			"name": "csel-rdmod-rb-high",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  r4,  u6,  rB.h",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x008F0000"
+		},
+		{
+			"name": "csel-rdmod-abs-pos",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "NOP",
+					"P1_SLOT": "NOP",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  u4,  u6,  abs(rB)",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00600000"
+		},
+		{
+			"name": "csel-rdmod-abs",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.lh,  -u6,  #1,  #0",
+					"P1_SLOT": "MAD  r6.lh,  -u4,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  #1,  r4,  abs(rC)",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00000000"
+		},
+		{
+			"name": "csel-rdmod-abs-src",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.lh,  -u6,  #1,  #0",
+					"P1_SLOT": "MAD  r6.lh,  -u4,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  #1,  -r4,  abs(rC)",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x008F0000"
+		},
+		{
+			"name": "csel-rdmod-src-neg",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.lh,  -u6,  #1,  #0",
+					"P1_SLOT": "MAD  r6.lh,  -u4,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  #1,  -r4,  rC",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00000000"
+		},
+		{
+			"name": "csel-rdmod-src-abs",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.lh,  -u6,  #1,  #0",
+					"P1_SLOT": "MAD  r6.lh,  -u4,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  #1,  abs(r4),  rC",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00000000"
+		},
+		{
+			"name": "csel-rdmod-fx10",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  r4,  u6,  rB.l",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00600000"
+		},
+		{
+			"name": "csel-rdmod-min1-fx10",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "MAD  r4.l*,  u4,  #1,  #0",
+					"P1_SLOT": "MAD  r4.*h,  u6,  #1,  #0",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  r4,  u6,  rB.l - 1",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00600000"
+		},
+		{
+			"name": "csel-rdmod-fp20",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "NOP",
+					"P1_SLOT": "NOP",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  u4,  u6,  rB",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00600000"
+		},
+		{
+			"name": "csel-rdmod-min1-fp20",
+			"replace": {
+				"fs": {
+					"STORE_SLOT": "store rt1, r2, r3",
+					"M1_SLOT": "NOP",
+					"T1_SLOT": "NOP",
+					"M2_SLOT": "NOP",
+					"T2_SLOT": "NOP",
+					"P0_SLOT": "NOP",
+					"P1_SLOT": "NOP",
+					"P2_SLOT": "NOP",
+					"P3_SLOT": "NOP",
+					"A0_SLOT": "CSEL r3.l*,  u2,  u4,  u6,  rB - 1",
+					"A1_SLOT": "NOP",
+					"A2_SLOT": "NOP",
+					"A3_SLOT": "NOP",
+					"B0_SLOT": "NOP",
+					"B1_SLOT": "NOP",
+					"B2_SLOT": "NOP",
+					"B3_SLOT": "NOP"
+				}
+			},
+			"expected": "0x00600000"
+		},
+		{
 			"name": "csel-cal-rc",
 			"replace": {
 				"fs": {

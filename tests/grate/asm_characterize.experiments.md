@@ -2419,6 +2419,62 @@ large rows write fp20 into `r3.h` and scale by 0.125 in the next packet
 (`csel-cal-lh`, `csel-cal-lh-scale`), and a negative result stores no sign
 (`csel-rd-neg-off`).
 
+### The rD modifier bits
+
+The fourth field is six bits: selector, sub-register, fixed10 minus one, enable,
+absolute value and fixed10. Until now the assembler could only spell `rB` and
+`rC` with an `.l`/`.h` postfix, so the absolute and minus-one bits - and the
+question of whether rD's modifiers interact with the selected operand's - were
+unreachable. The grammar was extended (four rules in `ALU_SRC`) to accept
+`abs(rB)`, `abs(rC)`, `rB.l - 1`, `rC.l - 1` and the same without the postfix,
+so every row below is a normal assembly line rather than a hand-built word.
+
+`HALVES` primes one register with two different fx10 halves - `r4.l = 0.5` and
+`r4.h = 0.75` - so the two sub-register bits and the fp20 read of the same
+register are all distinguishable. `rA * rB = 0.25` keeps the false branch
+selected in every row, and the false branch is `rC * rD`.
+
+| variant | arrangement | word | reading |
+|:--|:--|--:|:--|
+| `csel-rdmod-cal-plain` | `MAD r3, r4` on the halves register | `0x00020000` | 0.0078 - the fp20 read of the same bits |
+| `csel-rdmod-cal-low` | `MAD r3, r4.l` | `0x007F0000` | 0.5 = the low fx10 half |
+| `csel-rdmod-cal-high` | `MAD r3, r4.h` | `0x00BF0000` | 0.75 = the high fx10 half |
+| `csel-rdmod-rb-low` | rC = 0.75, rD = rB.l | `0x00600000` | 0.375 = 0.75 * 0.5 |
+| `csel-rdmod-rb-high` | rC = 0.75, rD = rB.h | `0x008F0000` | 0.5625 = 0.75 * 0.75 |
+| `csel-rdmod-rc` | rD = rC, rC = 0.0078 | `0x00000000` | 0.00006 - the square of the fp20 read |
+| `csel-rdmod-rc-low` | rD = rC.l | `0x00010000` | 0.0039 = 0.0078 * 0.5 |
+| `csel-rdmod-rc-high` | rD = rC.h | `0x00020000` | 0.0059, quantised to `0x02` |
+| `csel-rdmod-abs-pos` | rB = 0.5, rD = abs(rB) | `0x00600000` | 0.375 - a positive operand passes unchanged |
+| `csel-rdmod-abs` | rC = -0.75, rD = abs(rC) | `0x00000000` | the register is sign-flipped, product -0.5625 |
+| `csel-rdmod-abs-src` | rC operand `-rC` (+0.75), rD = abs(rC) | `0x008F0000` | 0.75 * 0.75: abs acts on the register read |
+| `csel-rdmod-src-neg` | rC operand `-rC` (+0.75), rD = rC | `0x00000000` | rD still read -0.75: the operand modifier is not inherited |
+| `csel-rdmod-src-abs` | rC operand `abs(rC)` (+0.75), rD = rC | `0x00000000` | same conclusion from the absolute form |
+| `csel-rdmod-fp20` | rC = 0.75, rD = rB | `0x00600000` | 0.375 - control, no modifier |
+| `csel-rdmod-min1-fp20` | rD = `rB - 1` (bit 3, no fx10) | `0x00600000` | unchanged: the minus-one bit did nothing |
+| `csel-rdmod-fx10` | rC = 0.75, rD = rB.l | `0x00600000` | 0.375 - control |
+| `csel-rdmod-min1-fx10` | rD = `rB.l - 1` | `0x00600000` | unchanged in the fx10 form too |
+
+**Measured.** The selector picks the register the operand names; the enable bit
+switches between `rC * 1` and `rC * rD` (`csel-rd-off`, `csel-rd-one`,
+`csel-rd-rc`); the sub-register and fixed10 bits select the low or high fx10
+half of that register, as `.l` and `.h` do on the other operands; the absolute
+bit takes the magnitude - a positive value is unchanged, a negative one flips
+sign, which is what excludes it being a negate bit; and rD reads the register,
+not the operand, so neither `-rC` nor `abs(rC)` on the third operand changes
+what rD multiplies. Every one of those is a paired row with a control that
+would have produced a different readable word.
+
+**Measured as inert.** The fixed10 minus-one bit changed nothing in either the
+fp20 or the fx10 arrangement, and both controls were 0.375 rather than 0, so
+"no effect" is distinguishable from "negative and clipped".
+
+**Not measured.** The sub-register bit on its own: `.h` sets it together with
+the fixed10 bit, and the grammar has no spelling for one without the other, so
+only the pair is characterised. There is no rD negate to characterise - the
+six bits are accounted for and bit 1 behaves as the absolute value - and the
+"negate if such a bit exists" question is therefore answered by the field
+layout, not by a probe.
+
 **What this set does not settle.** With a negative product the branch is picked
 as the earlier table describes, but two arrangements here did not reproduce that
 rule: `CSEL r3.l*, -u2, r6, r4, rC` (product +0.125, measured 0 rather than
